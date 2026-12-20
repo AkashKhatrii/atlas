@@ -17,7 +17,7 @@ export default function Home() {
     <>
       <LandingHero
         overlay={
-          <div className="pointer-events-auto mx-auto flex max-w-5xl flex-col px-5 pt-8 text-white md:px-10">
+          <div className="pointer-events-none mx-auto flex max-w-5xl flex-col px-5 pt-8 text-white md:px-10">
             <header className="flex items-center gap-2">
               <AtlasMark />
               <span className="font-display text-[22px] tracking-[0.06em] text-white">ATLAS</span>
@@ -31,7 +31,7 @@ export default function Home() {
                 Answer four quick questions and ATLAS drafts a day-by-day route through {liveCount} countries of curated places — with
                 night stays, real timetables where they exist, and nothing invented.
               </p>
-              <div className="mt-7 flex flex-wrap gap-2">
+              <div className="pointer-events-auto mt-7 flex flex-wrap gap-2">
                 <Button asChild variant="primary" size="lg">
                   <Link href="/start">
                     <Sparkles /> Plan a trip
@@ -43,7 +43,9 @@ export default function Home() {
                   </Link>
                 </Button>
               </div>
-              <ContinueTrip />
+              <div className="pointer-events-auto w-fit">
+                <ContinueTrip />
+              </div>
             </section>
           </div>
         }
