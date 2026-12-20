@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { lngLatToSphere } from "@/lib/globe/outline-lines";
 import { parseWorldCountries, pickCountry, spherePointToLngLat, type WorldCountryCollection } from "@/lib/globe/pick-country";
 
 const world = parseWorldCountries(JSON.parse(readFileSync("public/data/world-countries.geojson", "utf8")) as WorldCountryCollection);
@@ -61,5 +62,16 @@ describe("spherePointToLngLat", () => {
     expect(Math.abs(front.lng)).toBeCloseTo(180);
     expect(spherePointToLngLat(1, 0, 0).lng).toBeCloseTo(-90);
     expect(spherePointToLngLat(-1, 0, 0).lng).toBeCloseTo(90);
+  });
+
+  it.each([
+    [0, 0],
+    [55.45, -4.62],
+    [-73.5, 4.17],
+  ])("round-trips lng/lat %s, %s through the sphere", (lng, lat) => {
+    const [x, y, z] = lngLatToSphere(lng, lat, 1);
+    const back = spherePointToLngLat(x, y, z);
+    expect(back.lng).toBeCloseTo(lng, 6);
+    expect(back.lat).toBeCloseTo(lat, 6);
   });
 });
