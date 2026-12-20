@@ -21,7 +21,7 @@ import { countryCardFromLists } from "@/lib/globe/country-card";
 import { pickCountry } from "@/lib/globe/pick-country";
 import { useAutoSpin } from "@/lib/globe/use-auto-spin";
 import { useWorldCountries } from "@/lib/globe/use-world-countries";
-import { buildAtlasStyle, buildGlobeStyle, type MapMode } from "@/lib/maps/style";
+import { atlasMapMode, buildAtlasStyle, buildGlobeStyle, type MapMode } from "@/lib/maps/style";
 import type { Country } from "@/types/domain";
 import type { LngLat } from "@/types/domain";
 import { configureMapLibreWorker } from "@/lib/maps/worker";
@@ -93,7 +93,7 @@ export function AtlasMap(props: AtlasMapProps) {
     onSelectPlace,
     onHoverPlace,
     selectedCountry,
-    mode,
+    mode: requestedMode,
     terrain3d,
     focus,
     stops = [],
@@ -109,6 +109,8 @@ export function AtlasMap(props: AtlasMapProps) {
     liveCodes = [],
     onGlobeExplore,
   } = props;
+  // Trip and shared-trip maps share persisted mapMode but do not pass globeCountries.
+  const mode = atlasMapMode(requestedMode, globeCountries != null);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
@@ -139,9 +141,9 @@ export function AtlasMap(props: AtlasMapProps) {
   const tileFails = useRef(0);
 
   // Keep latest props available to long-lived map listeners.
-  const latest = useRef(props);
+  const latest = useRef({ ...props, mode });
   useEffect(() => {
-    latest.current = props;
+    latest.current = { ...props, mode };
     worldRef.current = world;
   });
 

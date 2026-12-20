@@ -6,6 +6,11 @@ export type MapMode = "classic" | "terrain" | "illustrated" | "cartoon" | "globe
 
 export const GLOBE_ATTRIBUTION = "NASA Blue Marble / GIBS";
 
+/** Globe picking is Explore-only. Maps that do not offer country cards stay on Classic. */
+export function atlasMapMode(mode: MapMode, globePicking: boolean): MapMode {
+  return mode === "globe" && !globePicking ? "classic" : mode;
+}
+
 /** Photo-real globe. `fallback` draws the Classic vector look instead when the NASA tiles fail. */
 export function buildGlobeStyle(fallback: boolean): StyleSpecification {
   if (fallback) {
