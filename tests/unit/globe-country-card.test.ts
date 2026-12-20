@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { countryCardData, countryCardFromLists } from "@/lib/globe/country-card";
+import { countryCardData } from "@/lib/globe/country-card-data";
+import { countryCardFromLists } from "@/lib/globe/country-card";
 
 describe("countryCardData", () => {
   it("describes a live country with its place count and a cover photo", () => {

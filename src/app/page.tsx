@@ -6,16 +6,22 @@ import { AtlasMark } from "@/components/layout/app-shell";
 import { ContinueTrip } from "@/components/start/continue-trip";
 import { Button } from "@/components/ui/button";
 import { getPlace, listCountries } from "@/features/destinations/catalog";
+import { countryCardData } from "@/lib/globe/country-card-data";
 
 const COVER_SLUGS = ["lauterbrunnen", "hallstatt", "florence"];
 
 export default function Home() {
   const covers = COVER_SLUGS.map((slug) => getPlace(slug)).flatMap((p) => (p?.media[0] ? [{ place: p, photo: p.media[0] }] : []));
-  const liveCount = listCountries().filter((c) => c.status === "live").length;
+  const countries = listCountries();
+  const liveCount = countries.filter((c) => c.status === "live").length;
+  const cards = Object.fromEntries(countries.map((c) => [c.code, countryCardData(c.code, c.name)]));
+  const liveCodes = countries.filter((c) => cards[c.code]?.live).map((c) => c.code);
 
   return (
     <>
       <LandingHero
+        liveCodes={liveCodes}
+        cards={cards}
         overlay={
           <div className="pointer-events-none mx-auto flex max-w-5xl flex-col px-5 pt-8 text-white md:px-10">
             <header className="flex items-center gap-2">

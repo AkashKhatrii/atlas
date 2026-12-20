@@ -3,9 +3,9 @@
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { Component, useEffect, useRef, useState, type ReactNode } from "react";
-import { countryCardData } from "@/lib/globe/country-card";
 import { useAutoSpin } from "@/lib/globe/use-auto-spin";
 import { useWorldCountries } from "@/lib/globe/use-world-countries";
+import type { CountryCardData } from "@/lib/globe/types";
 import { CountryCard } from "./country-card";
 import { CountryListDialog } from "./country-list-dialog";
 
@@ -21,7 +21,15 @@ class GlobeBoundary extends Component<{ fallback: ReactNode; children: ReactNode
   }
 }
 
-export function LandingHero({ overlay }: { overlay: ReactNode }) {
+export function LandingHero({
+  overlay,
+  liveCodes,
+  cards,
+}: {
+  overlay: ReactNode;
+  liveCodes: string[];
+  cards: Record<string, CountryCardData>;
+}) {
   const router = useRouter();
   const world = useWorldCountries();
   const spin = useAutoSpin();
@@ -39,9 +47,17 @@ export function LandingHero({ overlay }: { overlay: ReactNode }) {
   }, []);
   useEffect(() => spin.hold(Boolean(picked) || listOpen), [picked, listOpen, spin]);
 
-  const live = new Set((world ?? []).filter((c) => countryCardData(c.code, c.name).live).map((c) => c.code));
+  const live = new Set(liveCodes);
   const list = (world ?? []).map((c) => ({ code: c.code, name: c.name, live: live.has(c.code) }));
-  const card = picked ? countryCardData(picked.code, picked.name) : null;
+  const card = picked
+    ? (cards[picked.code.toUpperCase()] ?? {
+        code: picked.code.toUpperCase(),
+        name: picked.name,
+        live: false,
+        placeCount: 0,
+        cover: null,
+      })
+    : null;
   const still = (
     // eslint-disable-next-line @next/next/no-img-element -- static fallback texture
     <img src="/globe/earth-static.jpg" alt="" className="absolute left-1/2 top-1/2 w-[min(80vw,560px)] -translate-x-1/2 -translate-y-1/2 rounded-full" />
