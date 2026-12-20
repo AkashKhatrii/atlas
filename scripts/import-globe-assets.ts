@@ -44,16 +44,27 @@ function quantizeAlpha16(alpha: number): number {
   return Math.round((Math.max(0, Math.min(255, alpha)) / 255) * 15) * 17;
 }
 
-async function rgbaClouds(alpha: Buffer | Uint8Array, width: number, height: number): Promise<Buffer> {
+async function dayRgb2k(dayJpeg: Buffer): Promise<Buffer> {
+  // Match the written 2k day texture so ice tests on public/globe agree with the mask.
+  const jpeg = await sharp(dayJpeg).resize(CLOUD_W, CLOUD_H).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
+  const { data, info } = await sharp(jpeg).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  if (info.width !== CLOUD_W || info.height !== CLOUD_H) {
+    throw new Error(`Unexpected day size ${info.width}x${info.height}`);
+  }
+  return data;
+}
+
+async function rgbaClouds(alpha: Buffer | Uint8Array, width: number, height: number, day: Buffer): Promise<Buffer> {
   const rgba = Buffer.alloc(width * height * 4);
   for (let p = 0; p < width * height; p++) {
     rgba[p * 4] = rgba[p * 4 + 1] = rgba[p * 4 + 2] = 255;
     rgba[p * 4 + 3] = alpha[p];
   }
   const blurred = await sharp(rgba, { raw: { width, height, channels: 4 } }).blur(1.2).ensureAlpha().raw().toBuffer();
-  for (let p = 0; p < width * height; p++) {
+  for (let i = 0, p = 0; p < width * height; i += 3, p++) {
     blurred[p * 4] = blurred[p * 4 + 1] = blurred[p * 4 + 2] = 255;
-    blurred[p * 4 + 3] = quantizeAlpha16(blurred[p * 4 + 3]);
+    // Re-apply after blur and quantisation so snow cannot keep bled cloud alpha.
+    blurred[p * 4 + 3] = isIceOrSnow(day[i], day[i + 1], day[i + 2]) ? 0 : quantizeAlpha16(blurred[p * 4 + 3]);
   }
   return sharp(blurred, { raw: { width, height, channels: 4 } })
     .png({ compressionLevel: 9, adaptiveFiltering: true })
@@ -79,26 +90,26 @@ async function cloudsFromTrueColourDays(jpegs: Buffer[], dayJpeg: Buffer): Promi
     }
   }
 
-  const { data: day } = await sharp(dayJpeg).resize(CLOUD_W, CLOUD_H).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const day = await dayRgb2k(dayJpeg);
   const alpha = Buffer.alloc(pixels);
   for (let i = 0, p = 0; p < pixels; i += 3, p++) {
     let a = count[p] === 0 ? 0 : Math.round(sum[p] / count[p]);
     if (isIceOrSnow(day[i], day[i + 1], day[i + 2])) a = 0;
     alpha[p] = a;
   }
-  return rgbaClouds(alpha, CLOUD_W, CLOUD_H);
+  return rgbaClouds(alpha, CLOUD_W, CLOUD_H, day);
 }
 
 async function cloudsFromFallback(dayJpeg: Buffer): Promise<Buffer> {
   const grey = await download(CLOUD_FALLBACK, 180_000);
   // The mosaic is greyscale cloud cover: use it as the alpha of a white image.
   const raw = await sharp(grey).resize(CLOUD_W, CLOUD_H).greyscale().linear(1.4, -40).toColourspace("b-w").raw().toBuffer();
-  const { data: day } = await sharp(dayJpeg).resize(CLOUD_W, CLOUD_H).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const day = await dayRgb2k(dayJpeg);
   const alpha = Buffer.alloc(CLOUD_W * CLOUD_H);
   for (let i = 0, p = 0; p < alpha.length; i += 3, p++) {
     alpha[p] = isIceOrSnow(day[i], day[i + 1], day[i + 2]) ? 0 : raw[p];
   }
-  return rgbaClouds(alpha, CLOUD_W, CLOUD_H);
+  return rgbaClouds(alpha, CLOUD_W, CLOUD_H, day);
 }
 
 /** White where the Blue Marble ocean is blue-dominant, black over land and ice. */
@@ -130,7 +141,9 @@ async function main() {
         console.warn(`Skipping cloud day ${time} (${(dayError as Error).message}).`);
       }
     }
-    if (jpegs.length === 0) throw new Error("No true-colour cloud days downloaded");
+    if (jpegs.length < 5) {
+      throw new Error(`Only ${jpegs.length} of ${CLOUD_DAYS.length} true-colour cloud days downloaded`);
+    }
     clouds = await cloudsFromTrueColourDays(jpegs, day);
   } catch (e) {
     console.warn(`True-colour clouds unavailable (${(e as Error).message}); trying the Blue Marble cloud mosaic.`);
