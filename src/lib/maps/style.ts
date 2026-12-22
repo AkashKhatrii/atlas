@@ -11,16 +11,31 @@ export function atlasMapMode(mode: MapMode, globePicking: boolean): MapMode {
   return mode === "globe" && !globePicking ? "classic" : mode;
 }
 
+/** Framing a country or place needs Classic markers. Globe stays on the world view. */
+export function mapModeAfterExploreFocus(mode: MapMode): MapMode {
+  return mode === "globe" ? "classic" : mode;
+}
+
+/**
+ * Trip maps hide Globe and display Classic when Globe is persisted.
+ * Clicking that displayed Classic must not overwrite the saved Globe preference.
+ */
+export function mapModeAfterSwitchClick(persisted: MapMode, picked: MapMode, globeAllowed: boolean): MapMode {
+  if (!globeAllowed && persisted === "globe" && picked === "classic") return "globe";
+  return picked;
+}
+
 /** Photo-real globe. `fallback` draws the Classic vector look instead when the NASA tiles fail. */
-export function buildGlobeStyle(fallback: boolean): StyleSpecification {
+export function buildGlobeStyle(fallback: boolean, dark = false): StyleSpecification {
   if (fallback) {
-    const classic = buildAtlasStyle(getMapProvider(), "classic");
+    const classic = buildAtlasStyle(getMapProvider(), "classic", dark);
     return { ...classic, projection: { type: "globe" } };
   }
   return {
     version: 8,
     name: "ATLAS globe",
     projection: { type: "globe" },
+    glyphs: getMapProvider().glyphs,
     sources: {
       "blue-marble": {
         type: "raster",
@@ -37,9 +52,9 @@ export function buildGlobeStyle(fallback: boolean): StyleSpecification {
       { id: "blue-marble", type: "raster", source: "blue-marble" },
     ],
     sky: {
-      "sky-color": "#02030a",
-      "horizon-color": "#6fa8ff",
-      "fog-color": "#02030a",
+      "sky-color": "#070b16",
+      "horizon-color": "#8fbeff",
+      "fog-color": "#070b16",
       "sky-horizon-blend": 0.5,
       "horizon-fog-blend": 0.5,
       "fog-ground-blend": 0.9,
@@ -143,6 +158,42 @@ export const CARTOON_COLORS: Palette = {
   halo: "#FFFFFF",
 };
 
+/** Night atlas for dark mode: forest-black land, deep teal water, brass and parchment lettering. */
+export const NIGHT_COLORS: Palette = {
+  land: "#141c18",
+  landLow: "#121915",
+  sea: "#0b1a21",
+  lake: "#0f2129",
+  waterLine: "#24434f",
+  waterLabel: "#6f9aa8",
+  wood: "#17261c",
+  grass: "#18231b",
+  park: "#1a2a1f",
+  ice: "#26323a",
+  iceLine: "#3a4c57",
+  rock: "#1e2420",
+  residential: "#1b231e",
+  building: "#232c26",
+  motorway: "#7d6440",
+  motorwayCasing: "#3a2f1f",
+  road: "#2a342e",
+  roadCasing: "#19201c",
+  rail: "#4d5850",
+  border: "#7a8c74",
+  borderHalo: "#202b24",
+  canton: "#34433a",
+  labelCountry: "#cdb889",
+  labelCity: "#e6e2d4",
+  labelTown: "#b2b8a8",
+  labelPeak: "#a8957a",
+  halo: "#0f1512",
+};
+
+/** Classic and Terrain have a night variant; Illustrated and Cartoon are artworks and keep their own colours. */
+export function hasNightVariant(mode: MapMode): boolean {
+  return mode === "classic" || mode === "terrain";
+}
+
 const F = {
   regular: ["Noto Sans Regular"],
   bold: ["Noto Sans Bold"],
@@ -153,11 +204,12 @@ const poly: ExpressionSpecification = ["match", ["geometry-type"], ["Polygon", "
 const line: ExpressionSpecification = ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false];
 const name: ExpressionSpecification = ["coalesce", ["get", "name:en"], ["get", "name:latin"], ["get", "name"]];
 
-export function buildAtlasStyle(provider: MapTileProvider, mode: MapMode): StyleSpecification {
+export function buildAtlasStyle(provider: MapTileProvider, mode: MapMode, dark = false): StyleSpecification {
   const terrain = mode === "terrain";
   const illustrated = mode === "illustrated";
   const cartoon = mode === "cartoon";
-  const C = illustrated ? ILLUSTRATED_COLORS : cartoon ? CARTOON_COLORS : MAP_COLORS;
+  const night = dark && hasNightVariant(mode);
+  const C = illustrated ? ILLUSTRATED_COLORS : cartoon ? CARTOON_COLORS : night ? NIGHT_COLORS : MAP_COLORS;
 
   const layers: LayerSpecification[] = [
     { id: "background", type: "background", paint: { "background-color": terrain ? C.landLow : C.land } },
@@ -182,9 +234,10 @@ export function buildAtlasStyle(provider: MapTileProvider, mode: MapMode): Style
                 8,
                 0,
               ],
-              "raster-saturation": terrain ? -0.35 : illustrated ? 0 : -0.75,
+              "raster-saturation": night ? -0.6 : terrain ? -0.35 : illustrated ? 0 : -0.75,
               "raster-contrast": terrain ? 0.05 : illustrated ? 0 : -0.15,
-              "raster-brightness-min": terrain ? 0.12 : illustrated ? 0.08 : 0.28,
+              "raster-brightness-min": night ? 0 : terrain ? 0.12 : illustrated ? 0.08 : 0.28,
+              "raster-brightness-max": night ? 0.32 : 1,
             },
           } satisfies LayerSpecification,
         ]
@@ -277,27 +330,49 @@ export function buildAtlasStyle(provider: MapTileProvider, mode: MapMode): Style
             source: "dem",
             paint: {
               "color-relief-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0.35, 9, 0.55, 14, 0.3],
-              "color-relief-color": [
-                "interpolate",
-                ["linear"],
-                ["elevation"],
-                0,
-                "rgba(238,236,222,0)",
-                400,
-                "#E9EBD9",
-                900,
-                "#DCE3C8",
-                1500,
-                "#D3D2B4",
-                2200,
-                "#CFC4A8",
-                2800,
-                "#D8D2C6",
-                3400,
-                "#ECECE8",
-                4500,
-                "#FFFFFF",
-              ],
+              "color-relief-color": night
+                ? [
+                    "interpolate",
+                    ["linear"],
+                    ["elevation"],
+                    0,
+                    "rgba(20,28,24,0)",
+                    400,
+                    "#18231c",
+                    900,
+                    "#1e2a20",
+                    1500,
+                    "#272b22",
+                    2200,
+                    "#302d26",
+                    2800,
+                    "#3a3a37",
+                    3400,
+                    "#4c5054",
+                    4500,
+                    "#646a70",
+                  ]
+                : [
+                    "interpolate",
+                    ["linear"],
+                    ["elevation"],
+                    0,
+                    "rgba(238,236,222,0)",
+                    400,
+                    "#E9EBD9",
+                    900,
+                    "#DCE3C8",
+                    1500,
+                    "#D3D2B4",
+                    2200,
+                    "#CFC4A8",
+                    2800,
+                    "#D8D2C6",
+                    3400,
+                    "#ECECE8",
+                    4500,
+                    "#FFFFFF",
+                  ],
             },
           } satisfies LayerSpecification,
         ]
@@ -389,9 +464,9 @@ export function buildAtlasStyle(provider: MapTileProvider, mode: MapMode): Style
             : cartoon
               ? ["interpolate", ["linear"], ["zoom"], 3, 0.22, 7, 0.2, 10, 0.12, 14, 0.06]
               : ["interpolate", ["linear"], ["zoom"], 5, 0.12, 10, 0.22, 14, 0.12],
-        "hillshade-shadow-color": terrain ? "#5B6550" : illustrated ? "#8A6440" : cartoon ? "#5F8A55" : "#7E8775",
-        "hillshade-highlight-color": illustrated ? "#FFF6DC" : cartoon ? "#FBFFF0" : "#FFFFFF",
-        "hillshade-accent-color": terrain ? "#6F7A62" : illustrated ? "#9C7A52" : cartoon ? "#7E9F63" : "#9AA28E",
+        "hillshade-shadow-color": night ? "#030504" : terrain ? "#5B6550" : illustrated ? "#8A6440" : cartoon ? "#5F8A55" : "#7E8775",
+        "hillshade-highlight-color": night ? "#3b4a3f" : illustrated ? "#FFF6DC" : cartoon ? "#FBFFF0" : "#FFFFFF",
+        "hillshade-accent-color": night ? "#0a100c" : terrain ? "#6F7A62" : illustrated ? "#9C7A52" : cartoon ? "#7E9F63" : "#9AA28E",
         "hillshade-illumination-direction": 315,
       },
     },
@@ -587,7 +662,7 @@ export function buildAtlasStyle(provider: MapTileProvider, mode: MapMode): Style
       "source-layer": "transportation",
       minzoom: 11,
       filter: ["all", line, ["==", ["get", "class"], "aerialway"]],
-      paint: { "line-color": "#8C8072", "line-width": 0.8, "line-dasharray": [4, 2] },
+      paint: { "line-color": night ? "#6b6356" : "#8C8072", "line-width": 0.8, "line-dasharray": [4, 2] },
     },
 
     // Borders.
@@ -651,7 +726,13 @@ export function buildAtlasStyle(provider: MapTileProvider, mode: MapMode): Style
       },
       paint: {
         "text-color": C.waterLabel,
-        "text-halo-color": illustrated ? "rgba(33,93,102,0.8)" : cartoon ? "rgba(255,255,255,0.7)" : "rgba(213,228,233,0.8)",
+        "text-halo-color": illustrated
+          ? "rgba(33,93,102,0.8)"
+          : cartoon
+            ? "rgba(255,255,255,0.7)"
+            : night
+              ? "rgba(11,26,33,0.8)"
+              : "rgba(213,228,233,0.8)",
         "text-halo-width": 1,
       },
     },
@@ -776,7 +857,13 @@ export function buildAtlasStyle(provider: MapTileProvider, mode: MapMode): Style
       },
       paint: {
         "text-color": C.labelCountry,
-        "text-halo-color": illustrated ? "rgba(241,226,191,0.9)" : cartoon ? "#FFFFFF" : "rgba(243,240,229,0.85)",
+        "text-halo-color": illustrated
+          ? "rgba(241,226,191,0.9)"
+          : cartoon
+            ? "#FFFFFF"
+            : night
+              ? "rgba(15,21,18,0.85)"
+              : "rgba(243,240,229,0.85)",
         "text-halo-width": cartoon ? 2.2 : 1.5,
         "text-opacity": ["interpolate", ["linear"], ["zoom"], 7.5, 1, 9, 0],
       },
@@ -803,15 +890,15 @@ export function buildAtlasStyle(provider: MapTileProvider, mode: MapMode): Style
 
   return {
     version: 8,
-    name: `ATLAS ${mode}`,
+    name: `ATLAS ${mode}${night ? " night" : ""}`,
     glyphs: provider.glyphs,
     sources,
     layers,
     sky: terrain
       ? {
-          "sky-color": "#DCE9ED",
-          "horizon-color": "#F3F0E5",
-          "fog-color": "#F3F0E5",
+          "sky-color": night ? "#0a1320" : "#DCE9ED",
+          "horizon-color": night ? "#1c2a2c" : "#F3F0E5",
+          "fog-color": night ? "#141c18" : "#F3F0E5",
           "sky-horizon-blend": 0.6,
           "horizon-fog-blend": 0.8,
           "fog-ground-blend": 0.85,

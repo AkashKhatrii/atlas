@@ -18,16 +18,22 @@ import { registerLandmarkImages } from "@/lib/maps/landmarks";
 import { CountryCard } from "@/components/globe/country-card";
 import { Starfield } from "@/components/globe/starfield";
 import { countryCardFromLists } from "@/lib/globe/country-card";
+import { countryLabelCollection } from "@/lib/globe/country-labels";
+import { LANDING_STILL_SRC } from "@/lib/globe/landing-still";
 import { pickCountry } from "@/lib/globe/pick-country";
 import { useAutoSpin } from "@/lib/globe/use-auto-spin";
 import { useWorldCountries } from "@/lib/globe/use-world-countries";
-import { atlasMapMode, buildAtlasStyle, buildGlobeStyle, type MapMode } from "@/lib/maps/style";
+import { EUROPE_VIEW, GLOBE_MIN_ZOOM, GLOBE_ZOOM, WORLD_MIN_ZOOM, mapStartView } from "@/lib/maps/globe-camera";
+import { atlasMapMode, buildAtlasStyle, buildGlobeStyle, hasNightVariant, type MapMode } from "@/lib/maps/style";
+import type { Vehicle } from "@/features/routing/vehicle";
 import type { Country } from "@/types/domain";
 import type { LngLat } from "@/types/domain";
 import { configureMapLibreWorker } from "@/lib/maps/worker";
 import { getMapProvider } from "@/lib/providers/maps";
 import { cn } from "@/lib/utils";
 import type { MapFocus } from "@/stores/explore";
+import { useResolvedTheme } from "@/stores/theme";
+import { VehicleIcon } from "@/components/routing/mode-icon";
 import { ClusterMarker, LegLabel, PlaceMarker, RouteLegend, StayMarker, StopMarker } from "./markers";
 import { dayColor, type MapPlace, type MapRoute, type MapStay, type MapTripStop } from "./types";
 
@@ -59,12 +65,20 @@ export interface AtlasMapProps {
   globeCountries?: (Country & { placeCount: number })[];
   liveCodes?: string[];
   onGlobeExplore?: (code: string) => void;
+  /** Moving vehicle during trip playback. */
+  playbackVehicle?: { lng: number; lat: number; vehicle: Vehicle } | null;
+  /** Camera centre followed during trip playback. */
+  follow?: { center: [number, number]; zoom?: number } | null;
+  /** During playback, keep these routes bright and quiet the rest. */
+  activeLegKeys?: string[] | null;
+  hideLegLabels?: boolean;
+  /** Stops that stay prominent during playback. Others are dimmed. */
+  playbackFocusSlugs?: string[] | null;
+  onReady?: () => void;
 }
 
 type Bounds = readonly [number, number, number, number];
 
-const EUROPE_VIEW = { center: [11.5, 50.2] as [number, number], zoom: 3.55 };
-const WORLD_MIN_ZOOM = 1;
 /** Gaps between a stop and its route smaller than this are invisible at trip zooms. */
 const CONNECTOR_MIN_KM = 0.15;
 /** Leg labels are hidden when the leg is shorter than this on screen, so they never sit on the stop pins. */
@@ -108,9 +122,17 @@ export function AtlasMap(props: AtlasMapProps) {
     globeCountries,
     liveCodes = [],
     onGlobeExplore,
+    playbackVehicle = null,
+    follow = null,
+    activeLegKeys = null,
+    hideLegLabels = false,
+    playbackFocusSlugs = null,
+    onReady,
   } = props;
   // Trip and shared-trip maps share persisted mapMode but do not pass globeCountries.
   const mode = atlasMapMode(requestedMode, globeCountries != null);
+  const dark = useResolvedTheme() === "dark";
+  const night = dark && hasNightVariant(mode);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
@@ -120,12 +142,14 @@ export function AtlasMap(props: AtlasMapProps) {
   const stayCache = useRef(new Map<string, { marker: Marker; el: HTMLElement }>());
   const hoveredCountry = useRef<string | null>(null);
   const [styleReady, setStyleReady] = useState(0);
+  const [globeReadyKey, setGlobeReadyKey] = useState<string | null>(null);
   const styleLoading = useRef(true);
   // What has been applied to the current map instance, so effects only react to real changes.
   const regionKey = region?.join(",") ?? "";
   const appliedRegion = useRef(regionKey);
   const appliedMode = useRef(mode);
   const appliedFallback = useRef(false);
+  const appliedNight = useRef(night);
   const appliedFocus = useRef<number | null>(null);
   const [zoom, setZoom] = useState(EUROPE_VIEW.zoom);
   const [markerItems, setMarkerItems] = useState<MarkerItem[]>([]);
@@ -134,6 +158,7 @@ export function AtlasMap(props: AtlasMapProps) {
   const [stayItems, setStayItems] = useState<{ stay: MapStay; el: HTMLElement }[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [globeFallback, setGlobeFallback] = useState(false);
+  const globeTilesReady = globeReadyKey === `${mode}:${globeFallback ? "fallback" : "tiles"}`;
   const [globePick, setGlobePick] = useState<{ code: string; name: string } | null>(null);
   const world = useWorldCountries();
   const worldRef = useRef(world);
@@ -141,14 +166,14 @@ export function AtlasMap(props: AtlasMapProps) {
   const tileFails = useRef(0);
 
   // Keep latest props available to long-lived map listeners.
-  const latest = useRef({ ...props, mode });
+  const latest = useRef({ ...props, mode, night });
   useEffect(() => {
-    latest.current = { ...props, mode };
+    latest.current = { ...props, mode, night };
     worldRef.current = world;
   });
 
   const provider = useMemo(() => getMapProvider(), []);
-  const styleFor = (m: MapMode) => (m === "globe" ? buildGlobeStyle(globeFallback) : buildAtlasStyle(provider, m));
+  const styleFor = (m: MapMode) => (m === "globe" ? buildGlobeStyle(globeFallback, dark) : buildAtlasStyle(provider, m, dark));
   const placeBySlug = useMemo(() => new Map(places.map((p) => [p.slug, p])), [places]);
   const placeIndex = useRef(placeBySlug);
   useEffect(() => {
@@ -183,7 +208,9 @@ export function AtlasMap(props: AtlasMapProps) {
       features: routes
         .filter((r) => r.geometry.length >= 2)
         .flatMap((r) => {
-          const props = { color: dayColor(r.dayIndex), dim: activeDay !== null && activeDay !== r.dayIndex, stayLeg: r.stayLeg };
+          const dim =
+            (activeDay !== null && activeDay !== r.dayIndex) || (activeLegKeys !== null && !activeLegKeys.includes(r.legKey));
+          const props = { color: dayColor(r.dayIndex), dim, stayLeg: r.stayLeg };
           const line = (coordinates: [number, number][], kind: "route" | "connector"): GeoJSON.Feature => ({
             type: "Feature",
             properties: { ...props, demo: kind === "route" && r.verification === "demo", connector: kind === "connector" },
@@ -198,7 +225,7 @@ export function AtlasMap(props: AtlasMapProps) {
           return features;
         }),
     }),
-    [routes, activeDay],
+    [routes, activeDay, activeLegKeys],
   );
 
   // ── Map lifecycle ─────────────────────────────────────────────────────────
@@ -288,13 +315,14 @@ export function AtlasMap(props: AtlasMapProps) {
     let map: MlMap;
     try {
       configureMapLibreWorker();
+      const start = mapStartView(latest.current.mode);
       map = new MlMap({
         container: containerRef.current,
         style: styleFor(latest.current.mode),
-        center: EUROPE_VIEW.center,
-        zoom: EUROPE_VIEW.zoom,
+        center: start.center,
+        zoom: start.zoom,
         ...(region ? { bounds: toLngLatBounds(region), fitBoundsOptions: { padding: framePadding(latest.current.padding) } } : {}),
-        minZoom: WORLD_MIN_ZOOM,
+        minZoom: start.minZoom,
         maxZoom: 17,
         maxPitch: 70,
         attributionControl: false,
@@ -327,7 +355,15 @@ export function AtlasMap(props: AtlasMapProps) {
     map.on("style.load", () => {
       if (mapRef.current !== map) return;
       styleLoading.current = false;
-      addOverlays(map, latest.current.mode, latest.current.liveCodes ?? []);
+      if (latest.current.mode === "globe") {
+        map.setMaxBounds(null);
+        map.setMinZoom(GLOBE_MIN_ZOOM);
+        map.jumpTo({ zoom: Math.min(map.getZoom(), GLOBE_ZOOM), pitch: 0 });
+        window.setTimeout(() => {
+          setGlobeReadyKey(`${latest.current.mode}:${appliedFallback.current ? "fallback" : "tiles"}`);
+        }, 4000);
+      }
+      addOverlays(map, latest.current.mode, latest.current.liveCodes ?? [], latest.current.night);
       setStyleReady((n) => n + 1);
     });
 
@@ -344,6 +380,9 @@ export function AtlasMap(props: AtlasMapProps) {
     map.on("moveend", schedule);
     map.on("sourcedata", (e) => {
       if (e.sourceId === "places" && e.isSourceLoaded) schedule();
+      if (e.sourceId === "blue-marble" && map.isSourceLoaded("blue-marble")) {
+        setGlobeReadyKey(`${latest.current.mode}:${appliedFallback.current ? "fallback" : "tiles"}`);
+      }
     });
 
     map.on("click", (e) => {
@@ -427,14 +466,15 @@ export function AtlasMap(props: AtlasMapProps) {
   // Style mode switch.
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || (appliedMode.current === mode && appliedFallback.current === globeFallback)) return;
+    if (!map || (appliedMode.current === mode && appliedFallback.current === globeFallback && appliedNight.current === night)) return;
     appliedMode.current = mode;
     appliedFallback.current = globeFallback;
+    appliedNight.current = night;
     styleLoading.current = true;
     setGlobePick(null);
     map.setStyle(styleFor(mode), { diff: false });
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- styleFor closes over provider and globeFallback
-  }, [mode, provider, globeFallback]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- styleFor closes over provider, globeFallback and dark
+  }, [mode, provider, globeFallback, night]);
 
   // Globe mode: whole world, low zoom, free camera. Other modes return to flat Mercator.
   useEffect(() => {
@@ -442,8 +482,8 @@ export function AtlasMap(props: AtlasMapProps) {
     if (!map || !styleReady) return;
     if (mode === "globe") {
       map.setMaxBounds(null);
-      map.setMinZoom(0.8);
-      map.easeTo({ zoom: Math.min(map.getZoom(), 1.6), pitch: 0, duration: 900 });
+      map.setMinZoom(GLOBE_MIN_ZOOM);
+      map.jumpTo({ zoom: Math.min(map.getZoom(), GLOBE_ZOOM), pitch: 0 });
     } else {
       map.setMinZoom(WORLD_MIN_ZOOM);
       constrainToRegion(map, latest.current.region ?? null);
@@ -460,6 +500,40 @@ export function AtlasMap(props: AtlasMapProps) {
     map.setFilter("world-live", ["in", ["get", "code"], ["literal", liveCodes]]);
   }, [liveCodes, styleReady]);
 
+  useEffect(() => {
+    const map = mapRef.current;
+    // styleReady stays set from the previous style while a switch is in flight.
+    // isStyleLoaded() stays false while tiles arrive, so it cannot gate adding labels.
+    if (!map || mode !== "globe" || !styleReady || styleLoading.current || !world) return;
+    const data = countryLabelCollection(world, new Set(liveCodes));
+    const source = map.getSource("world-labels") as GeoJSONSource | undefined;
+    if (source) {
+      source.setData(data);
+      return;
+    }
+    map.addSource("world-labels", { type: "geojson", data });
+    map.addLayer({
+      id: "world-label",
+      type: "symbol",
+      source: "world-labels",
+      layout: {
+        "text-field": ["get", "name"],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 1, 12, 3.5, 14],
+        "text-letter-spacing": 0.04,
+        "text-max-width": 8,
+        "text-padding": 4,
+        "text-optional": true,
+        "symbol-sort-key": ["get", "rank"],
+      },
+      paint: {
+        "text-color": ["case", ["get", "live"], "#e8fff4", "#f7f4ec"],
+        "text-halo-color": "rgba(7,11,22,0.78)",
+        "text-halo-width": 1.2,
+      },
+    });
+  }, [world, liveCodes, mode, styleReady]);
+
   // Slow auto-spin while the globe is idle.
   useEffect(() => {
     const map = mapRef.current;
@@ -473,7 +547,7 @@ export function AtlasMap(props: AtlasMapProps) {
     const tick = () => {
       if (spin.running() && !map.isMoving()) {
         const c = map.getCenter();
-        map.setCenter([c.lng + 0.02, c.lat]);
+        map.setCenter([c.lng + 0.06, c.lat]);
       }
       raf = requestAnimationFrame(tick);
     };
@@ -652,6 +726,12 @@ export function AtlasMap(props: AtlasMapProps) {
     return el;
   });
   const selectedMarker = useRef<Marker | null>(null);
+  const [vehicleEl] = useState(() => {
+    const el = document.createElement("div");
+    el.style.zIndex = "6";
+    return el;
+  });
+  const vehicleMarker = useRef<Marker | null>(null);
   const selectedIsStop = stops.some((s) => s.slug === selectedSlug);
   const selectedPlace = selectedSlug && !selectedIsStop ? placeBySlug.get(selectedSlug) : undefined;
   useEffect(() => {
@@ -665,6 +745,35 @@ export function AtlasMap(props: AtlasMapProps) {
     selectedMarker.current.setLngLat([selectedPlace.coordinates.lng, selectedPlace.coordinates.lat]).addTo(map);
   }, [selectedPlace, selectedEl]);
 
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (!playbackVehicle) {
+      vehicleMarker.current?.remove();
+      return;
+    }
+    vehicleMarker.current ??= new Marker({ element: vehicleEl, anchor: "center" });
+    vehicleMarker.current.setLngLat([playbackVehicle.lng, playbackVehicle.lat]).addTo(map);
+  }, [playbackVehicle, vehicleEl]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !follow || !styleReady) return;
+    const targetZoom = follow.zoom ?? Math.max(map.getZoom(), 12);
+    const zoom = map.getZoom();
+    const nextZoom = zoom + Math.max(-0.07, Math.min(0.07, targetZoom - zoom));
+    map.jumpTo({
+      center: follow.center,
+      zoom: nextZoom,
+      padding: padding ?? { top: 80, right: 40, bottom: 200, left: 40 },
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- follow is rebuilt every playback frame
+  }, [follow?.center[0], follow?.center[1], follow?.zoom, styleReady]);
+
+  useEffect(() => {
+    if (styleReady) onReady?.();
+  }, [styleReady, onReady]);
+
   // Camera focus requests.
   // Requests made before the map exists are applied once it's ready.
   useEffect(() => {
@@ -672,10 +781,11 @@ export function AtlasMap(props: AtlasMapProps) {
     if (!map || !focus || !styleReady || appliedFocus.current === focus.key) return;
     appliedFocus.current = focus.key;
     const pad = padding ?? { top: 80, right: 80, bottom: 80, left: 80 };
+    const duration = focus.duration ?? 1400;
     if (focus.kind === "bounds") {
-      map.fitBounds(focus.bounds, { padding: pad, maxZoom: focus.maxZoom ?? 11, duration: 1400, essential: true });
+      map.fitBounds(focus.bounds, { padding: pad, maxZoom: focus.maxZoom ?? 11, duration, essential: true });
     } else {
-      map.flyTo({ center: focus.center, zoom: focus.zoom, padding: pad, duration: 1400, essential: true });
+      map.flyTo({ center: focus.center, zoom: focus.zoom, padding: pad, duration, essential: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only react to new focus requests
   }, [focus?.key, styleReady]);
@@ -693,18 +803,34 @@ export function AtlasMap(props: AtlasMapProps) {
       className={cn(
         "relative h-full w-full overflow-hidden",
         mode === "globe"
-          ? "bg-[#02030a] [&_.maplibregl-marker]:hidden"
+          ? "bg-[#070b16] [&_.maplibregl-marker]:hidden"
           : mode === "illustrated"
-            ? "atlas-illustrated bg-[#215D66]"
+            ? "atlas-illustrated theme-light bg-[#215D66]"
             : mode === "cartoon"
-              ? "atlas-cartoon bg-[#7CCBE6]"
-              : "bg-[#F3F0E5]",
+              ? "atlas-cartoon theme-light bg-[#7CCBE6]"
+              : "bg-[var(--map-boot)]",
         className,
       )}
     >
       {mode === "globe" && <Starfield />}
+      {mode === "globe" && !globeFallback && (!styleReady || !globeTilesReady) && (
+        // eslint-disable-next-line @next/next/no-img-element -- static globe still shown until NASA tiles arrive
+        <img
+          src={LANDING_STILL_SRC}
+          alt=""
+          className="pointer-events-none absolute left-1/2 top-1/2 z-[1] size-[min(62vh,560px)] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        />
+      )}
       {/* MapLibre's unlayered CSS sets position: relative on this node, so size it explicitly. */}
-      <div ref={containerRef} className="relative z-[1] h-full w-full" aria-label="Interactive map" role="region" />
+      <div
+        ref={containerRef}
+        className={cn(
+          "relative z-[1] h-full w-full",
+          mode === "globe" && !globeFallback && (!styleReady || !globeTilesReady) && "opacity-0",
+        )}
+        aria-label="Interactive map"
+        role="region"
+      />
       {mode === "globe" && globePick && globeCountries && (
         <div className="absolute bottom-28 left-1/2 z-10 -translate-x-1/2">
           <CountryCard
@@ -786,6 +912,14 @@ export function AtlasMap(props: AtlasMapProps) {
           "selected",
         )}
 
+      {playbackVehicle &&
+        createPortal(
+          <div className="grid size-11 place-items-center rounded-full bg-pine text-paper shadow-lg ring-2 ring-paper">
+            <VehicleIcon vehicle={playbackVehicle.vehicle} className="size-5" />
+          </div>,
+          vehicleEl,
+        )}
+
       {stopItems.map(({ stop, el }) =>
         createPortal(
           <StopMarker
@@ -794,7 +928,8 @@ export function AtlasMap(props: AtlasMapProps) {
             name={stop.name}
             category={stop.category}
             settlementType={stop.settlementType}
-            active={selectedSlug === stop.slug}
+            active={selectedSlug === stop.slug || Boolean(playbackFocusSlugs?.includes(stop.slug))}
+            dim={playbackFocusSlugs != null && !playbackFocusSlugs.includes(stop.slug)}
             onClick={() => onSelectPlace(stop.slug)}
           />,
           el,
@@ -806,23 +941,24 @@ export function AtlasMap(props: AtlasMapProps) {
         createPortal(<StayMarker name={stay.name} nights={stay.nights} chosen={stay.chosen} />, el, `stay:${stay.slug}`),
       )}
 
-      {legLabels.map(({ route, el }) => {
-        const visible = screenLengthPx(route.geometry, zoom) >= LEG_LABEL_MIN_PX;
-        return createPortal(
-          <LegLabel
-            vehicle={route.vehicle}
-            durationMin={route.durationMin}
-            estimate={route.verification === "demo"}
-            color={dayColor(route.dayIndex)}
-            hidden={!visible}
-            dim={activeDay !== null && activeDay !== route.dayIndex}
-            solid={mode === "cartoon"}
-            onClick={onOpenRoute ? () => onOpenRoute(route.legKey) : undefined}
-          />,
-          el,
-          route.id + route.dayIndex,
-        );
-      })}
+      {!hideLegLabels &&
+        legLabels.map(({ route, el }) => {
+          const visible = screenLengthPx(route.geometry, zoom) >= LEG_LABEL_MIN_PX;
+          return createPortal(
+            <LegLabel
+              vehicle={route.vehicle}
+              durationMin={route.durationMin}
+              estimate={route.verification === "demo"}
+              color={dayColor(route.dayIndex)}
+              hidden={!visible}
+              dim={activeDay !== null && activeDay !== route.dayIndex}
+              solid={mode === "cartoon"}
+              onClick={onOpenRoute ? () => onOpenRoute(route.legKey) : undefined}
+            />,
+            el,
+            route.id + route.dayIndex,
+          );
+        })}
 
       {routeLegend && routes.length > 0 && <RouteLegend kinds={legendKinds(routesGeoJSON)} />}
 
@@ -931,13 +1067,13 @@ const FLOW_DASHES: number[][] = [
   [0, 3.5, 3, 0.5],
 ];
 
-function addOverlays(map: MlMap, mode: MapMode, liveCodes: string[] = []) {
+function addOverlays(map: MlMap, mode: MapMode, liveCodes: string[] = [], night = false) {
   const cartoon = mode === "cartoon";
   const beforeLabels = map.getLayer("label-water-line") ? "label-water-line" : undefined;
 
   if (mode === "globe" && !map.getSource("world")) {
     map.addSource("world", { type: "geojson", data: "/data/world-countries.geojson", promoteId: "code" });
-    map.addLayer({ id: "world-line", type: "line", source: "world", paint: { "line-color": "#ffffff", "line-opacity": 0.25, "line-width": 0.6 } });
+    map.addLayer({ id: "world-line", type: "line", source: "world", paint: { "line-color": "#f3d5d8", "line-opacity": 0.55, "line-width": 0.8 } });
     map.addLayer({
       id: "world-live",
       type: "line",
@@ -956,8 +1092,8 @@ function addOverlays(map: MlMap, mode: MapMode, liveCodes: string[] = []) {
       type: "fill",
       source: "countries",
       paint: {
-        "fill-color": "#425C49",
-        "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 0.07, 0],
+        "fill-color": night ? "#9cc4a6" : "#425C49",
+        "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], night ? 0.06 : 0.07, 0],
       },
     },
     beforeLabels,
@@ -968,7 +1104,10 @@ function addOverlays(map: MlMap, mode: MapMode, liveCodes: string[] = []) {
       type: "fill",
       source: "countries",
       filter: ["==", ["get", "code"], "__none__"],
-      paint: { "fill-color": "#F7F6F0", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0.5, 9, 0.25] },
+      paint: {
+        "fill-color": night ? "#070b09" : "#F7F6F0",
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 4, night ? 0.55 : 0.5, 9, night ? 0.3 : 0.25],
+      },
     },
     beforeLabels,
   );
@@ -979,7 +1118,11 @@ function addOverlays(map: MlMap, mode: MapMode, liveCodes: string[] = []) {
       source: "countries",
       filter: ["==", ["get", "code"], "__none__"],
       layout: { "line-join": "round" },
-      paint: { "line-color": "#425C49", "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.4, 9, 2.4], "line-opacity": 0.85 },
+      paint: {
+        "line-color": night ? "#d9b97f" : "#425C49",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.4, 9, 2.4],
+        "line-opacity": 0.85,
+      },
     },
     beforeLabels,
   );
@@ -1015,7 +1158,7 @@ function addOverlays(map: MlMap, mode: MapMode, liveCodes: string[] = []) {
     filter: ["!", ["get", "connector"]],
     layout: { "line-join": "round", "line-cap": "round" },
     paint: {
-      "line-color": "#FFFDF8",
+      "line-color": night ? "#0a0f0c" : "#FFFDF8",
       "line-width": ["interpolate", ["linear"], ["zoom"], 5, cartoon ? 8 : 5.5, 12, cartoon ? 13 : 9.5],
       "line-opacity": ["case", ["get", "dim"], 0.4, 0.95],
     },

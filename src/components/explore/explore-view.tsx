@@ -17,9 +17,12 @@ import { useTripMapData } from "@/features/itineraries/use-trip-map-data";
 import { useTripRoutes } from "@/features/routing/hooks";
 import { useIsDesktop } from "@/hooks/use-media-query";
 import { boundsOf, countryFrame, type BBox } from "@/lib/geo";
+import { LANDING_STILL_SRC } from "@/lib/globe/landing-still";
 import { continentById, continentFor, CURATED_CONTINENTS } from "@/lib/maps/continents";
+import { MAP_BOOT_ATTR } from "@/lib/maps/map-boot";
+import { mapModeAfterExploreFocus } from "@/lib/maps/style";
 import { cn } from "@/lib/utils";
-import { useExploreStore } from "@/stores/explore";
+import { useExploreHydrated, useExploreStore } from "@/stores/explore";
 import { usePreferences } from "@/stores/preferences";
 import type { Category, Country } from "@/types/domain";
 import { CategoryFilters } from "./category-filters";
@@ -33,6 +36,11 @@ export function ExploreView() {
   const { data: places = [], isError: placesError } = usePlaces();
   const { data: countries = [] } = useCountries();
   const s = useExploreStore();
+  const hydrated = useExploreHydrated();
+  useEffect(() => {
+    if (!hydrated) return;
+    document.documentElement.setAttribute(MAP_BOOT_ATTR, s.mapMode);
+  }, [hydrated, s.mapMode]);
   const { activeTripId } = usePreferences();
   const { data: trips = [] } = useTrips();
   const trip = trips.find((t) => t.id === activeTripId) ?? trips[0];
@@ -65,7 +73,14 @@ export function ExploreView() {
     if (next !== s.continent) s.setContinent(next);
   };
 
+  const leaveGlobeForExplore = () => {
+    const { mapMode, setMapMode } = useExploreStore.getState();
+    const next = mapModeAfterExploreFocus(mapMode);
+    if (next !== mapMode) setMapMode(next);
+  };
+
   const focusPlace = (p: Pick<PlaceSummary, "coordinates" | "kind">) => {
+    leaveGlobeForExplore();
     followTo(p.coordinates.lng, p.coordinates.lat);
     s.focusOn({ kind: "point", center: [p.coordinates.lng, p.coordinates.lat], zoom: p.kind === "attraction" ? 11.2 : 10 });
   };
@@ -76,6 +91,7 @@ export function ExploreView() {
   };
 
   const selectCountry = (c: Pick<Country, "code" | "bbox">) => {
+    leaveGlobeForExplore();
     s.selectPlace(null);
     const [w, south, e, n] = countryFrame(
       c.bbox as BBox,
@@ -95,6 +111,13 @@ export function ExploreView() {
 
   // Deep links: /explore?place=lauterbrunnen, ?place=wd-q1201304 or ?country=CH
   const deepLinked = useRef(false);
+  useEffect(() => {
+    if (!search.get("place") && !search.get("country")) return;
+    const leaveIfHydrated = () => leaveGlobeForExplore();
+    if (useExploreStore.persist.hasHydrated()) leaveIfHydrated();
+    return useExploreStore.persist.onFinishHydration(leaveIfHydrated);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- leave Globe as soon as a framing link is present
+  }, [search]);
   useEffect(() => {
     if (deepLinked.current) return;
     const slug = search.get("place");
@@ -133,35 +156,47 @@ export function ExploreView() {
 
   return (
     <div className="relative h-full w-full">
-      <AtlasMapLazy
-        places={visiblePlaces}
-        selectedSlug={s.selectedSlug}
-        hoveredSlug={s.hoveredSlug}
-        tripSlugs={overlay.slugs}
-        onSelectPlace={(slug) => s.selectPlace(slug)}
-        onHoverPlace={s.hoverPlace}
-        selectedCountry={s.selectedCountry}
-        onSelectCountry={(code) => {
-          const c = countries.find((x) => x.code === code);
-          if (c) selectCountry(c);
-        }}
-        mode={s.mapMode}
-        terrain3d={s.terrain3d}
-        focus={s.focus}
-        stops={overlay.stops}
-        stays={overlay.stays}
-        routes={overlay.routes}
-        padding={padding}
-        region={s.mapMode === "globe" ? null : region.bounds}
-        globeCountries={countries}
-        liveCodes={countries.filter((c) => c.status === "live").map((c) => c.code)}
-        onGlobeExplore={(code) => {
-          const c = countries.find((x) => x.code === code);
-          if (!c) return;
-          s.setMapMode("classic");
-          selectCountry(c);
-        }}
-      />
+      {hydrated ? (
+        <AtlasMapLazy
+          places={visiblePlaces}
+          selectedSlug={s.selectedSlug}
+          hoveredSlug={s.hoveredSlug}
+          tripSlugs={overlay.slugs}
+          onSelectPlace={(slug) => s.selectPlace(slug)}
+          onHoverPlace={s.hoverPlace}
+          selectedCountry={s.selectedCountry}
+          onSelectCountry={(code) => {
+            const c = countries.find((x) => x.code === code);
+            if (c) selectCountry(c);
+          }}
+          mode={s.mapMode}
+          terrain3d={s.terrain3d}
+          focus={s.focus}
+          stops={overlay.stops}
+          stays={overlay.stays}
+          routes={overlay.routes}
+          padding={padding}
+          region={s.mapMode === "globe" ? null : region.bounds}
+          globeCountries={countries}
+          liveCodes={countries.filter((c) => c.status === "live").map((c) => c.code)}
+          onGlobeExplore={(code) => {
+            const c = countries.find((x) => x.code === code);
+            if (!c) return;
+            leaveGlobeForExplore();
+            selectCountry(c);
+          }}
+        />
+      ) : (
+        <div className="atlas-map-boot relative grid h-full w-full place-items-center bg-[var(--map-boot)]">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static globe still shown before WebGL */}
+          <img
+            src={LANDING_STILL_SRC}
+            alt=""
+            className="atlas-map-boot-still pointer-events-none absolute left-1/2 top-1/2 size-[min(62vh,560px)] -translate-x-1/2 -translate-y-1/2 rounded-full"
+          />
+          <p className="eyebrow animate-pulse">Drawing the map…</p>
+        </div>
+      )}
 
       {/* Top controls */}
       <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex flex-col gap-2 md:inset-x-4 md:top-4">

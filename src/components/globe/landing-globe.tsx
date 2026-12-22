@@ -1,19 +1,23 @@
 "use client";
 
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
-import { outlineLinePositions } from "@/lib/globe/outline-lines";
+import { countryLabelPoints } from "@/lib/globe/country-labels";
+import { labelHitsSafeArea, landingGlobeFrame, type LandingSafeArea } from "@/lib/globe/landing-frame";
+import { lngLatToSphere, outlineLinePositions } from "@/lib/globe/outline-lines";
 import { pickCountry, spherePointToLngLat, type WorldCountry } from "@/lib/globe/pick-country";
+import { landingGlobeWheelZooms } from "@/lib/globe/landing-wheel";
+import { Starfield } from "./starfield";
 
 const R = 1;
-const SPIN_RAD_PER_SEC = 0.035;
+const SPIN_RAD_PER_SEC = 0.06;
 /** Three's SphereGeometry puts u=0 at −X; our lng/lat frame puts ±180° at +Z. */
 const TEXTURE_ALIGN_Y = Math.PI / 2;
 
 function Stars() {
   const positions = useMemo(() => {
-    const n = 4000;
+    const n = 7000;
     const arr = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
       const u = Math.sin(i * 12.9898) * 43758.5453;
@@ -30,7 +34,7 @@ function Stars() {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial size={0.12} sizeAttenuation color="#ffffff" transparent opacity={0.85} />
+      <pointsMaterial size={0.22} sizeAttenuation color="#ffffff" transparent opacity={1} />
     </points>
   );
 }
@@ -65,12 +69,18 @@ function Earth({
   onPick,
   running,
   interacted,
+  labelRoot,
+  safeAreas,
+  onReady,
 }: {
   world: WorldCountry[];
   live: Set<string>;
   onPick: (code: string, name: string) => void;
   running: () => boolean;
   interacted: () => void;
+  labelRoot: RefObject<HTMLDivElement | null>;
+  safeAreas: LandingSafeArea[];
+  onReady: () => void;
 }) {
   const phone = typeof window !== "undefined" && window.innerWidth < 768;
   const [dayMap, ocean, clouds] = useLoader(THREE.TextureLoader, [
@@ -85,16 +95,26 @@ function Earth({
     texture.needsUpdate = true;
     return texture;
   }, [dayMap]);
+  const { size, camera } = useThree();
   const group = useRef<THREE.Group>(null);
   const geo = useRef<THREE.Group>(null);
+  const copySafe = safeAreas[0] ?? { left: 0, top: 0, right: size.width * 0.42, bottom: size.height * 0.55 };
+  const frame = landingGlobeFrame(size.width, size.height, camera.position.z, copySafe);
+  const placement: [number, number, number] = [frame.x, frame.y, 0];
   const cloudMesh = useRef<THREE.Mesh>(null);
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const velocity = useRef({ x: 0, y: 0 });
   const lines = useMemo(() => outlineLinePositions(world, live, R * 1.002), [world, live]);
+  useEffect(() => {
+    onReady();
+  }, [onReady]);
 
   useFrame((_, dt) => {
     const g = group.current;
     if (!g) return;
+    const next = landingGlobeFrame(size.width, size.height, camera.position.z, copySafe);
+    g.position.set(next.x, next.y, 0);
+    g.scale.setScalar(next.scale);
     if (!drag.current) {
       g.rotation.y += velocity.current.x;
       g.rotation.x = THREE.MathUtils.clamp(g.rotation.x + velocity.current.y, -0.6, 0.6);
@@ -113,7 +133,7 @@ function Earth({
   };
 
   return (
-    <group ref={group} rotation={[0.25, -1.2, 0]}>
+    <group ref={group} position={placement} rotation={[0.25, -1.2, 0]} scale={frame.scale}>
       <group ref={geo}>
         <mesh
           rotation={[0, TEXTURE_ALIGN_Y, 0]}
@@ -152,7 +172,7 @@ function Earth({
           <bufferGeometry>
             <bufferAttribute attach="attributes-position" args={[lines.other, 3]} />
           </bufferGeometry>
-          <lineBasicMaterial color="#ffffff" transparent opacity={0.18} />
+          <lineBasicMaterial color="#f3d5d8" transparent opacity={0.42} />
         </lineSegments>
         <lineSegments raycast={() => null}>
           <bufferGeometry>
@@ -171,9 +191,86 @@ function Earth({
             fragmentShader={`varying vec3 vN; void main(){ float i = pow(0.72 - dot(vN, vec3(0.0,0.0,1.0)), 3.0); gl_FragColor = vec4(0.35,0.6,1.0,1.0) * i; }`}
           />
         </mesh>
+        <CountryLabels world={world} live={live} geo={geo} root={labelRoot} safeAreas={safeAreas} />
       </group>
     </group>
   );
+}
+
+function CountryLabels({
+  world,
+  live,
+  geo,
+  root,
+  safeAreas,
+}: {
+  world: WorldCountry[];
+  live: Set<string>;
+  geo: RefObject<THREE.Group | null>;
+  root: RefObject<HTMLDivElement | null>;
+  safeAreas: LandingSafeArea[];
+}) {
+  const { camera, size } = useThree();
+  const labels = useMemo(() => countryLabelPoints(world, live), [world, live]);
+  const nodes = useRef(new Map<string, HTMLDivElement>());
+
+  useEffect(() => {
+    const nodesNow = nodes.current;
+    return () => {
+      root.current?.replaceChildren();
+      nodesNow.clear();
+    };
+  }, [root]);
+
+  useFrame(() => {
+    const group = geo.current;
+    const el = root.current;
+    if (!group || !el) return;
+    if (nodes.current.size !== labels.length) {
+      el.replaceChildren();
+      nodes.current.clear();
+      for (const label of labels) {
+        const node = document.createElement("div");
+        node.textContent = label.name;
+        node.className =
+          "absolute left-0 top-0 whitespace-nowrap text-[12px] font-normal tracking-[0.04em] text-[#f7f4ec] [font-family:var(--font-sans)] [text-shadow:0_1px_3px_rgba(0,0,0,0.85)]";
+        node.style.opacity = "0";
+        el.appendChild(node);
+        nodes.current.set(label.code, node);
+      }
+    }
+    const placed: { x: number; y: number }[] = [];
+    const camDir = camera.position.clone().normalize();
+    for (const label of labels) {
+      const node = nodes.current.get(label.code);
+      if (!node) continue;
+      const [x, y, z] = lngLatToSphere(label.lng, label.lat, R * 1.03);
+      const worldPos = group.localToWorld(new THREE.Vector3(x, y, z));
+      const facing = worldPos.clone().normalize().dot(camDir);
+      const projected = worldPos.clone().project(camera);
+      const sx = (projected.x * 0.5 + 0.5) * size.width;
+      const sy = (-projected.y * 0.5 + 0.5) * size.height;
+      const crowded = placed.some((p) => Math.hypot(p.x - sx, p.y - sy) < 58);
+      const labelWidth = node.offsetWidth || 72;
+      const labelHeight = node.offsetHeight || 16;
+      const overCopy = safeAreas.some((area) => labelHitsSafeArea(sx, sy, labelWidth, labelHeight, area));
+      const visible =
+        facing > 0.22 &&
+        projected.z < 1 &&
+        !crowded &&
+        !overCopy &&
+        sx - labelWidth / 2 > 20 &&
+        sy - labelHeight / 2 > 16 &&
+        sx + labelWidth / 2 < size.width - 20 &&
+        sy + labelHeight / 2 < size.height - 16;
+      node.style.opacity = visible ? "1" : "0";
+      if (!visible) continue;
+      node.style.transform = `translate(${sx}px, ${sy}px) translate(-50%, -50%)`;
+      placed.push({ x: sx, y: sy });
+    }
+  });
+
+  return null;
 }
 
 function Zoom({ interacted }: { interacted: () => void }) {
@@ -181,6 +278,7 @@ function Zoom({ interacted }: { interacted: () => void }) {
   useEffect(() => {
     const el = gl.domElement;
     const onWheel = (e: WheelEvent) => {
+      if (!landingGlobeWheelZooms(e)) return;
       e.preventDefault();
       camera.position.z = THREE.MathUtils.clamp(camera.position.z + e.deltaY * 0.002, 2.2, 5);
       interacted();
@@ -223,6 +321,8 @@ export default function LandingGlobe(props: {
   running: () => boolean;
   interacted: () => void;
   active: boolean;
+  safeAreas: LandingSafeArea[];
+  onReady: () => void;
 }) {
   const [visible, setVisible] = useState(true);
   useEffect(() => {
@@ -231,19 +331,34 @@ export default function LandingGlobe(props: {
     return () => document.removeEventListener("visibilitychange", onVis);
   }, []);
   const phone = typeof window !== "undefined" && window.innerWidth < 768;
+  const labelRoot = useRef<HTMLDivElement>(null);
   return (
-    <Canvas
-      camera={{ position: [0, 0, 3.1], fov: 40 }}
-      dpr={[1, phone ? 1.5 : 2]}
-      frameloop={visible && props.active ? "always" : "never"}
-      gl={{ antialias: true, alpha: true }}
-    >
-      <ambientLight intensity={0.35} />
-      <directionalLight position={[5, 2, 3]} intensity={2.2} />
-      <Stars />
-      <MilkyWay />
-      <Earth world={props.world} live={props.live} onPick={props.onPick} running={props.running} interacted={props.interacted} />
-      <Zoom interacted={props.interacted} />
-    </Canvas>
+    <div className="absolute inset-0">
+      <Starfield />
+      <Canvas
+        className="relative z-[1] h-full w-full"
+        camera={{ position: [0, 0, phone ? 4.05 : 3.45], fov: 40 }}
+        dpr={[1, phone ? 1.5 : 2]}
+        frameloop={visible && props.active ? "always" : "never"}
+        gl={{ antialias: true, alpha: true }}
+      >
+        <ambientLight intensity={0.35} />
+        <directionalLight position={[5, 2, 3]} intensity={2.2} />
+        <Stars />
+        <MilkyWay />
+        <Earth
+          world={props.world}
+          live={props.live}
+          onPick={props.onPick}
+          running={props.running}
+          interacted={props.interacted}
+          labelRoot={labelRoot}
+          safeAreas={props.safeAreas}
+          onReady={props.onReady}
+        />
+        <Zoom interacted={props.interacted} />
+      </Canvas>
+      <div ref={labelRoot} className="pointer-events-none absolute inset-0 z-[2] overflow-hidden" />
+    </div>
   );
 }

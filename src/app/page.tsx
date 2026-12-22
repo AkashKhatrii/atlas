@@ -19,21 +19,22 @@ export default function Home() {
 
   return (
     <>
+      <link rel="preload" href="/globe/earth-globe-still.webp" as="image" />
       <LandingHero
         liveCodes={liveCodes}
         cards={cards}
         overlay={
-          <div className="pointer-events-none mx-auto flex max-w-5xl flex-col px-5 pt-8 text-white md:px-10">
+          <div className="pointer-events-none mx-auto flex max-w-6xl flex-col px-5 pt-8 text-white md:px-10">
             <header className="flex items-center gap-2">
               <AtlasMark />
               <span className="font-display text-[22px] tracking-[0.06em] text-white">ATLAS</span>
             </header>
-            <section className="mt-12 max-w-xl md:mt-16">
+            <section data-landing-copy="" className="mt-10 max-w-md md:mt-16 md:max-w-[min(32rem,40vw)]">
               <p className="eyebrow text-white/80">Explore the world · Plan your journey</p>
-              <h1 className="mt-2 font-display text-[44px] leading-[1.02] text-white md:text-[56px]">
+              <h1 className="mt-2 font-display text-[40px] leading-[1.02] text-white md:text-[56px]">
                 A trip that makes sense, from the first idea to the last train.
               </h1>
-              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/80">
+              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/85">
                 Answer four quick questions and ATLAS drafts a day-by-day route through {liveCount} countries of curated places — with
                 night stays, real timetables where they exist, and nothing invented.
               </p>

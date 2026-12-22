@@ -1,0 +1,902 @@
+[
+  {
+    "code": "AX",
+    "name": "Åland",
+    "currency": "",
+    "bbox": [
+      19.519,
+      60.012,
+      20.611,
+      60.406
+    ],
+    "center": {
+      "lng": 19.87,
+      "lat": 60.156
+    }
+  },
+  {
+    "code": "AL",
+    "name": "Albania",
+    "currency": "",
+    "bbox": [
+      19.281,
+      39.654,
+      21.031,
+      42.648
+    ],
+    "center": {
+      "lng": 20.114,
+      "lat": 40.655
+    }
+  },
+  {
+    "code": "AD",
+    "name": "Andorra",
+    "currency": "",
+    "bbox": [
+      1.415,
+      42.434,
+      1.74,
+      42.643
+    ],
+    "center": {
+      "lng": 1.539,
+      "lat": 42.548
+    }
+  },
+  {
+    "code": "AM",
+    "name": "Armenia",
+    "currency": "",
+    "bbox": [
+      43.439,
+      38.869,
+      46.585,
+      41.291
+    ],
+    "center": {
+      "lng": 44.801,
+      "lat": 40.459
+    }
+  },
+  {
+    "code": "AT",
+    "name": "Austria",
+    "currency": "",
+    "bbox": [
+      9.524,
+      46.4,
+      17.147,
+      49.001
+    ],
+    "center": {
+      "lng": 14.131,
+      "lat": 47.519
+    }
+  },
+  {
+    "code": "AZ",
+    "name": "Azerbaijan",
+    "currency": "",
+    "bbox": [
+      44.768,
+      38.399,
+      50.366,
+      41.891
+    ],
+    "center": {
+      "lng": 47.211,
+      "lat": 40.402
+    }
+  },
+  {
+    "code": "BY",
+    "name": "Belarus",
+    "currency": "",
+    "bbox": [
+      23.175,
+      51.265,
+      32.71,
+      56.146
+    ],
+    "center": {
+      "lng": 28.418,
+      "lat": 53.822
+    }
+  },
+  {
+    "code": "BE",
+    "name": "Belgium",
+    "currency": "",
+    "bbox": [
+      2.525,
+      49.511,
+      6.364,
+      51.491
+    ],
+    "center": {
+      "lng": 4.8,
+      "lat": 50.785
+    }
+  },
+  {
+    "code": "BA",
+    "name": "Bosnia and Herzegovina",
+    "currency": "",
+    "bbox": [
+      15.737,
+      42.56,
+      19.584,
+      45.277
+    ],
+    "center": {
+      "lng": 18.068,
+      "lat": 44.091
+    }
+  },
+  {
+    "code": "BG",
+    "name": "Bulgaria",
+    "currency": "",
+    "bbox": [
+      22.344,
+      41.244,
+      28.585,
+      44.238
+    ],
+    "center": {
+      "lng": 25.157,
+      "lat": 42.509
+    }
+  },
+  {
+    "code": "HR",
+    "name": "Croatia",
+    "currency": "",
+    "bbox": [
+      13.517,
+      42.433,
+      19.401,
+      46.535
+    ],
+    "center": {
+      "lng": 16.372,
+      "lat": 45.806
+    }
+  },
+  {
+    "code": "CY",
+    "name": "Cyprus",
+    "currency": "",
+    "bbox": [
+      32.301,
+      34.57,
+      34.05,
+      35.183
+    ],
+    "center": {
+      "lng": 33.084,
+      "lat": 34.913
+    }
+  },
+  {
+    "code": "CZ",
+    "name": "Czech Republic",
+    "currency": "",
+    "bbox": [
+      12.09,
+      48.576,
+      18.832,
+      51.038
+    ],
+    "center": {
+      "lng": 15.378,
+      "lat": 49.882
+    }
+  },
+  {
+    "code": "DK",
+    "name": "Denmark",
+    "currency": "",
+    "bbox": [
+      8.121,
+      54.629,
+      15.137,
+      57.737
+    ],
+    "center": {
+      "lng": 9.018,
+      "lat": 55.967
+    }
+  },
+  {
+    "code": "EE",
+    "name": "Estonia",
+    "currency": "",
+    "bbox": [
+      21.854,
+      57.525,
+      28.151,
+      59.639
+    ],
+    "center": {
+      "lng": 25.867,
+      "lat": 58.725
+    }
+  },
+  {
+    "code": "FO",
+    "name": "Faroe Islands",
+    "currency": "",
+    "bbox": [
+      -7.423,
+      61.414,
+      -6.406,
+      62.356
+    ],
+    "center": {
+      "lng": -7.058,
+      "lat": 62.186
+    }
+  },
+  {
+    "code": "FI",
+    "name": "Finland",
+    "currency": "",
+    "bbox": [
+      20.622,
+      59.816,
+      31.537,
+      70.065
+    ],
+    "center": {
+      "lng": 27.276,
+      "lat": 63.252
+    }
+  },
+  {
+    "code": "FR",
+    "name": "France",
+    "currency": "",
+    "bbox": [
+      -4.762,
+      41.385,
+      9.556,
+      51.097
+    ],
+    "center": {
+      "lng": 2.552,
+      "lat": 46.696
+    }
+  },
+  {
+    "code": "GE",
+    "name": "Georgia",
+    "currency": "",
+    "bbox": [
+      39.978,
+      41.07,
+      46.673,
+      43.57
+    ],
+    "center": {
+      "lng": 43.736,
+      "lat": 41.87
+    }
+  },
+  {
+    "code": "DE",
+    "name": "Germany",
+    "currency": "",
+    "bbox": [
+      5.858,
+      47.279,
+      15.017,
+      55.059
+    ],
+    "center": {
+      "lng": 9.678,
+      "lat": 50.962
+    }
+  },
+  {
+    "code": "GR",
+    "name": "Greece",
+    "currency": "",
+    "bbox": [
+      19.646,
+      34.934,
+      28.232,
+      41.744
+    ],
+    "center": {
+      "lng": 21.726,
+      "lat": 39.493
+    }
+  },
+  {
+    "code": "GG",
+    "name": "Guernsey",
+    "currency": "",
+    "bbox": [
+      -2.646,
+      49.429,
+      -2.512,
+      49.507
+    ],
+    "center": {
+      "lng": -2.562,
+      "lat": 49.464
+    }
+  },
+  {
+    "code": "HU",
+    "name": "Hungary",
+    "currency": "",
+    "bbox": [
+      16.093,
+      45.753,
+      22.877,
+      48.553
+    ],
+    "center": {
+      "lng": 19.448,
+      "lat": 47.087
+    }
+  },
+  {
+    "code": "IS",
+    "name": "Iceland",
+    "currency": "",
+    "bbox": [
+      -24.476,
+      63.407,
+      -13.556,
+      66.526
+    ],
+    "center": {
+      "lng": -18.674,
+      "lat": 64.779
+    }
+  },
+  {
+    "code": "IE",
+    "name": "Ireland",
+    "currency": "",
+    "bbox": [
+      -10.39,
+      51.474,
+      -6.027,
+      55.366
+    ],
+    "center": {
+      "lng": -7.799,
+      "lat": 53.079
+    }
+  },
+  {
+    "code": "IM",
+    "name": "Isle of Man",
+    "currency": "",
+    "bbox": [
+      -4.785,
+      54.059,
+      -4.338,
+      54.407
+    ],
+    "center": {
+      "lng": -4.53,
+      "lat": 54.221
+    }
+  },
+  {
+    "code": "IT",
+    "name": "Italy",
+    "currency": "",
+    "bbox": [
+      6.628,
+      36.688,
+      18.486,
+      47.082
+    ],
+    "center": {
+      "lng": 11.077,
+      "lat": 44.732
+    }
+  },
+  {
+    "code": "JE",
+    "name": "Jersey",
+    "currency": "",
+    "bbox": [
+      -2.236,
+      49.17,
+      -2.01,
+      49.266
+    ],
+    "center": {
+      "lng": -2.09,
+      "lat": 49.221
+    }
+  },
+  {
+    "code": "XK",
+    "name": "Kosovo",
+    "currency": "",
+    "bbox": [
+      20.029,
+      41.854,
+      21.753,
+      43.261
+    ],
+    "center": {
+      "lng": 20.861,
+      "lat": 42.594
+    }
+  },
+  {
+    "code": "LV",
+    "name": "Latvia",
+    "currency": "",
+    "bbox": [
+      21.015,
+      55.668,
+      28.202,
+      58.063
+    ],
+    "center": {
+      "lng": 25.459,
+      "lat": 57.067
+    }
+  },
+  {
+    "code": "LI",
+    "name": "Liechtenstein",
+    "currency": "",
+    "bbox": [
+      9.479,
+      47.057,
+      9.611,
+      47.271
+    ],
+    "center": {
+      "lng": 9.559,
+      "lat": 47.111
+    }
+  },
+  {
+    "code": "LT",
+    "name": "Lithuania",
+    "currency": "",
+    "bbox": [
+      20.9,
+      53.893,
+      26.776,
+      56.411
+    ],
+    "center": {
+      "lng": 24.09,
+      "lat": 55.104
+    }
+  },
+  {
+    "code": "LU",
+    "name": "Luxembourg",
+    "currency": "",
+    "bbox": [
+      5.725,
+      49.445,
+      6.494,
+      50.167
+    ],
+    "center": {
+      "lng": 6.078,
+      "lat": 49.734
+    }
+  },
+  {
+    "code": "MV",
+    "name": "Maldives",
+    "currency": "",
+    "bbox": [
+      72.6,
+      -0.7,
+      73.8,
+      7.1
+    ],
+    "center": {
+      "lng": 73.508,
+      "lat": 4.174
+    }
+  },
+  {
+    "code": "MT",
+    "name": "Malta",
+    "currency": "",
+    "bbox": [
+      14.18,
+      35.82,
+      14.566,
+      36.076
+    ],
+    "center": {
+      "lng": 14.433,
+      "lat": 35.893
+    }
+  },
+  {
+    "code": "MU",
+    "name": "Mauritius",
+    "currency": "",
+    "bbox": [
+      57.2,
+      -20.6,
+      63.6,
+      -19.2
+    ],
+    "center": {
+      "lng": 57.566,
+      "lat": -20.3
+    }
+  },
+  {
+    "code": "MD",
+    "name": "Moldova",
+    "currency": "",
+    "bbox": [
+      26.619,
+      45.45,
+      30.131,
+      48.478
+    ],
+    "center": {
+      "lng": 28.488,
+      "lat": 47.435
+    }
+  },
+  {
+    "code": "MC",
+    "name": "Monaco",
+    "currency": "",
+    "bbox": [
+      7.378,
+      43.732,
+      7.439,
+      43.771
+    ],
+    "center": {
+      "lng": 7.398,
+      "lat": 43.74
+    }
+  },
+  {
+    "code": "ME",
+    "name": "Montenegro",
+    "currency": "",
+    "bbox": [
+      18.436,
+      41.869,
+      20.348,
+      43.542
+    ],
+    "center": {
+      "lng": 19.144,
+      "lat": 42.803
+    }
+  },
+  {
+    "code": "NL",
+    "name": "Netherlands",
+    "currency": "",
+    "bbox": [
+      3.35,
+      50.75,
+      7.197,
+      53.625
+    ],
+    "center": {
+      "lng": 5.611,
+      "lat": 52.422
+    }
+  },
+  {
+    "code": "MK",
+    "name": "North Macedonia",
+    "currency": "",
+    "bbox": [
+      20.449,
+      40.85,
+      23.006,
+      42.358
+    ],
+    "center": {
+      "lng": 21.556,
+      "lat": 41.558
+    }
+  },
+  {
+    "code": "NO",
+    "name": "Norway",
+    "currency": "",
+    "bbox": [
+      -9.099,
+      58.021,
+      33.629,
+      80.478
+    ],
+    "center": {
+      "lng": 9.68,
+      "lat": 61.357
+    }
+  },
+  {
+    "code": "PL",
+    "name": "Poland",
+    "currency": "",
+    "bbox": [
+      14.129,
+      49.021,
+      24.106,
+      54.838
+    ],
+    "center": {
+      "lng": 19.49,
+      "lat": 51.99
+    }
+  },
+  {
+    "code": "PT",
+    "name": "Portugal",
+    "currency": "",
+    "bbox": [
+      -31.283,
+      32.648,
+      -6.212,
+      42.137
+    ],
+    "center": {
+      "lng": -8.272,
+      "lat": 39.607
+    }
+  },
+  {
+    "code": "RO",
+    "name": "Romania",
+    "currency": "",
+    "bbox": [
+      20.242,
+      43.671,
+      29.706,
+      48.263
+    ],
+    "center": {
+      "lng": 24.973,
+      "lat": 45.733
+    }
+  },
+  {
+    "code": "SM",
+    "name": "San Marino",
+    "currency": "",
+    "bbox": [
+      12.397,
+      43.894,
+      12.515,
+      43.99
+    ],
+    "center": {
+      "lng": 12.441,
+      "lat": 43.934
+    }
+  },
+  {
+    "code": "RS",
+    "name": "Serbia",
+    "currency": "",
+    "bbox": [
+      18.839,
+      42.242,
+      22.977,
+      46.169
+    ],
+    "center": {
+      "lng": 20.788,
+      "lat": 44.19
+    }
+  },
+  {
+    "code": "SC",
+    "name": "Seychelles",
+    "currency": "",
+    "bbox": [
+      46.2,
+      -10.3,
+      56.1,
+      -3.6
+    ],
+    "center": {
+      "lng": 55.48,
+      "lat": -4.677
+    }
+  },
+  {
+    "code": "SK",
+    "name": "Slovakia",
+    "currency": "",
+    "bbox": [
+      16.863,
+      47.763,
+      22.539,
+      49.598
+    ],
+    "center": {
+      "lng": 19.05,
+      "lat": 48.734
+    }
+  },
+  {
+    "code": "SI",
+    "name": "Slovenia",
+    "currency": "",
+    "bbox": [
+      13.378,
+      45.428,
+      16.516,
+      46.863
+    ],
+    "center": {
+      "lng": 14.915,
+      "lat": 46.061
+    }
+  },
+  {
+    "code": "ES",
+    "name": "Spain",
+    "currency": "",
+    "bbox": [
+      -18.161,
+      27.646,
+      4.322,
+      43.765
+    ],
+    "center": {
+      "lng": -3.465,
+      "lat": 40.091
+    }
+  },
+  {
+    "code": "LK",
+    "name": "Sri Lanka",
+    "currency": "",
+    "bbox": [
+      79.6,
+      5.85,
+      81.95,
+      9.9
+    ],
+    "center": {
+      "lng": 80.705,
+      "lat": 7.581
+    }
+  },
+  {
+    "code": "SE",
+    "name": "Sweden",
+    "currency": "",
+    "bbox": [
+      11.147,
+      55.346,
+      24.155,
+      69.037
+    ],
+    "center": {
+      "lng": 19.017,
+      "lat": 65.859
+    }
+  },
+  {
+    "code": "CH",
+    "name": "Switzerland",
+    "currency": "",
+    "bbox": [
+      5.97,
+      45.83,
+      10.455,
+      47.776
+    ],
+    "center": {
+      "lng": 7.464,
+      "lat": 46.719
+    }
+  },
+  {
+    "code": "TH",
+    "name": "Thailand",
+    "currency": "",
+    "bbox": [
+      97.374,
+      5.637,
+      105.641,
+      20.424
+    ],
+    "center": {
+      "lng": 101.073,
+      "lat": 15.46
+    }
+  },
+  {
+    "code": "TR",
+    "name": "Turkey",
+    "currency": "",
+    "bbox": [
+      25.669,
+      35.831,
+      44.817,
+      42.093
+    ],
+    "center": {
+      "lng": 34.508,
+      "lat": 39.345
+    }
+  },
+  {
+    "code": "UA",
+    "name": "Ukraine",
+    "currency": "",
+    "bbox": [
+      22.132,
+      45.234,
+      40.128,
+      52.354
+    ],
+    "center": {
+      "lng": 32.141,
+      "lat": 49.725
+    }
+  },
+  {
+    "code": "AE",
+    "name": "United Arab Emirates",
+    "currency": "",
+    "bbox": [
+      51.568,
+      22.621,
+      56.388,
+      26.068
+    ],
+    "center": {
+      "lng": 54.547,
+      "lat": 23.466
+    }
+  },
+  {
+    "code": "GB",
+    "name": "United Kingdom",
+    "currency": "",
+    "bbox": [
+      -8.145,
+      50.021,
+      1.747,
+      60.832
+    ],
+    "center": {
+      "lng": -2.116,
+      "lat": 54.403
+    }
+  },
+  {
+    "code": "VA",
+    "name": "Vatican City",
+    "currency": "",
+    "bbox": [
+      12.428,
+      41.898,
+      12.439,
+      41.906
+    ],
+    "center": {
+      "lng": 12.453,
+      "lat": 41.903
+    }
+  }
+]

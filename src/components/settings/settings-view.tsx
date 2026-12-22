@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { CloudUpload, Download, LoaderCircle, LogOut, Mail, Trash } from "lucide-react";
+import { CloudUpload, Download, LoaderCircle, LogOut, Mail, Monitor, Moon, Sun, Trash } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { MODE_LABELS } from "@/components/routing/mode-icon";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,7 @@ import type { DistanceUnit } from "@/lib/units";
 import { clamp } from "@/lib/utils";
 import { useAuth } from "@/stores/auth";
 import { usePreferences } from "@/stores/preferences";
+import { useThemeStore, type ThemePreference } from "@/stores/theme";
 import { toast } from "@/stores/toast";
 import { CURRENCIES, type CurrencyCode } from "@/types/domain";
 
@@ -30,6 +31,7 @@ export function SettingsView() {
         <h1 className="mt-1 font-display text-[42px] leading-none text-pine">Settings</h1>
         <div className="mt-8 flex flex-col gap-5">
           <AccountSection />
+          <AppearanceSection />
           <PreferencesSection />
           <DeviceDataSection />
           <AboutSection />
@@ -215,6 +217,26 @@ function SignedIn({ email }: { email: string }) {
 }
 
 // ── Preferences ─────────────────────────────────────────────────────────────
+
+function AppearanceSection() {
+  const { theme, setTheme } = useThemeStore();
+  return (
+    <Section title="Appearance" description="Dark mode also switches the Classic and Terrain maps to a night palette.">
+      <Row label="Theme" hint="System follows your device setting.">
+        <Segmented<ThemePreference>
+          label="Theme"
+          value={theme}
+          onChange={setTheme}
+          options={[
+            { value: "light", label: <><Sun /> Light</> },
+            { value: "dark", label: <><Moon /> Dark</> },
+            { value: "system", label: <><Monitor /> System</> },
+          ]}
+        />
+      </Row>
+    </Section>
+  );
+}
 
 function PreferencesSection() {
   const prefs = usePreferences();

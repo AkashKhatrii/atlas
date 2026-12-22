@@ -1,0 +1,121 @@
+import { z } from "zod";
+import { CURRENCIES } from "@/types/domain";
+import { BUDGET_CATEGORIES, DAY_ITEM_KINDS, TRAVEL_MODES } from "@/features/itineraries/types";
+
+const slug = z.string().regex(/^[a-z0-9-]{1,80}$/);
+const id = z.string().min(1).max(80);
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+const minutes = z.number().int().min(5).max(16 * 60);
+
+export const travelModeSchema = z.enum(TRAVEL_MODES);
+
+const sourceRefSchema = z.object({
+  url: z.url().max(600),
+  title: z.string().max(200).optional(),
+  retrievedAt: z.string().max(40).optional(),
+});
+
+export const reservationSchema = z.object({
+  ref: z.string().max(120).optional(),
+  time: clock.optional(),
+  confirmed: z.boolean(),
+  note: z.string().max(500).optional(),
+});
+
+export const restaurantPickSchema = z.object({
+  id,
+  kind: z.enum(["venue", "area"]),
+  name: z.string().min(1).max(160),
+  cuisine: z.string().max(80).optional(),
+  priceRange: z.enum(["$", "$$", "$$$", "$$$$"]).optional(),
+  rating: z.object({ value: z.number().min(0).max(5), source: sourceRefSchema }).optional(),
+  location: z.string().max(200).optional(),
+  note: z.string().max(500).optional(),
+  source: sourceRefSchema.optional(),
+  provenance: z.enum(["user", "research"]),
+});
+
+export const dayItemSchema = z.object({
+  id,
+  kind: z.enum(DAY_ITEM_KINDS),
+  meal: z.enum(["lunch", "dinner"]).optional(),
+  title: z.string().max(160).optional(),
+  time: clock.optional(),
+  durationMin: minutes.optional(),
+  note: z.string().max(1000).optional(),
+  skipped: z.boolean().optional(),
+  completed: z.boolean().optional(),
+  restaurants: z.array(restaurantPickSchema).max(6).optional(),
+});
+
+export const tripStopSchema = z.object({
+  id,
+  placeSlug: slug,
+  note: z.string().max(2000).optional(),
+  aiNote: z.string().max(2000).optional(),
+  instructions: z.string().max(2000).optional(),
+  activities: z.array(z.string().max(240)).max(12).optional(),
+  startTime: clock.optional(),
+  durationMin: minutes.optional(),
+  completed: z.boolean().optional(),
+  reservation: reservationSchema.optional(),
+  userAdded: z.boolean().optional(),
+});
+
+export const tripDaySchema = z.object({
+  id,
+  note: z.string().max(2000).optional(),
+  summary: z.string().max(500).optional(),
+  aiNote: z.string().max(2000).optional(),
+  instructions: z.string().max(2000).optional(),
+  diningNote: z.string().max(1000).optional(),
+  stops: z.array(tripStopSchema).max(30),
+  items: z.array(dayItemSchema).max(20).optional(),
+  stay: slug.optional(),
+});
+
+export const expenseSchema = z.object({
+  id,
+  category: z.enum(BUDGET_CATEGORIES),
+  label: z.string().min(1).max(200),
+  amount: z.number().nonnegative().max(1_000_000),
+  currency: z.enum(CURRENCIES),
+  paid: z.boolean(),
+  date: isoDate.optional(),
+});
+
+export const tripSchema = z.object({
+  id,
+  name: z.string().min(1).max(120),
+  startDate: isoDate.nullable(),
+  travelers: z.number().int().min(1).max(50),
+  rooms: z.number().int().min(1).max(50).optional(),
+  defaultMode: travelModeSchema,
+  legModes: z.record(z.string().max(170), travelModeSchema),
+  days: z.array(tripDaySchema).min(1).max(60),
+  expenses: z.array(expenseSchema).max(500),
+  notes: z.string().max(5000).optional(),
+  instructions: z.string().max(2000).optional(),
+  preferences: z
+    .object({
+      interests: z.array(z.string().max(40)).max(20),
+      exclusions: z.array(z.string().max(40)).max(10),
+      preferences: z.array(z.string().max(40)).max(20),
+      firstVisit: z.boolean().optional(),
+      party: z.enum(["solo", "couple", "family", "friends"]).optional(),
+    })
+    .optional(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+
+/** Cloud trips are stored under UUID primary keys. */
+export const cloudTripSchema = tripSchema.extend({
+  id: z.uuid(),
+  days: z
+    .array(tripDaySchema.extend({ id: z.uuid(), stops: z.array(tripStopSchema.extend({ id: z.uuid() })).max(30) }))
+    .min(1)
+    .max(60),
+  expenses: z.array(expenseSchema.extend({ id: z.uuid() })).max(500),
+});
