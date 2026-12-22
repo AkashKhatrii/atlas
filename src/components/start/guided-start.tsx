@@ -1,27 +1,40 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Check, LoaderCircle, Minus, Plus, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Compass, LoaderCircle, Minus, Plus, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { NewTripDialog } from "@/components/itinerary/trips-overview";
 import { CategoryIcon } from "@/components/map/category-icon";
 import { ModeIcon, MODE_LABELS } from "@/components/routing/mode-icon";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { CATEGORY_STYLES } from "@/config/categories";
 import { useCountries } from "@/features/destinations/hooks";
 import type { DraftResult, Pace } from "@/features/itineraries/draft";
 import { useCreateTrip } from "@/features/itineraries/hooks";
-import { TRAVEL_MODES, type TravelMode } from "@/features/itineraries/types";
+import { TRAVEL_MODES, type PlanningMode, type TravelMode } from "@/features/itineraries/types";
 import { cn } from "@/lib/utils";
 import { usePreferences } from "@/stores/preferences";
 import { toast } from "@/stores/toast";
 import { CATEGORIES, EXCLUSIONS, EXPERIENCE_TYPES, type Category, type Exclusion, type ExperienceType } from "@/types/domain";
 
-const STEPS = ["Where", "When", "Who", "Pace"] as const;
+const STEPS = ["Where", "When", "Who", "Pace", "Plan"] as const;
 const MAX_COUNTRIES = 5;
 const INTERESTS = CATEGORIES.filter((c) => c !== "city");
+
+type AiStageId = "intent" | "research" | "route" | "days" | "validate" | "review";
+const AI_STAGES: { id: AiStageId; label: string }[] = [
+  { id: "intent", label: "Understanding your travel preferences" },
+  { id: "research", label: "Researching destinations and experiences" },
+  { id: "route", label: "Designing your route and overnight stays" },
+  { id: "days", label: "Building your daily itinerary" },
+  { id: "validate", label: "Checking travel times and opening hours" },
+  { id: "review", label: "Reviewing and refining your trip" },
+];
+
+type StageState = { status: "pending" | "running" | "done"; detail?: string };
 
 const PACE_OPTIONS: { value: Pace; label: string; hint: string }[] = [
   { value: "relaxed", label: "Relaxed", hint: "Fewer stops, more breaks, lighter travel days" },
@@ -29,15 +42,57 @@ const PACE_OPTIONS: { value: Pace; label: string; hint: string }[] = [
   { value: "packed", label: "Packed", hint: "Longer days, still within practical travel time" },
 ];
 
-async function requestDraft(body: unknown): Promise<DraftResult> {
+async function requestDraft(body: unknown, signal?: AbortSignal): Promise<DraftResult> {
   const res = await fetch("/api/trips/draft", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
+    signal,
   });
   const data = (await res.json().catch(() => ({}))) as DraftResult & { error?: string };
   if (!res.ok) throw new Error(data.error ?? "Couldn't build a draft right now.");
   return data;
+}
+
+async function requestAiDraft(
+  body: unknown,
+  onProgress: (event: { stage: AiStageId; status: "running" | "done"; detail?: string }) => void,
+  signal: AbortSignal,
+): Promise<DraftResult> {
+  const res = await fetch("/api/trips/draft/ai", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal,
+  });
+  if (!res.ok) {
+    const data = (await res.json().catch(() => ({}))) as { error?: string };
+    throw new Error(data.error ?? "AI planning couldn't start right now.");
+  }
+  const reader = res.body?.getReader();
+  if (!reader) throw new Error("AI planning stream was unavailable.");
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let result: DraftResult | null = null;
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split("\n");
+    buffer = lines.pop() ?? "";
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      const msg = JSON.parse(line) as
+        | { type: "progress"; event: { stage: AiStageId; status: "running" | "done"; detail?: string } }
+        | { type: "complete"; result: DraftResult }
+        | { type: "error"; error: string };
+      if (msg.type === "progress") onProgress(msg.event);
+      else if (msg.type === "complete") result = msg.result;
+      else if (msg.type === "error") throw new Error(msg.error);
+    }
+  }
+  if (!result) throw new Error("AI planning ended without a completed itinerary.");
+  return result;
 }
 
 export function GuidedStart() {
@@ -71,8 +126,15 @@ export function GuidedStart() {
   const [stayStyle, setStayStyle] = useState<"one-base" | "few-bases" | "flexible">("few-bases");
   const [visitAllCountries, setVisitAllCountries] = useState(true);
   const [maxTravelMin, setMaxTravelMin] = useState<number | "">("");
+  const [instructions, setInstructions] = useState("");
+  const [planningMode, setPlanningMode] = useState<PlanningMode>("ai");
+  const [stages, setStages] = useState<Record<AiStageId, StageState>>(() =>
+    Object.fromEntries(AI_STAGES.map((s) => [s.id, { status: "pending" }])) as Record<AiStageId, StageState>,
+  );
+  const abortRef = useRef<AbortController | null>(null);
   const [building, setBuilding] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [aiFailed, setAiFailed] = useState(false);
   const [emptyOpen, setEmptyOpen] = useState(false);
 
   const toggleCountry = (code: string) =>
@@ -84,46 +146,71 @@ export function GuidedStart() {
 
   const canNext = step !== 0 || picked.length > 0;
 
-  const build = async () => {
+  const build = async (modeOverride?: PlanningMode) => {
+    const activeMode = modeOverride ?? planningMode;
     setBuilding(true);
     setError(null);
+    setAiFailed(false);
+    const controller = new AbortController();
+    abortRef.current = controller;
+    if (activeMode === "ai") {
+      setStages(Object.fromEntries(AI_STAGES.map((s) => [s.id, { status: "pending" }])) as Record<AiStageId, StageState>);
+    }
+    const payload = {
+      countries: picked,
+      days,
+      startDate: startDate || null,
+      travelers,
+      mode,
+      pace,
+      interests,
+      exclusions,
+      preferences,
+      firstVisit,
+      party,
+      arrivalPlace: arrivalPlace.trim() || null,
+      departurePlace: departurePlace.trim() || null,
+      arrivalTime: arrivalTime || null,
+      departureTime: departureTime || null,
+      walkingTolerance,
+      stayStyle,
+      visitAllCountries: picked.length > 1 ? visitAllCountries : true,
+      maxTravelMin: maxTravelMin === "" ? null : maxTravelMin,
+      instructions: instructions.trim() || undefined,
+      planningMode: activeMode,
+    };
     try {
-      const { trip, warnings, assumptions } = await requestDraft({
-        countries: picked,
-        days,
-        startDate: startDate || null,
-        travelers,
-        mode,
-        pace,
-        interests,
-        exclusions,
-        preferences,
-        firstVisit,
-        party,
-        arrivalPlace: arrivalPlace.trim() || null,
-        departurePlace: departurePlace.trim() || null,
-        arrivalTime: arrivalTime || null,
-        departureTime: departureTime || null,
-        walkingTolerance,
-        stayStyle,
-        visitAllCountries: picked.length > 1 ? visitAllCountries : true,
-        maxTravelMin: maxTravelMin === "" ? null : maxTravelMin,
-      });
+      const { trip, warnings, assumptions } =
+        activeMode === "ai"
+          ? await requestAiDraft(
+              payload,
+              (ev) => setStages((prev) => ({ ...prev, [ev.stage]: { status: ev.status, detail: ev.detail } })),
+              controller.signal,
+            )
+          : await requestDraft(payload, controller.signal);
       create.mutate(trip, {
         onSuccess: (saved) => {
           router.push(`/trips/${saved.id}`);
           toast({
-            title: "Your draft is ready",
-            description: [...(assumptions ?? []), ...warnings].slice(0, 3).join(" ") || "Built from your answers. Change anything — drag stops, swap stays, add days.",
+            title: activeMode === "ai" ? "Your AI-planned trip is ready" : "Your draft is ready",
+            description:
+              [...(assumptions ?? []), ...warnings].slice(0, 3).join(" ") ||
+              "Built from your answers. Change anything — drag stops, swap stays, add days.",
           });
         },
         onSettled: () => setBuilding(false),
       });
     } catch (e) {
-      setError((e as Error).message);
+      const aborted = controller.signal.aborted;
+      setError(aborted ? "Planning cancelled. Your answers are still here." : (e as Error).message);
+      if (activeMode === "ai" && !aborted) setAiFailed(true);
       setBuilding(false);
+    } finally {
+      abortRef.current = null;
     }
   };
+
+  const cancelBuild = () => abortRef.current?.abort();
 
   return (
     <div className="h-full overflow-y-auto scroll-thin">
@@ -414,10 +501,132 @@ export function GuidedStart() {
             </div>
           )}
 
+          {step === 4 && (
+            <div className="flex flex-col gap-6">
+              <div>
+                <Label htmlFor="trip-instructions">Anything else we should know? (optional)</Label>
+                <textarea
+                  id="trip-instructions"
+                  rows={3}
+                  value={instructions}
+                  onChange={(e) => setInstructions(e.target.value)}
+                  disabled={building}
+                  placeholder="e.g. First time in Italy — iconic sights, great food, relaxed pace, not too many museums. Skip Gornergrat."
+                  className="mt-1.5 w-full rounded-xl border border-line-strong bg-white/80 px-3.5 py-2.5 text-[13.5px] text-ink placeholder:text-faint focus:border-forest focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <Label>How should ATLAS plan your trip?</Label>
+                <div className="mt-2 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Planning mode">
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={planningMode === "ai"}
+                    disabled={building}
+                    onClick={() => {
+                      setPlanningMode("ai");
+                      setError(null);
+                      setAiFailed(false);
+                    }}
+                    className={cn(
+                      "flex flex-col items-start gap-2 rounded-2xl border p-4 text-left transition-colors",
+                      planningMode === "ai"
+                        ? "border-forest bg-sage-50/70 ring-1 ring-forest/30"
+                        : "border-line-strong bg-white/60 hover:border-forest/40",
+                    )}
+                  >
+                    <div className="flex w-full items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[14px] font-bold text-pine">
+                        <Sparkles className="size-4 text-forest" /> AI-Powered Planning
+                      </span>
+                      <Badge tone="live">Recommended</Badge>
+                    </div>
+                    <p className="text-[12.5px] leading-relaxed text-muted">
+                      Let ATLAS research your destination and design a personalized itinerary based on your interests, travel style and preferences.
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={planningMode === "standard"}
+                    disabled={building}
+                    onClick={() => {
+                      setPlanningMode("standard");
+                      setError(null);
+                      setAiFailed(false);
+                    }}
+                    className={cn(
+                      "flex flex-col items-start gap-2 rounded-2xl border p-4 text-left transition-colors",
+                      planningMode === "standard"
+                        ? "border-forest bg-sage-50/70 ring-1 ring-forest/30"
+                        : "border-line-strong bg-white/60 hover:border-forest/40",
+                    )}
+                  >
+                    <span className="inline-flex items-center gap-1.5 text-[14px] font-bold text-pine">
+                      <Compass className="size-4 text-forest" /> Standard Planning
+                    </span>
+                    <p className="text-[12.5px] leading-relaxed text-muted">
+                      Create a trip quickly using ATLAS’s destination data and itinerary planning engine.
+                    </p>
+                  </button>
+                </div>
+              </div>
+
+              {building && planningMode === "ai" && (
+                <div className="rounded-2xl border border-line-strong bg-paper-deep/60 p-4" aria-live="polite">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="eyebrow">AI planning in progress</p>
+                    <Button variant="ghost" size="sm" onClick={cancelBuild}>
+                      <X className="size-3.5" /> Cancel
+                    </Button>
+                  </div>
+                  <ol className="mt-3 flex flex-col gap-2">
+                    {AI_STAGES.map((s) => {
+                      const st = stages[s.id];
+                      return (
+                        <li key={s.id} className="flex items-start gap-2.5 text-[13px]">
+                          <span className="mt-0.5 grid size-4 shrink-0 place-items-center">
+                            {st.status === "done" ? (
+                              <Check className="size-3.5 text-forest" />
+                            ) : st.status === "running" ? (
+                              <LoaderCircle className="size-3.5 animate-spin text-forest" />
+                            ) : (
+                              <span className="size-1.5 rounded-full bg-line-strong" />
+                            )}
+                          </span>
+                          <span className={cn(st.status === "pending" ? "text-faint" : "text-ink")}>
+                            {s.label}
+                            {st.detail && <span className="ml-1.5 text-[12px] text-muted">· {st.detail}</span>}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              )}
+            </div>
+          )}
+
           {error && (
-            <p role="alert" className="mt-5 rounded-xl border border-danger/30 bg-danger/5 px-4 py-3 text-[13px] text-danger">
-              {error}
-            </p>
+            <div role="alert" className="mt-5 flex flex-col gap-3 rounded-xl border border-danger/30 bg-danger/5 px-4 py-3 text-[13px] text-danger">
+              <p>{error}</p>
+              {aiFailed && (
+                <div>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => {
+                      setPlanningMode("standard");
+                      void build("standard");
+                    }}
+                  >
+                    <Compass className="size-3.5" /> Use Standard Planning instead
+                  </Button>
+                </div>
+              )}
+            </div>
           )}
         </section>
 
@@ -437,9 +646,15 @@ export function GuidedStart() {
                 Next <ArrowRight />
               </Button>
             ) : (
-              <Button variant="primary" size="lg" onClick={build} disabled={building}>
-                {building ? <LoaderCircle className="animate-spin" /> : <Sparkles />}
-                {building ? "Building your draft…" : "Build my draft"}
+              <Button variant="primary" size="lg" onClick={() => void build()} disabled={building}>
+                {building ? <LoaderCircle className="animate-spin" /> : planningMode === "ai" ? <Sparkles /> : <Compass />}
+                {building
+                  ? planningMode === "ai"
+                    ? "Planning with AI…"
+                    : "Building your draft…"
+                  : planningMode === "ai"
+                    ? "Plan with AI"
+                    : "Build standard draft"}
               </Button>
             )}
           </div>
@@ -456,7 +671,7 @@ export function GuidedStart() {
   );
 }
 
-const TITLES = ["Where to?", "When, and for how long?", "Who’s coming?", "What pace suits you?"];
+const TITLES = ["Where to?", "When, and for how long?", "Who’s coming?", "What pace suits you?", "How should ATLAS plan it?"];
 
 function Stepper({
   value,

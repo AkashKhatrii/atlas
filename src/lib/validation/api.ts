@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { PACES } from "@/features/itineraries/draft";
+import { PLANNING_MODES } from "@/features/itineraries/types";
 import { CATEGORIES, CURRENCIES, EXCLUSIONS, EXPERIENCE_TYPES } from "@/types/domain";
 import { tripSchema, travelModeSchema } from "./trip";
 
@@ -69,6 +70,8 @@ export const draftRequestSchema = z.object({
   maxTravelMin: z.number().int().min(30).max(360).nullish(),
   earlyStarts: z.boolean().optional(),
   budget: z.enum(["budget", "moderate", "comfortable", "luxury"]).nullish(),
+  instructions: z.string().trim().max(1500).optional(),
+  planningMode: z.enum(PLANNING_MODES).optional(),
 });
 
 export const budgetRequestSchema = z.object({

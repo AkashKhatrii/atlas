@@ -13,7 +13,7 @@ export const POST = handler(async (request: Request) => {
   const names = Object.fromEntries(countries.map((c) => [c.code, c.name]));
   const planned = await planTripWithRoutes(answers, listPlaces(), names);
   return json({
-    trip: planned.trip,
+    trip: { ...planned.trip, planningMode: "standard", instructions: answers.instructions || planned.trip.instructions },
     warnings: planned.warnings,
     assumptions: planned.assumptions,
     quality: {

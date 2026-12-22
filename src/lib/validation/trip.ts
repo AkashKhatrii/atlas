@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { CURRENCIES } from "@/types/domain";
-import { BUDGET_CATEGORIES, DAY_ITEM_KINDS, TRAVEL_MODES } from "@/features/itineraries/types";
+import { BUDGET_CATEGORIES, DAY_ITEM_KINDS, PLANNING_MODES, TRAVEL_MODES } from "@/features/itineraries/types";
 
 const slug = z.string().regex(/^[a-z0-9-]{1,80}$/);
 const id = z.string().min(1).max(80);
@@ -104,6 +104,24 @@ export const tripSchema = z.object({
       preferences: z.array(z.string().max(40)).max(20),
       firstVisit: z.boolean().optional(),
       party: z.enum(["solo", "couple", "family", "friends"]).optional(),
+    })
+    .optional(),
+  planningMode: z.enum(PLANNING_MODES).optional(),
+  aiPlan: z
+    .object({
+      summary: z.string().max(2000).optional(),
+      routeRationale: z.string().max(2000).optional(),
+      tradeOffs: z.array(z.string().max(400)).max(10).optional(),
+      sources: z.array(sourceRefSchema).max(20).optional(),
+      engine: z.string().max(40).optional(),
+      model: z.string().max(80).optional(),
+      usage: z
+        .object({
+          inputTokens: z.number().int().nonnegative(),
+          outputTokens: z.number().int().nonnegative(),
+          estimatedCostUsd: z.number().nonnegative().optional(),
+        })
+        .optional(),
     })
     .optional(),
   createdAt: z.string(),

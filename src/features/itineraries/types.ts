@@ -6,6 +6,23 @@ export type TravelMode = (typeof TRAVEL_MODES)[number];
 export const BUDGET_CATEGORIES = ["transport", "accommodation", "food", "attractions", "activities", "misc"] as const;
 export type BudgetCategory = (typeof BUDGET_CATEGORIES)[number];
 
+export const PLANNING_MODES = ["standard", "ai"] as const;
+export type PlanningMode = (typeof PLANNING_MODES)[number];
+
+export interface AiPlanMeta {
+  summary?: string;
+  routeRationale?: string;
+  tradeOffs?: string[];
+  sources?: SourceRef[];
+  engine?: string;
+  model?: string;
+  usage?: {
+    inputTokens: number;
+    outputTokens: number;
+    estimatedCostUsd?: number;
+  };
+}
+
 /** A booking the traveller holds. `confirmed` reservations are never dropped by regeneration. */
 export interface Reservation {
   /** Booking reference, as entered by the traveller. */
@@ -132,6 +149,10 @@ export interface Trip {
     firstVisit?: boolean;
     party?: "solo" | "couple" | "family" | "friends";
   };
+  /** How this trip was initially generated. Absent on older trips (treated as standard). */
+  planningMode?: PlanningMode;
+  /** Rationale, trade-offs, research provenance and usage recorded by AI-Powered Planning. */
+  aiPlan?: AiPlanMeta;
   createdAt: string;
   updatedAt: string;
 }
