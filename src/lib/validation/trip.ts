@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { CURRENCIES } from "@/types/domain";
-import { BUDGET_CATEGORIES, DAY_ITEM_KINDS, PLANNING_MODES, TRAVEL_MODES } from "@/features/itineraries/types";
+import { BUDGET_CATEGORIES, DAY_ITEM_KINDS, ISSUE_SEVERITIES, PLANNING_MODES, TRAVEL_MODES, VALIDATION_STATUSES } from "@/features/itineraries/types";
 
 const slug = z.string().regex(/^[a-z0-9-]{1,80}$/);
 const id = z.string().min(1).max(80);
@@ -100,8 +100,8 @@ export const tripSchema = z.object({
   preferences: z
     .object({
       interests: z.array(z.string().max(40)).max(20),
-      exclusions: z.array(z.string().max(40)).max(10),
-      preferences: z.array(z.string().max(40)).max(20),
+      exclusions: z.array(z.string().max(80)).max(20),
+      preferences: z.array(z.string().max(120)).max(20),
       firstVisit: z.boolean().optional(),
       party: z.enum(["solo", "couple", "family", "friends"]).optional(),
     })
@@ -122,6 +122,40 @@ export const tripSchema = z.object({
           estimatedCostUsd: z.number().nonnegative().optional(),
         })
         .optional(),
+      rationale: z
+        .object({
+          destinations: z.array(z.string().max(400)).max(12),
+          overnight: z.string().max(800),
+          route: z.string().max(1200),
+          experiences: z.array(z.string().max(300)).max(16),
+          tradeOffs: z.array(z.string().max(400)).max(10),
+          unverified: z.array(z.string().max(400)).max(12),
+          attention: z.array(z.string().max(400)).max(12),
+          verified: z.array(z.string().max(400)).max(12).optional(),
+          requiresBooking: z.array(z.string().max(400)).max(16).optional(),
+          userProvided: z.array(z.string().max(400)).max(12).optional(),
+          changes: z.array(z.string().max(400)).max(24).optional(),
+        })
+        .optional(),
+    })
+    .optional(),
+  validation: z
+    .object({
+      status: z.enum(VALIDATION_STATUSES),
+      score: z.number().min(0).max(100),
+      issues: z
+        .array(
+          z.object({
+            severity: z.enum(ISSUE_SEVERITIES),
+            code: z.string().max(40),
+            message: z.string().max(300),
+            dayIndex: z.number().int().nonnegative().optional(),
+            slug: z.string().max(120).optional(),
+          }),
+        )
+        .max(25),
+      transport: z.enum(["timetable", "provider", "cached", "estimate", "mixed"]),
+      checkedAt: z.string().max(40),
     })
     .optional(),
   createdAt: z.string(),

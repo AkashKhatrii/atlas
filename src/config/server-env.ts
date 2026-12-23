@@ -14,6 +14,9 @@ export const serverEnv = {
   openaiModel: process.env.OPENAI_MODEL || "gpt-5-mini",
   deepseekKey: process.env.DEEPSEEK_API_KEY || "",
   deepseekModel: process.env.DEEPSEEK_MODEL || "deepseek-chat",
+  /** Optional per-stage DeepSeek models for AI trip planning (e.g. "deepseek-reasoner"); empty uses DEEPSEEK_MODEL. */
+  deepseekRouteModel: process.env.DEEPSEEK_ROUTE_MODEL || "",
+  deepseekDaysModel: process.env.DEEPSEEK_DAYS_MODEL || "",
   deepseekBaseUrl: (process.env.DEEPSEEK_BASE_URL || "https://api.deepseek.com").replace(/\/+$/, ""),
   /** "anthropic", "openai", "deepseek" or "offline"; empty picks the first provider with a key. */
   aiProvider: (process.env.AI_PROVIDER || "").trim().toLowerCase(),

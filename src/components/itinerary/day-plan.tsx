@@ -9,6 +9,7 @@ import {
   ExternalLink,
   Info,
   LogOut,
+  Luggage,
   Moon,
   Plus,
   Search,
@@ -69,16 +70,22 @@ export function Rail({ start, end, fixed, children }: { start?: number; end?: nu
   );
 }
 
-export function StayEventRow({ item }: { item: Extract<TimelineItem, { type: "checkin" | "checkout" }> }) {
-  const Icon = item.type === "checkin" ? BedDouble : LogOut;
+const STAY_EVENT = {
+  checkin: { icon: BedDouble, label: "Check in", hint: "Confirm times with your hotel" },
+  checkout: { icon: LogOut, label: "Check out", hint: "Store bags if needed" },
+  luggage: { icon: Luggage, label: "Drop bags", hint: "Rooms are usually ready mid-afternoon" },
+} as const;
+
+export function StayEventRow({ item }: { item: Extract<TimelineItem, { type: "checkin" | "checkout" | "luggage" }> }) {
+  const { icon: Icon, label, hint } = STAY_EVENT[item.type];
   return (
     <Rail start={item.start}>
       <div className="flex items-center gap-2 rounded-lg border border-dashed border-line px-2.5 py-1.5 text-[12px] text-muted">
         <Icon className="size-3.5 text-forest" />
         <span>
-          <span className="font-bold text-ink">{item.type === "checkin" ? "Check in" : "Check out"}</span> · {item.stayName}
+          <span className="font-bold text-ink">{label}</span> · {item.stayName}
         </span>
-        <span className="ml-auto text-[10.5px] text-faint">{item.type === "checkin" ? "Confirm times with your hotel" : "Store bags if needed"}</span>
+        <span className="ml-auto text-[10.5px] text-faint">{hint}</span>
       </div>
     </Rail>
   );

@@ -36,6 +36,20 @@ export function diningSuggestions(countryCodes: string[]): DestinationBrief["din
   return briefsFor(countryCodes).flatMap((brief) => brief.diningAreas);
 }
 
+/**
+ * Researched dining areas that make sense for a day: areas recorded as near one of the day's places first,
+ * then (when the day is in the brief's own destination) the destination's other areas. Never areas from
+ * another city.
+ */
+export function diningAreasNear(countryCodes: string[], nearSlugs: readonly string[]): DestinationBrief["diningAreas"] {
+  const near = new Set(nearSlugs);
+  const briefs = briefsFor(countryCodes);
+  const matched = briefs.flatMap((b) => b.diningAreas.filter((a) => a.nearSlugs?.some((s) => near.has(s))));
+  const inDestination = briefs.filter((b) => b.destinationSlug && near.has(b.destinationSlug)).flatMap((b) => b.diningAreas);
+  const unplaced = briefs.filter((b) => !b.destinationSlug).flatMap((b) => b.diningAreas.filter((a) => !a.nearSlugs));
+  return [...new Set([...matched, ...inDestination, ...unplaced])];
+}
+
 export function researchBriefPayload(countryCodes: string[], query?: string) {
   const briefs = briefsFor(countryCodes);
   const needle = query?.trim().toLowerCase();

@@ -1,7 +1,9 @@
 import "server-only";
 import { z } from "zod";
-import { completeJson, type LlmUsage } from "../llm";
+import { completeJson, deepseekStageModel, type LlmUsage } from "../llm";
 import type { ProposedRoute, ResearchDossier, TripProfile } from "./types";
+
+const clip = (max: number) => (s: string) => s.slice(0, max);
 
 const routeSchema = z.object({
   bases: z
@@ -9,23 +11,26 @@ const routeSchema = z.object({
       z.object({
         baseSlug: z.string().min(1).max(80),
         nights: z.number().int().min(0).max(21),
-        regionName: z.string().min(1).max(100),
-        why: z.string().min(1).max(280),
+        regionName: z.string().min(1).transform(clip(120)),
+        why: z.string().min(1).transform(clip(400)),
       }),
     )
     .min(1)
-    .max(8),
+    .transform((arr) => arr.slice(0, 10)),
   excluded: z
     .array(
       z.object({
-        slugOrName: z.string().min(1).max(100),
-        reason: z.string().min(1).max(240),
+        slugOrName: z.string().min(1).transform(clip(120)),
+        reason: z.string().min(1).transform(clip(300)),
       }),
     )
-    .max(10)
-    .default([]),
-  routeRationale: z.string().min(1).max(600),
-  challenges: z.array(z.string().max(260)).max(6).default([]),
+    .default([])
+    .transform((arr) => arr.slice(0, 15)),
+  routeRationale: z.string().min(1).transform(clip(1800)),
+  challenges: z
+    .array(z.string().transform(clip(360)))
+    .default([])
+    .transform((arr) => arr.slice(0, 8)),
 });
 
 /**
@@ -74,8 +79,9 @@ export async function designRoute(
           findings: b.findings.slice(0, 5),
         })),
       }),
-      maxTokens: 1200,
+      maxTokens: 3000,
       timeoutMs: 45_000,
+      model: deepseekStageModel("route"),
       signal,
     },
     (raw) => routeSchema.parse(raw),

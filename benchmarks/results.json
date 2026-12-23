@@ -1,0 +1,136 @@
+{
+  "generatedAt": "2026-12-23",
+  "results": {
+    "italy-9": {
+      "label": "Italy, 9 days: Rome, Florence, Venice",
+      "status": "incomplete",
+      "score": 90,
+      "days": 9,
+      "stops": 24,
+      "bases": 5,
+      "baseChanges": 3,
+      "travelMin": 788,
+      "criticalOrHigh": 0,
+      "issueCodes": [
+        "medium:rushed-day",
+        "low:hours-unknown"
+      ],
+      "openDataStops": 0,
+      "stopsWithHours": 8,
+      "duplicateAttractions": 0
+    },
+    "switzerland-8": {
+      "label": "Switzerland, 8 days: Zurich, Lucerne, Jungfrau region",
+      "status": "incomplete",
+      "score": 90,
+      "days": 8,
+      "stops": 14,
+      "bases": 3,
+      "baseChanges": 2,
+      "travelMin": 761,
+      "criticalOrHigh": 0,
+      "issueCodes": [
+        "medium:backtracking",
+        "medium:rushed-day",
+        "low:hours-unknown"
+      ],
+      "openDataStops": 0,
+      "stopsWithHours": 2,
+      "duplicateAttractions": 0
+    },
+    "dubai-abu-dhabi-6": {
+      "label": "Dubai and Abu Dhabi, 6 days, museums excluded",
+      "status": "incomplete",
+      "score": 99,
+      "days": 6,
+      "stops": 12,
+      "bases": 1,
+      "baseChanges": 0,
+      "travelMin": 503,
+      "criticalOrHigh": 0,
+      "issueCodes": [
+        "low:hours-unknown"
+      ],
+      "openDataStops": 0,
+      "stopsWithHours": 2,
+      "duplicateAttractions": 0
+    },
+    "thailand-10": {
+      "label": "Thailand, 10 days: Bangkok, north, beach",
+      "status": "incomplete",
+      "score": 81,
+      "days": 10,
+      "stops": 19,
+      "bases": 2,
+      "baseChanges": 1,
+      "travelMin": 1178,
+      "criticalOrHigh": 0,
+      "issueCodes": [
+        "medium:backtracking",
+        "medium:far-departure",
+        "medium:rushed-day",
+        "medium:heavy-travel",
+        "low:hours-unknown"
+      ],
+      "openDataStops": 0,
+      "stopsWithHours": 6,
+      "duplicateAttractions": 0
+    },
+    "japan-12": {
+      "label": "Japan, 12 days: Tokyo, Kyoto (discovered destination)",
+      "status": "incomplete",
+      "score": 85,
+      "days": 12,
+      "stops": 21,
+      "bases": 2,
+      "baseChanges": 1,
+      "travelMin": 1241,
+      "criticalOrHigh": 0,
+      "issueCodes": [
+        "medium:backtracking",
+        "medium:far-departure",
+        "medium:rushed-day",
+        "low:hours-unknown"
+      ],
+      "openDataStops": 21,
+      "stopsWithHours": 0,
+      "duplicateAttractions": 0
+    },
+    "iceland-7-unseen": {
+      "label": "Demonstration, Iceland, 7 days (never curated)",
+      "status": "incomplete",
+      "score": 93,
+      "days": 7,
+      "stops": 9,
+      "bases": 2,
+      "baseChanges": 1,
+      "travelMin": 465,
+      "criticalOrHigh": 0,
+      "issueCodes": [
+        "medium:rushed-day",
+        "low:hours-unknown"
+      ],
+      "openDataStops": 9,
+      "stopsWithHours": 0,
+      "duplicateAttractions": 0
+    },
+    "netherlands-4": {
+      "label": "Netherlands, 4 days: one base",
+      "status": "ready-with-warnings",
+      "score": 94,
+      "days": 4,
+      "stops": 7,
+      "bases": 1,
+      "baseChanges": 0,
+      "travelMin": 174,
+      "criticalOrHigh": 0,
+      "issueCodes": [
+        "medium:rushed-day",
+        "low:hours-unknown"
+      ],
+      "openDataStops": 0,
+      "stopsWithHours": 3,
+      "duplicateAttractions": 0
+    }
+  }
+}

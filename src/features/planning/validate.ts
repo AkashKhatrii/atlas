@@ -1,17 +1,31 @@
-import { deservesOvernight, isAlpine, isMajorExcursion, seasonBand } from "./metadata";
+import { hoursOn, weekdayName } from "@/lib/opening-hours";
+import { dedupeIssues, scoreWithIssues, sortIssues, validationStatus, type PlanIssue } from "./assessment";
+import { findExperienceIssues } from "./experiences";
+import { MOVE_DAY_MIN_TRAVEL, noSightseeingDay, visitBudget } from "./days";
+import { deservesOvernight, isAlpine, isFullDay, isMajorExcursion, seasonBand } from "./metadata";
 import { isLocalHop, parentBase } from "./relationships";
-import { weakestVerification } from "./travel";
+import { dayDate, scheduleDay } from "./schedule";
+import { maxSharedTravelMin, maxTransferDayMin, weakestVerification } from "./travel";
 import type { DayPlan, InterpretedRequest, QualityReport, TravelLookup } from "./types";
 
+const formatClock = (minutes: number) => `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(Math.round(minutes) % 60).padStart(2, "0")}`;
+
+/**
+ * Deterministic feasibility check shared by Standard and AI planning. Each day is re-scheduled with the
+ * same travel lookup the plan was built with, so issues reflect the actual timeline, not the generator's
+ * intentions. The score is capped by the most severe open issue.
+ */
 export function validatePlan(
   days: DayPlan[],
   request: InterpretedRequest,
   travel: TravelLookup,
   skippedCountries: string[],
   countryNames: Record<string, string>,
+  options: { allowRepeats?: ReadonlySet<string> } = {},
 ): QualityReport {
   const warnings: string[] = [];
-  const emptyDays = days.filter((d) => d.stops.length === 0).length;
+  const issues: PlanIssue[] = [];
+  const emptyDays = days.filter((d) => d.stops.length === 0 && !noSightseeingDay(request, d.dayIndex)).length;
   const stays = days.flatMap((d) => (d.stay ? [d.stay.slug] : []));
   const stayChanges = stays.slice(1).filter((s, i) => s !== stays[i]).length;
   const totalTravelMin = days.reduce((sum, d) => sum + d.travelMin, 0);
@@ -21,39 +35,118 @@ export function validatePlan(
     if (seenRegions.includes(day.regionName) && seenRegions.at(-1) !== day.regionName) backtracking++;
     if (seenRegions.at(-1) !== day.regionName) seenRegions.push(day.regionName);
   }
+  if (backtracking) issues.push({ severity: "medium", code: "backtracking", message: "The route returns to a region it already left." });
 
   let seasonalWarnings = 0;
   let thinDays = 0;
   let rushedDays = 0;
   let coherentExcursionDays = 0;
   let distantParentVisits = 0;
+  let unknownHours = 0;
+  let checkedStops = 0;
   const categories = new Set<string>();
   const interestsHit = new Set<string>();
   const hops: { verification: ReturnType<TravelLookup>["verification"] }[] = [];
   const places = days.flatMap((day) => [day.base, ...day.stops]);
+  const lastIndex = days.length - 1;
 
   for (const day of days) {
+    const label = `Day ${day.dayIndex + 1}`;
+    const inbound = day.dayIndex > 0 && day.start.slug !== day.base.slug ? travel(day.start, day.base, request.mode) : null;
+    const transferDay = Boolean(inbound && inbound.durationMin > maxSharedTravelMin(request.pace));
     const transferOnly = day.travelMin > 150 && day.stops.every((stop) => stop.slug === day.base.slug || stop.kind === "destination");
-    const practicalLastDay = day.dayIndex === days.length - 1 && day.stops.some((stop) => stop.slug === day.base.slug || stop.parentSlug === day.base.slug);
-    if (!transferOnly && !practicalLastDay && (day.stops.length === 0 || (day.stops.length === 1 && day.stops[0].slug === day.base.slug && day.dayIndex > 0 && day.visitHours <= 3))) {
+    const practicalLastDay = day.dayIndex === lastIndex && day.stops.some((stop) => stop.slug === day.base.slug || stop.parentSlug === day.base.slug);
+    if (!transferOnly && !practicalLastDay && !noSightseeingDay(request, day.dayIndex) && (day.stops.length === 0 || (day.stops.length === 1 && day.stops[0].slug === day.base.slug && day.dayIndex > 0 && day.visitHours <= 3))) {
       thinDays++;
-      warnings.push(`Day ${day.dayIndex + 1} is thin for a ${request.pace} itinerary.`);
+      warnings.push(`${label} is thin for a ${request.pace} itinerary.`);
+      issues.push({ severity: "low", code: "thin-day", dayIndex: day.dayIndex, message: `${label} is thin for a ${request.pace} itinerary.` });
     }
-    if (day.travelMin > (request.pace === "relaxed" ? 150 : 210)) {
-      warnings.push(`Day ${day.dayIndex + 1} contains a lot of estimated travel for a ${request.pace} itinerary.`);
+
+    if (inbound && inbound.durationMin > maxTransferDayMin(request.pace)) {
+      issues.push({
+        severity: "critical",
+        code: "overloaded-transfer-day",
+        dayIndex: day.dayIndex,
+        message: `${label}: the ${day.start.name} → ${day.base.name} journey (about ${inbound.durationMin} min door to door) is too long for one day at a ${request.pace} pace.`,
+      });
     }
-    if (day.travelMin > 360 && day.visitHours > 3) {
-      warnings.push(`Day ${day.dayIndex + 1} combines a long transfer with too much sightseeing.`);
+    const heavyLimit = request.pace === "relaxed" ? 150 : 210;
+    if (day.travelMin > heavyLimit) {
+      warnings.push(`${label} contains a lot of estimated travel for a ${request.pace} itinerary.`);
+      issues.push({
+        severity: transferDay && day.visitHours <= 3 ? "medium" : "high",
+        code: "heavy-travel",
+        dayIndex: day.dayIndex,
+        message: `${label} has about ${day.travelMin} min of travel${transferDay ? " (a transfer day)" : ""}, a lot for a ${request.pace} itinerary.`,
+      });
     }
+    if (day.travelMin > 360 && day.visitHours > 3) warnings.push(`${label} combines a long transfer with too much sightseeing.`);
+    const heavyStops = day.stops.filter((stop) => isMajorExcursion(stop) || (isFullDay(stop) && stop.kind === "attraction"));
+    if (transferDay && heavyStops.length) {
+      issues.push({
+        severity: "high",
+        code: "excursion-on-transfer-day",
+        dayIndex: day.dayIndex,
+        slug: heavyStops[0].slug,
+        message: `${label} changes base (${inbound!.durationMin} min) and also includes ${heavyStops[0].name}, a long excursion.`,
+      });
+    }
+    if (day.dayIndex === lastIndex && days.length > 1 && heavyStops.length && request.departureHour === null) {
+      issues.push({
+        severity: "high",
+        code: "departure-day-excursion",
+        dayIndex: day.dayIndex,
+        slug: heavyStops[0].slug,
+        message: `${label} is the departure day, but ${heavyStops[0].name} takes most of a day and no departure time is set.`,
+      });
+    }
+
+    const budget = visitBudget(request, day.dayIndex, inbound?.durationMin ?? 0);
+    if (budget !== null && day.visitHours > budget + 0.5) {
+      const why =
+        inbound && inbound.durationMin >= MOVE_DAY_MIN_TRAVEL
+          ? `changes base (about ${inbound.durationMin} min door to door)`
+          : day.dayIndex === 0
+            ? `is the arrival day${request.arrivalHour === null ? " and no arrival time is set" : ""}`
+            : `is the departure day${request.departureHour === null ? " and no departure time is set" : ""}`;
+      issues.push({
+        severity: "medium",
+        code: "rushed-day",
+        dayIndex: day.dayIndex,
+        message: `${label} ${why}, but plans ${day.visitHours} h of sightseeing; about ${budget} h fits comfortably.`,
+      });
+    }
+
     const majors = day.stops.filter((stop) => isMajorExcursion(stop));
     if (majors.length >= 2) {
       rushedDays++;
-      warnings.push(`Day ${day.dayIndex + 1} combines more than one major excursion.`);
+      warnings.push(`${label} combines more than one major excursion.`);
+      issues.push({ severity: "medium", code: "rushed-day", dayIndex: day.dayIndex, message: `${label} combines more than one major excursion.` });
     }
     const related = day.stops.filter((stop) => stop.slug === day.base.slug || stop.parentSlug === day.base.slug || isLocalHop(day.base, stop, travel, request));
     if (majors.length === 1 || (related.length >= 2 && day.stops.length >= 2)) coherentExcursionDays++;
 
-    if (day.dayIndex > 0) hops.push(travel(day.start, day.base, request.mode));
+    // Opening hours and timing, from the same schedule the planner builds.
+    const date = dayDate(request, day.dayIndex);
+    const schedule = scheduleDay(day.stops, day.base, day.stay, request, travel, day.dayIndex, inbound?.durationMin ?? 0);
+    for (const stop of day.stops) {
+      if (stop.kind === "destination" || stop.partOf) continue;
+      checkedStops++;
+      if (!stop.openingHours) unknownHours++;
+      const open = hoursOn(stop.openingHours, date);
+      if (open?.status === "closed" && date) {
+        issues.push({ severity: "critical", code: "closed-day", dayIndex: day.dayIndex, slug: stop.slug, message: `${label} (${weekdayName(date)}): ${stop.name} is closed that day (${stop.openingHours!.label}).` });
+      } else if (schedule.outsideHours.some((p) => p.slug === stop.slug)) {
+        issues.push({ severity: "critical", code: "outside-hours", dayIndex: day.dayIndex, slug: stop.slug, message: `${label}: ${stop.name} can't be visited within its recorded opening hours (${stop.openingHours?.label ?? "recorded"}).` });
+      }
+    }
+    if (schedule.finishMin > 22 * 60) {
+      issues.push({ severity: "high", code: "late-finish", dayIndex: day.dayIndex, message: `${label} runs until about ${formatClock(schedule.finishMin)} once travel is included.` });
+    } else if (schedule.finishMin > schedule.windowEndMin + 45) {
+      issues.push({ severity: "medium", code: "late-finish", dayIndex: day.dayIndex, message: `${label} runs past a comfortable ${formatClock(schedule.windowEndMin)} finish once travel is included.` });
+    }
+
+    if (inbound) hops.push(inbound);
     for (const stop of day.stops) {
       hops.push(travel(day.base, stop, request.mode));
       categories.add(stop.category);
@@ -61,6 +154,7 @@ export function validatePlan(
       if (seasonBand(stop, request.month) === "avoid") {
         seasonalWarnings++;
         warnings.push(`${stop.name} is outside its usual season for these dates. Operating times are unverified.`);
+        issues.push({ severity: "medium", code: "season", dayIndex: day.dayIndex, slug: stop.slug, message: `${stop.name} is outside its usual season for these dates. Operating times are unverified.` });
       }
       const parent = parentBase(stop, places) ?? (stop.parentSlug ? days.map((item) => item.base).find((base) => base.slug === stop.parentSlug) : null);
       if (parent && deservesOvernight(parent) && parent.slug !== day.base.slug && !isLocalHop(day.base, parent, travel, request)) {
@@ -69,7 +163,15 @@ export function validatePlan(
     }
   }
 
-  if (emptyDays) warnings.push(`${emptyDays} day${emptyDays > 1 ? "s have" : " has"} no stops.`);
+  issues.push(...findExperienceIssues(days.map((d) => ({ dayIndex: d.dayIndex, stops: d.stops })), { allowRepeats: options.allowRepeats }));
+  if (unknownHours) {
+    issues.push({ severity: "low", code: "hours-unknown", message: `Opening hours are not recorded for ${unknownHours} of ${checkedStops} stops; their times are provisional.` });
+  }
+
+  if (emptyDays) {
+    warnings.push(`${emptyDays} day${emptyDays > 1 ? "s have" : " has"} no stops.`);
+    issues.push({ severity: "medium", code: "empty-day", message: `${emptyDays} day${emptyDays > 1 ? "s have" : " has"} no stops.` });
+  }
   if (stayChanges >= 4) warnings.push("This plan changes overnight bases often.");
   if (request.walkingTolerance === "low") {
     warnings.push("Walking tolerance is low, so steep or long outdoor walks were avoided where possible.");
@@ -82,7 +184,9 @@ export function validatePlan(
     warnings.push("Island transfers are estimated. Ferry, boat and flight times are unverified.");
   }
   for (const code of skippedCountries) {
-    warnings.push(`There wasn't room for ${countryNames[code] ?? code} in ${request.days} days — add days or drop a country.`);
+    const message = `There wasn't room for ${countryNames[code] ?? code} in ${request.days} days — add days or drop a country.`;
+    warnings.push(message);
+    issues.push({ severity: "medium", code: "skipped-country", message });
   }
 
   let departurePenalty = 0;
@@ -94,6 +198,7 @@ export function validatePlan(
       if (hop.durationMin > 150) {
         departurePenalty = 8;
         warnings.push(`The final overnight stay is far from ${request.departure.name}.`);
+        issues.push({ severity: "medium", code: "far-departure", message: `The final overnight stay is far from ${request.departure.name} (about ${hop.durationMin} min).` });
       }
     }
   }
@@ -106,7 +211,7 @@ export function validatePlan(
   const coverage = Math.min(12, regionsVisited * 3 + Math.min(flagships, 3) * 2 + Math.round(diversity * 4));
   const confidence = weakestVerification(hops);
   const transportConfidence = hops.some((hop) => hop.verification !== confidence) ? "mixed" : confidence;
-  const score = Math.max(
+  const planScore = Math.max(
     0,
     Math.min(
       100,
@@ -127,6 +232,20 @@ export function validatePlan(
       ),
     ),
   );
+  // A plan with no stops at all has nothing to validate, so it must never read as ready.
+  const totalStops = days.reduce((sum, day) => sum + day.stops.length, 0);
+  if (totalStops === 0) {
+    const names = request.countries.map((code) => countryNames[code] ?? code).join(", ");
+    issues.push({
+      severity: "critical",
+      code: "empty-plan",
+      message: `ATLAS couldn't place any experiences in ${names}. Its curated catalogue has no places for ${request.countries.length > 1 ? "these countries" : "this country"} yet, so the plan can't be built.`,
+    });
+  }
+  const finalIssues = sortIssues(dedupeIssues(issues));
+  // Issue penalties don't stack on the plan score's own deductions: the lower of the two wins, and the
+  // most severe open issue caps it.
+  const score = Math.min(planScore, scoreWithIssues(100, finalIssues));
 
   return {
     score,
@@ -142,5 +261,7 @@ export function validatePlan(
     rushedDays,
     transportConfidence,
     warnings: uniqueWarnings,
+    issues: finalIssues,
+    status: validationStatus(finalIssues, { unknownHours, stops: checkedStops, undated: !request.startDate }),
   };
 }

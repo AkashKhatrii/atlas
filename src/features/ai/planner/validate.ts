@@ -1,31 +1,20 @@
 import "server-only";
 import { createTrip } from "@/features/itineraries/operations";
 import type { AiPlanMeta, Trip, TripDay, TripStop } from "@/features/itineraries/types";
+import { dedupeIssues, scoreWithIssues, toTripValidation, type PlanIssue } from "@/features/planning/assessment";
+import { requestedRepeats } from "@/features/planning/experiences";
 import { scheduleDay } from "@/features/planning/schedule";
 import { createTravelLookup } from "@/features/planning/travel";
 import { validatePlan } from "@/features/planning/validate";
 import type { DayPlan, QualityReport, TravelLookup } from "@/features/planning/types";
-import { hoursOn, weekdayName } from "@/lib/opening-hours";
 import { uid } from "@/lib/utils";
 import type { Place } from "@/types/domain";
-import type { ProposedDay, ProposedRoute, TripProfile, ValidationIssue } from "./types";
-import { dayDate } from "@/features/planning/schedule";
-
-function matchesExclusion(place: Place, exclusions: string[]): boolean {
-  const lower = exclusions.map((e) => e.toLowerCase());
-  if (lower.includes("religious") && place.religious) return true;
-  if (lower.includes("museum") && place.category === "museum") return true;
-  if (lower.includes("theme-park") && place.themePark) return true;
-  const slug = place.slug.toLowerCase();
-  const name = place.name.toLowerCase();
-  return lower.some((ex) => ex.length >= 4 && (slug.includes(ex) || name.includes(ex)));
-}
+import { matchesExclusion } from "./repair";
+import type { ProposedDay, ProposedRoute, TripProfile } from "./types";
 
 /**
- * Stage 5: Deterministic ATLAS validation.
- * Maps the AI's proposed days onto ATLAS's `DayPlan` and `Trip` models,
- * then checks every stop against real catalogue slugs, exclusions, opening hours,
- * closed weekdays, travel times, and daily capacity.
+ * Stage 5: deterministic validation of a (repaired) AI itinerary with the same validator Standard
+ * Planning uses. It reports; it doesn't change the plan (that is `repairProposedDays`).
  */
 export function validateProposedItinerary(args: {
   proposedDays: ProposedDay[];
@@ -35,29 +24,24 @@ export function validateProposedItinerary(args: {
   countryNames: Record<string, string>;
   travel?: TravelLookup;
   aiPlan?: AiPlanMeta;
+  /** Issues already found (and resolved) by the repair step, kept for transparency. */
+  priorIssues?: PlanIssue[];
 }): {
   trip: Trip;
   dayPlans: DayPlan[];
   quality: QualityReport;
-  issues: ValidationIssue[];
+  issues: PlanIssue[];
 } {
   const { proposedDays, route, profile, places, countryNames, aiPlan } = args;
   const travel = args.travel ?? createTravelLookup();
   const bySlug = new Map(places.map((p) => [p.slug, p]));
-  const issues: ValidationIssue[] = [];
-  const seenStops = new Set<string>();
+  const local: PlanIssue[] = [...(args.priorIssues ?? [])];
 
   if (proposedDays.length !== profile.request.days) {
-    issues.push({
-      severity: "critical",
-      code: "wrong-day-count",
-      message: `Expected ${profile.request.days} days, got ${proposedDays.length}.`,
-    });
+    local.push({ severity: "critical", code: "wrong-day-count", message: `Expected ${profile.request.days} days, got ${proposedDays.length}.` });
   }
 
-  const fallbackBase =
-    places.find((p) => p.kind === "destination" && profile.request.countries.includes(p.countryCode)) ?? places[0];
-
+  const fallbackBase = places.find((p) => p.kind === "destination" && profile.request.countries.includes(p.countryCode)) ?? places[0];
   const dayPlans: DayPlan[] = [];
   const tripDays: TripDay[] = [];
   let previousStay: Place | null = null;
@@ -65,134 +49,52 @@ export function validateProposedItinerary(args: {
   for (let i = 0; i < profile.request.days; i++) {
     const proposed = proposedDays.find((d) => d.dayIndex === i) ?? proposedDays[i];
     const base: Place = (proposed && bySlug.get(proposed.baseSlug)) || previousStay || fallbackBase;
-    const stay: Place | null =
-      i < profile.request.days - 1
-        ? (proposed?.staySlug ? bySlug.get(proposed.staySlug) : null) ?? base
-        : null;
-    const date = dayDate(profile.request, i);
-
-    const validStops: Place[] = [];
+    const stay: Place | null = i < profile.request.days - 1 ? ((proposed?.staySlug ? bySlug.get(proposed.staySlug) : null) ?? base) : null;
+    const stops: Place[] = [];
     const tripStops: TripStop[] = [];
 
     for (const s of proposed?.stops ?? []) {
       const place = bySlug.get(s.slug);
       if (!place) {
-        issues.push({
-          severity: "critical",
-          dayIndex: i,
-          slug: s.slug,
-          code: "unknown-slug",
-          message: `Day ${i + 1}: "${s.slug}" is not a valid ATLAS catalogue slug.`,
-        });
-        continue;
-      }
-      if (seenStops.has(place.slug)) {
-        issues.push({
-          severity: "warning",
-          dayIndex: i,
-          slug: place.slug,
-          code: "duplicate-stop",
-          message: `Day ${i + 1}: ${place.name} is already planned on an earlier day.`,
-        });
+        local.push({ severity: "critical", code: "unknown-slug", dayIndex: i, slug: s.slug, message: `Day ${i + 1}: "${s.slug}" is not an ATLAS catalogue place.` });
         continue;
       }
       if (matchesExclusion(place, profile.explicitExclusions)) {
-        issues.push({
-          severity: "critical",
-          dayIndex: i,
-          slug: place.slug,
-          code: "excluded",
-          message: `Day ${i + 1}: ${place.name} violates the traveller's explicit exclusion.`,
-        });
-        continue;
+        local.push({ severity: "critical", code: "excluded", dayIndex: i, slug: place.slug, message: `Day ${i + 1}: ${place.name} is excluded by the traveller's instructions.` });
       }
-      const open = hoursOn(place.openingHours, date);
-      if (open?.status === "closed" && date) {
-        issues.push({
-          severity: "critical",
-          dayIndex: i,
-          slug: place.slug,
-          code: "closed-day",
-          message: `Day ${i + 1} (${weekdayName(date)}): ${place.name} is closed on ${weekdayName(date)}s (${place.openingHours!.label}).`,
-        });
-      }
-      seenStops.add(place.slug);
-      validStops.push(place);
-      tripStops.push({
-        id: uid("stop"),
-        placeSlug: place.slug,
-        aiNote: [s.why, s.tip].filter(Boolean).join(" "),
-      });
-    }
-
-    if (validStops.length === 0) {
-      issues.push({
-        severity: "critical",
-        dayIndex: i,
-        code: "empty-day",
-        message: `Day ${i + 1} has no valid stops.`,
-      });
+      stops.push(place);
+      tripStops.push({ id: uid("stop"), placeSlug: place.slug, aiNote: [s.why, s.tip].filter(Boolean).join(" ") });
     }
 
     const start = previousStay ?? base;
     const inbound = previousStay && previousStay.slug !== base.slug ? travel(previousStay, base, profile.request.mode).durationMin : 0;
-    const scheduled = scheduleDay(validStops, base, stay, profile.request, travel, i, inbound);
-
-    for (const out of scheduled.outsideHours) {
-      const alreadyFlagged = issues.some((iss) => iss.dayIndex === i && iss.slug === out.slug && iss.code === "closed-day");
-      if (!alreadyFlagged) {
-        issues.push({
-          severity: "critical",
-          dayIndex: i,
-          slug: out.slug,
-          code: "outside-hours",
-          message: `Day ${i + 1}: ${out.name} cannot be visited within its recorded opening hours (${out.openingHours?.label ?? "recorded"}).`,
-        });
-      }
-    }
-
-    if (scheduled.travelMin > (profile.request.pace === "relaxed" ? 180 : 240)) {
-      issues.push({
-        severity: "warning",
-        dayIndex: i,
-        code: "heavy-travel",
-        message: `Day ${i + 1} has about ${scheduled.travelMin} min of estimated travel.`,
-      });
-    }
-
-    const regionName = route.bases.find((b) => b.baseSlug === base.slug)?.regionName ?? base.region;
+    const scheduled = scheduleDay(stops, base, stay, profile.request, travel, i, inbound);
     dayPlans.push({
       dayIndex: i,
-      regionName,
+      regionName: route.bases.find((b) => b.baseSlug === base.slug)?.regionName ?? base.region,
       base,
       start,
       stay,
-      stops: validStops,
+      stops,
       travelMin: scheduled.travelMin,
       visitHours: scheduled.visitHours,
       note: proposed?.summary ?? `Based in ${base.name}.`,
     });
-
-    tripDays.push({
-      id: uid("day"),
-      summary: proposed?.summary,
-      aiNote: proposed?.summary,
-      diningNote: proposed?.diningNote,
-      stay: stay?.slug,
-      stops: tripStops,
-    });
-
+    tripDays.push({ id: uid("day"), summary: proposed?.summary, aiNote: proposed?.summary, diningNote: proposed?.diningNote, stay: stay?.slug, stops: tripStops });
     previousStay = stay ?? base;
   }
 
-  const quality = validatePlan(dayPlans, profile.request, travel, [], countryNames);
-  const criticalCount = issues.filter((i) => i.severity === "critical").length;
-  // Never award a high score to an itinerary with critical feasibility failures.
-  const cappedScore = criticalCount > 0 ? Math.min(quality.score, Math.max(35, 65 - criticalCount * 10)) : quality.score;
-  const finalQuality: QualityReport = {
-    ...quality,
-    score: cappedScore,
-    warnings: [...new Set([...quality.warnings, ...issues.map((i) => i.message)])],
+  const shared = validatePlan(dayPlans, profile.request, travel, [], countryNames, {
+    allowRepeats: requestedRepeats(profile.instructions, places),
+  });
+  const issues = dedupeIssues([...local, ...shared.issues]);
+  const blocking = local.some((i) => i.severity === "critical" || i.severity === "high");
+  const quality: QualityReport = {
+    ...shared,
+    issues,
+    score: Math.min(shared.score, scoreWithIssues(100, issues)),
+    status: blocking ? "needs-attention" : shared.status,
+    warnings: [...new Set([...shared.warnings, ...local.filter((i) => i.severity !== "low").map((i) => i.message)])],
   };
 
   const titleCountries = profile.request.countries.map((c) => countryNames[c] ?? c).join(" & ");
@@ -211,14 +113,15 @@ export function validateProposedItinerary(args: {
     instructions: profile.instructions || undefined,
     preferences: {
       interests: [...profile.request.interests],
-      exclusions: [...profile.explicitExclusions],
-      preferences: [...profile.extractedPreferences],
+      exclusions: profile.explicitExclusions.slice(0, 20).map((s) => s.slice(0, 80)),
+      preferences: profile.extractedPreferences.slice(0, 20).map((s) => s.slice(0, 120)),
       firstVisit: profile.request.firstVisit,
       party: profile.request.party,
     },
     planningMode: "ai",
     aiPlan,
+    validation: toTripValidation(quality),
   };
 
-  return { trip, dayPlans, quality: finalQuality, issues };
+  return { trip, dayPlans, quality, issues };
 }

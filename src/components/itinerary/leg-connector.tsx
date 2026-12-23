@@ -6,8 +6,19 @@ import { MODE_LABELS, ModeIcon } from "@/components/routing/mode-icon";
 import { Badge } from "@/components/ui/badge";
 import { TRAVEL_MODES, type TravelMode } from "@/features/itineraries/types";
 import type { LegState } from "@/features/routing/hooks";
+import type { RouteResult } from "@/features/routing/types";
+import { TRANSPORT_MODE_LABEL } from "@/features/transport/types";
 import { formatDistance, formatDuration, type DistanceUnit } from "@/lib/units";
 import { cn } from "@/lib/utils";
+
+export const ESTIMATE_NOTE = "ATLAS estimate from typical speeds, station access and changes. Not a timetable: check schedules before you travel.";
+
+/** On-board minutes, when they differ meaningfully from the door-to-door time. */
+export function onBoard(route: Pick<RouteResult, "journey" | "durationMin">): number | null {
+  const j = route.journey;
+  if (!j || !j.segments.length || j.onboardMin <= 0 || j.mode === "walk") return null;
+  return route.durationMin - j.onboardMin >= 10 ? j.onboardMin : null;
+}
 
 export function LegConnector({
   state,
@@ -72,7 +83,14 @@ export function LegConnector({
         {error && !isLoading && <span className="text-danger">Route unavailable</span>}
         {route && (
           <>
-            <span className="font-semibold tabular-nums text-ink/80">{formatDuration(route.durationMin)}</span>
+            <span className="font-semibold tabular-nums text-ink/80" title="Door to door, including getting to and from stations and changes">
+              {formatDuration(route.durationMin)}
+            </span>
+            {onBoard(route) !== null && (
+              <span className="truncate tabular-nums">
+                {TRANSPORT_MODE_LABEL[route.journey!.mode]} · {formatDuration(onBoard(route)!)} on board
+              </span>
+            )}
             <span className="tabular-nums">{formatDistance(route.distanceKm, unit)}</span>
             {route.transfers !== undefined && route.transfers > 0 && (
               <span>
@@ -80,8 +98,8 @@ export function LegConnector({
               </span>
             )}
             {long && <TriangleExclamationPoint className="size-3 text-demo" aria-label="Long travel leg" />}
-            <Badge tone={route.verification === "live" ? "live" : "demo"} className="ml-auto">
-              {route.verification === "live" ? (route.scheduleBasis === "reference-date" ? "Timetable*" : "Live") : "Demo"}
+            <Badge tone={route.verification === "live" ? "live" : "demo"} className="ml-auto" title={route.verification === "live" ? undefined : ESTIMATE_NOTE}>
+              {route.verification === "live" ? (route.scheduleBasis === "reference-date" ? "Timetable*" : "Live") : "Estimate"}
             </Badge>
           </>
         )}

@@ -1,3 +1,4 @@
+import { discoveredSnapshots } from "@/data/discovered";
 import type { Place } from "@/types/domain";
 import { isAlpine } from "./metadata";
 import type { RegionCluster } from "./types";
@@ -32,8 +33,16 @@ const COUNTRY_ARCHETYPES: Record<string, TravelArchetype[]> = {
   SC: ["island", "coastal"],
 };
 
+/**
+ * Archetypes inferred from a discovered snapshot (see `inferArchetypes`). Used for countries without a
+ * curated catalogue, so an uncurated country gets the same kind of reasoning as a curated one.
+ */
+const DISCOVERED_ARCHETYPES: Record<string, TravelArchetype[]> = Object.fromEntries(
+  discoveredSnapshots.map((snapshot) => [snapshot.country.code, snapshot.archetypes]),
+);
+
 export function countryArchetypes(code: string): TravelArchetype[] {
-  return COUNTRY_ARCHETYPES[code] ?? ["urban-cultural"];
+  return COUNTRY_ARCHETYPES[code] ?? DISCOVERED_ARCHETYPES[code] ?? ["urban-cultural"];
 }
 
 export function regionArchetypes(cluster: RegionCluster): TravelArchetype[] {

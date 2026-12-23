@@ -80,32 +80,31 @@ function cached<T>(key: string, ttlMs: number, load: () => Promise<T>): Promise<
   return value;
 }
 
-export function searchOpenData(q: string, limit: number, exclude: Set<string>): Promise<PlaceSummary[]> {
-  return cached(`search:${q.toLowerCase()}:${limit}`, 60 * 60_000, async () => {
-    const hits = await searchWikipedia(q, limit + exclude.size);
-    return hits
-      .filter((h) => !exclude.has(h.wikidataId) && isVisitable(h.title, h.description))
-      .slice(0, limit)
-      .map((h) => {
-        const c = classify(h.description);
-        return {
-          slug: openDataSlug(h.wikidataId),
-          name: h.title,
-          kind: c.kind,
-          category: c.category,
-          settlementType: c.settlementType,
-          countryCode: "",
-          region: sentence(h.description),
-          coordinates: h.coordinates,
-          popularity: 0,
-          editorialPriority: 3,
-          minZoom: 0,
-          thumbUrl: h.thumbUrl,
-          summary: sentence(h.description),
-          openData: true,
-        } satisfies PlaceSummary;
-      });
-  });
+export async function searchOpenData(q: string, limit: number, exclude: Set<string>): Promise<PlaceSummary[]> {
+  // Cache the raw hits and apply the exclusions per call: the exclusion set differs between callers.
+  const hits = await cached(`search:${q.toLowerCase()}`, 60 * 60_000, () => searchWikipedia(q, Math.max(limit, 10) + 20));
+  return hits
+    .filter((h) => !exclude.has(h.wikidataId) && isVisitable(h.title, h.description))
+    .slice(0, limit)
+    .map((h) => {
+      const c = classify(h.description);
+      return {
+        slug: openDataSlug(h.wikidataId),
+        name: h.title,
+        kind: c.kind,
+        category: c.category,
+        settlementType: c.settlementType,
+        countryCode: "",
+        region: sentence(h.description),
+        coordinates: h.coordinates,
+        popularity: 0,
+        editorialPriority: 3,
+        minZoom: 0,
+        thumbUrl: h.thumbUrl,
+        summary: sentence(h.description),
+        openData: true,
+      } satisfies PlaceSummary;
+    });
 }
 
 /** Builds a place from Wikidata (+ Wikipedia). Returns null when the item doesn't exist or has no coordinates. */

@@ -19,6 +19,10 @@ export interface PlaceSummary {
   thumbUrl?: string;
   summary: string;
   openData?: boolean;
+  partOf?: string;
+  complex?: string;
+  combinedWith?: string[];
+  sameAs?: string;
 }
 
 /** Open-data places (not curated by ATLAS) are addressed by their Wikidata id, e.g. "wd-q1234". */
@@ -44,6 +48,10 @@ export function toSummary(p: Place): PlaceSummary {
     thumbUrl: p.media[0]?.thumbUrl,
     summary: p.summary,
     openData: p.openData,
+    ...(p.partOf ? { partOf: p.partOf } : {}),
+    ...(p.complex ? { complex: p.complex } : {}),
+    ...(p.combinedWith?.length ? { combinedWith: p.combinedWith } : {}),
+    ...(p.sameAs ? { sameAs: p.sameAs } : {}),
   };
 }
 

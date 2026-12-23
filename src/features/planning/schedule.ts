@@ -23,7 +23,13 @@ export interface DaySchedule {
   hoursRecorded: number;
   /** Stops that are closed that day or can't be visited within their hours. */
   outsideHours: Place[];
+  /** Minutes after midnight when the day ends, including the return to the stay. */
+  finishMin: number;
+  /** End of the comfortable day window for this pace. */
+  windowEndMin: number;
 }
+
+const LUNCH_FROM = 11 * 60 + 45;
 
 /** The calendar date of a planned day, when the trip has a start date. */
 export const dayDate = (request: Pick<InterpretedRequest, "startDate">, dayIndex: number) =>
@@ -63,13 +69,20 @@ export function scheduleDay(
   const outsideHours: Place[] = [];
 
   for (const place of stops) {
+    // Seen inside its parent's visit: no travel or time of its own.
+    if (place.partOf && stops.some((stop) => stop.slug === place.partOf)) {
+      scheduled.push({ place, arriveMin: cursor, departMin: cursor, travelFromPrevMin: 0 });
+      continue;
+    }
     const from = scheduled.at(-1)?.place ?? startPlace;
     const hop = travel(from, place, request.mode).durationMin;
-    if (!mealIncluded && needsMeal && cursor >= 12 * 60 && cursor <= 14 * 60) {
+    // Lunch is taken once the morning is done, as in the day timeline, however late that is.
+    if (!mealIncluded && needsMeal && cursor >= LUNCH_FROM) {
       cursor += Math.round(MEAL_HOURS * 60);
       mealIncluded = true;
     }
-    const hours = visitHours(place);
+    // Wandering a town whose own sights are also planned is a short, flexible block (as in the timeline).
+    const hours = place.kind === "destination" && stops.some((s) => s.parentSlug === place.slug) ? Math.min(visitHours(place), 1.5) : visitHours(place);
     const minutes = Math.round(hours * 60);
     let arrive = cursor + hop;
     const open = hoursOn(place.openingHours, date);
@@ -101,9 +114,11 @@ export function scheduleDay(
     returnMin,
     mealIncluded,
     feasible: finish <= window.end + 20 && outsideHours.length === 0,
-    hoursKnown: stops.every((stop) => Boolean(stop.openingHours)),
+    hoursKnown: stops.every((stop) => Boolean(stop.openingHours) || stop.kind === "destination"),
     hoursRecorded: stops.filter((stop) => stop.openingHours).length,
     outsideHours,
+    finishMin: finish,
+    windowEndMin: window.end,
   };
 }
 

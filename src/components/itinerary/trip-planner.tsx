@@ -48,6 +48,7 @@ import { cn } from "@/lib/utils";
 import { useExploreStore, type MapFocus } from "@/stores/explore";
 import { usePreferences } from "@/stores/preferences";
 import { ItineraryBoard } from "./itinerary-board";
+import { PlanStatusBanner } from "./plan-status";
 import { TripPlayback } from "./trip-playback";
 
 type Tab = "plan" | "routes" | "budget" | "map";
@@ -188,7 +189,7 @@ export function TripPlanner({ tripId }: { tripId: string }) {
             />
           </div>
 
-          {(trip.planningMode === "ai" || trip.aiPlan) && <AiPlanBanner trip={trip} />}
+          {(trip.planningMode === "ai" || trip.aiPlan || trip.validation) && <PlanStatusBanner trip={trip} />}
           {trip.notes && <TripNotes text={trip.notes} />}
           <TripInstructions value={trip.instructions} onChange={(text) => edit((t) => updateTripInstructions(t, text))} />
 
@@ -549,57 +550,6 @@ function TripInstructions({ value, onChange }: { value: string | undefined; onCh
       />
       <p className="mt-1 text-[11px] text-faint">ATLAS schedules every day around these, and the assistant follows them.</p>
     </details>
-  );
-}
-
-/** The plan's summary can run long; show two lines until the traveller asks for more. */
-function AiPlanBanner({ trip }: { trip: Trip }) {
-  const [open, setOpen] = useState(false);
-  const meta = trip.aiPlan;
-  const hasDetails = Boolean(meta?.tradeOffs?.length || meta?.sources?.length);
-  return (
-    <div className="border-b border-line bg-sage-50/40 px-4 py-2.5 text-[12px]">
-      <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 font-semibold text-forest">
-          <Sparkles className="size-3.5" /> AI-planned
-          {meta?.engine && <span className="font-normal text-muted">· {meta.engine}</span>}
-        </span>
-        {hasDetails && (
-          <button type="button" onClick={() => setOpen((o) => !o)} className="text-[11.5px] font-semibold text-forest hover:text-pine">
-            {open ? "Hide notes" : "Rationale & sources"}
-          </button>
-        )}
-      </div>
-      {meta?.summary && <p className="mt-1 leading-relaxed text-ink/85">{meta.summary}</p>}
-      {open && meta && (
-        <div className="mt-2.5 flex flex-col gap-2 border-t border-line pt-2 text-[11.5px] text-muted">
-          {meta.tradeOffs && meta.tradeOffs.length > 0 && (
-            <div>
-              <p className="font-semibold text-ink/80">Trade-offs & notes</p>
-              <ul className="mt-1 list-disc space-y-0.5 pl-4">
-                {meta.tradeOffs.map((t, i) => (
-                  <li key={i}>{t}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {meta.sources && meta.sources.length > 0 && (
-            <div>
-              <p className="font-semibold text-ink/80">Research sources</p>
-              <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
-                {meta.sources.slice(0, 6).map((s) => (
-                  <li key={s.url}>
-                    <a href={s.url} target="_blank" rel="noreferrer" className="underline decoration-line-strong hover:text-pine">
-                      {s.title ?? new URL(s.url).hostname}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      )}
-    </div>
   );
 }
 

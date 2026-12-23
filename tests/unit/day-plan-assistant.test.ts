@@ -80,6 +80,14 @@ describe("realistic itineraries", () => {
     });
   }
 
+  it("Italy: the Sistine Chapel is part of the Vatican Museums visit, not a second slot", () => {
+    const vatican = planAll(ITALY)[1].items.filter((i) => i.type === "visit");
+    const museums = vatican.find((v) => v.type === "visit" && v.stop.placeSlug === "vatican-museums");
+    const chapel = vatican.find((v) => v.type === "visit" && v.stop.placeSlug === "sistine-chapel");
+    expect(chapel?.type === "visit" && chapel.includedIn).toBe(museums?.id);
+    expect(chapel?.type === "visit" && chapel.durationMin).toBe(0);
+  });
+
   it("Dubai: evening experiences are scheduled in the evening, not at lunchtime", () => {
     const days = planAll(DUBAI);
     const startOf = (slug: string) => days.flatMap((d) => d.items).find((i) => i.type === "visit" && i.stop.placeSlug === slug)!.start;

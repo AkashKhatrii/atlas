@@ -87,6 +87,8 @@ export interface PlaceFacts {
   population?: number;
   populationYear?: number;
   adminArea?: string;
+  /** Date an open-data snapshot was taken (YYYY-MM-DD). Absent for curated places. */
+  retrievedAt?: string;
   /** Coordinates as published by Wikidata (P625). */
   coordinates: LngLat;
 }
@@ -96,6 +98,17 @@ export interface DestinationCosts {
   lodgingPerNight: PriceInfo;
   /** Per person per day, casual + one sit-down meal. */
   foodPerDay: PriceInfo;
+}
+
+/** One part of a multi-part attraction and how it is entered. */
+export interface PlaceComponent {
+  name: string;
+  /** Catalogue slug when the part is also a catalogue attraction. */
+  slug?: string;
+  /** `included`: covered by the main entry; `separate`: own ticket; `free`: no ticket. */
+  entry: "included" | "separate" | "free";
+  timedEntry?: boolean;
+  note?: string;
 }
 
 export interface Place {
@@ -143,6 +156,21 @@ export interface Place {
   bestTime?: "evening";
   costCategory?: "free" | "paid" | "unknown";
   nearbySlugs?: string[];
+  /**
+   * Seen as part of another attraction's visit (a chapel inside a museum route). It is never scheduled as a
+   * separate stop and adds no visit time of its own; the parent's visit includes it.
+   */
+  partOf?: string;
+  /** Multi-part site this attraction belongs to (several entries around one square or precinct). */
+  complex?: string;
+  /** Distinct attractions usually visited together, e.g. on a shared ticket. Neither replaces the other. */
+  combinedWith?: string[];
+  /** The same physical attraction recorded under another slug. */
+  sameAs?: string;
+  /** Entry needs a timed reservation booked in advance. */
+  timedEntry?: boolean;
+  /** Parts with their own entry rules, e.g. a cathedral's dome, bell tower and baptistery. */
+  components?: PlaceComponent[];
   /** ISO date before which the place should not be auto-scheduled. */
   closedUntil?: string;
   closureNote?: string;

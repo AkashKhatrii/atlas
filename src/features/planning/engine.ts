@@ -1,5 +1,6 @@
-import { addStop, createTrip, setStay, updateDayNote } from "@/features/itineraries/operations";
+import { addStop, createTrip, setStay, updateDayInstructions, updateDayNote } from "@/features/itineraries/operations";
 import { annotateTrip } from "./annotate";
+import { toTripValidation, VALIDATION_STATUS_LABEL } from "./assessment";
 import type { Trip } from "@/features/itineraries/types";
 import type { Place } from "@/types/domain";
 import { meaningfulDaysPerCountry, tripArchetypes } from "./archetypes";
@@ -48,18 +49,23 @@ function toTrip(plan: PlannedTrip, request: TripRequest, countryNames: Record<st
     trip = updateDayNote(trip, trip.days[i].id, day.note);
     if (day.stay) trip = setStay(trip, trip.days[i].id, day.stay.slug);
   });
+  // The day timeline plans around these; the traveller can edit them like any day instruction.
+  if (plan.days.length > 1 && request.arrivalTime) trip = updateDayInstructions(trip, trip.days[0].id, `Arriving at ${request.arrivalTime}.`);
+  if (plan.days.length > 1 && request.departureTime) trip = updateDayInstructions(trip, trip.days.at(-1)!.id, `Leaving at ${request.departureTime}.`);
 
   const bases = [...new Set(plan.regions.map((r) => `${r.base.name} (${r.days} day${r.days > 1 ? "s" : ""})`))];
   const why = plan.regions
     .map((region) => `${region.base.name} for ${region.cluster.name}`)
     .join("; ");
+  const attention = plan.quality.issues.filter((i) => i.severity === "critical" || i.severity === "high").length;
   trip = {
     ...trip,
+    validation: toTripValidation(plan.quality),
     notes: [
       "Draft from your Plan a trip answers.",
       `Route: ${bases.join(" → ")}.`,
       `Overnight bases: ${why}.`,
-      `Quality score ${plan.quality.score}/100.`,
+      `Validation: ${VALIDATION_STATUS_LABEL[plan.quality.status]} (quality score ${plan.quality.score}/100${attention ? `, ${attention} issue${attention === 1 ? "" : "s"} to review` : ""}).`,
       `About ${plan.quality.totalTravelMin} min of travel (${plan.quality.transportConfidence === "timetable" ? "timetable" : plan.quality.transportConfidence === "provider" ? "live route estimate" : plan.quality.transportConfidence === "cached" ? "cached route" : "estimate"}) and ${plan.quality.stayChanges} accommodation change${plan.quality.stayChanges === 1 ? "" : "s"}.`,
       ...plan.assumptions,
       "Travel times are labelled as timetable, live route estimate, cached route, or geographic estimate. An estimate is not a timetable.",

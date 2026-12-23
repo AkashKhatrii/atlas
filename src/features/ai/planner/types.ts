@@ -1,4 +1,5 @@
 import type { AiPlanMeta, SourceRef, Trip } from "@/features/itineraries/types";
+import type { PlanIssue } from "@/features/planning/assessment";
 import type { InterpretedRequest, QualityReport, TripRequest } from "@/features/planning/types";
 import type { LlmUsage } from "../llm";
 
@@ -99,13 +100,8 @@ export interface ProposedDay {
   stops: ProposedDayStop[];
 }
 
-export interface ValidationIssue {
-  severity: "critical" | "warning";
-  dayIndex?: number;
-  slug?: string;
-  code: "unknown-slug" | "closed-day" | "outside-hours" | "excluded" | "empty-day" | "heavy-travel" | "rushed-day" | "duplicate-stop" | "wrong-day-count";
-  message: string;
-}
+/** Validation findings share the severity model used by Standard Planning. */
+export type ValidationIssue = PlanIssue;
 
 export interface AiPlanResult {
   trip: Trip;

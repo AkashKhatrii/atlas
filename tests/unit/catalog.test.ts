@@ -68,7 +68,8 @@ describe("curated catalogue", () => {
   });
 
   it("makes every catalogued country live, framed by its places", () => {
-    expect(listPlaces()).toHaveLength(entries.length);
+    // Discovered (open-data) places are listed too; the curated count is the editorial catalogue alone.
+    expect(listPlaces().filter((p) => p.sourceReliability !== "open-data")).toHaveLength(entries.length);
     for (const code of Object.keys(catalogs)) expect(getCountry(code)?.status, code).toBe("live");
     expect(getCountry("CH")).toMatchObject({ currency: "CHF", zoom: 7.2 });
     expect(getCountry("GB")?.currency).toBe("GBP");

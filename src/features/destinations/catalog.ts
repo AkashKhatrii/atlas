@@ -2,6 +2,9 @@ import generatedPlaces from "@/data/generated/places.generated.json";
 import generatedCountries from "@/data/generated/countries.generated.json";
 import generatedHours from "@/data/generated/opening-hours.generated.json";
 import { catalogs } from "@/data/catalog";
+import { discoveredSnapshots } from "@/data/discovered";
+import { dedupeRecords, toDiscoveredPlace } from "./discovery";
+import { PLACE_RELATIONS } from "@/data/catalog/relationships";
 import { countryFrame, haversineKm, zoomToFit, type BBox } from "@/lib/geo";
 import type { RecordedHours } from "@/lib/opening-hours";
 import { normalize } from "@/lib/utils";
@@ -60,6 +63,7 @@ function buildPlaces(): Place[] {
       const { wikiTitle: _wikiTitle, ...editorial } = entry;
       places.push({
         ...editorial,
+        ...PLACE_RELATIONS[entry.slug],
         id: entry.slug,
         countryCode,
         coordinates: gen.facts.coordinates,
@@ -72,16 +76,41 @@ function buildPlaces(): Place[] {
   return places;
 }
 
-const PLACES = buildPlaces();
+/**
+ * Discovered snapshots (Wikidata, see scripts/discover-destination.ts) fill in countries that have no curated
+ * catalogue. A curated country always wins, so curated editorial data is never mixed with discovered records.
+ */
+const discoveredOnly = discoveredSnapshots.filter((snapshot) => !catalogs[snapshot.country.code]);
+
+function buildDiscoveredPlaces(): Place[] {
+  const places: Place[] = [];
+  for (const snapshot of discoveredOnly) {
+    const taken = new Set<string>();
+    const records = dedupeRecords(snapshot.places);
+    for (const record of records) {
+      places.push(toDiscoveredPlace(record, snapshot.country.code, snapshot.country.name, taken, snapshot.retrievedAt));
+    }
+  }
+  return places;
+}
+
+const PLACES = [...buildPlaces(), ...buildDiscoveredPlaces()];
 const BY_SLUG = new Map(PLACES.map((p) => [p.slug, p]));
 
-/** A country is live once it has curated places; its default zoom frames them (see `countryFrame`). */
-const COUNTRIES: Country[] = (generatedCountries as Omit<Country, "slug" | "status" | "zoom">[]).map((c) => {
+/** A country is live once it has places; its default zoom frames them (see `countryFrame`). */
+const snapshotCountries = new Map(discoveredSnapshots.map((snapshot) => [snapshot.country.code, snapshot.country]));
+const staticCountries = generatedCountries as Omit<Country, "slug" | "status" | "zoom">[];
+const knownCodes = new Set(staticCountries.map((c) => c.code));
+/** Countries in the static outline list keep their outline; discovered countries outside it are added once. */
+const COUNTRIES: Country[] = [
+  ...staticCountries,
+  ...discoveredOnly.filter((snapshot) => !knownCodes.has(snapshot.country.code)).map((snapshot) => ({ ...snapshot.country, code: snapshot.country.code, name: snapshot.country.name })),
+].map((c) => {
   const points = PLACES.filter((p) => p.countryCode === c.code).map((p) => p.coordinates);
   return {
     ...c,
     slug: normalize(c.name).replace(/[^a-z0-9]+/g, "-"),
-    currency: COUNTRY_CURRENCY[c.code] ?? "EUR",
+    currency: COUNTRY_CURRENCY[c.code] || snapshotCountries.get(c.code)?.currency || (c as { currency?: string }).currency || "EUR",
     status: points.length ? "live" : "coming-soon",
     zoom: points.length ? zoomToFit(countryFrame(c.bbox as BBox, points)) : 5.5,
   };

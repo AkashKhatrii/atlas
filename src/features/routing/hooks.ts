@@ -6,6 +6,7 @@ import { deriveLegs, diffLegs, legRequestId } from "@/features/itineraries/opera
 import type { PlaceSummary } from "@/features/destinations/summary";
 import { resolveStays } from "@/features/itineraries/stays";
 import { TRAVEL_MODES, type Trip, type TripLeg } from "@/features/itineraries/types";
+import { summarizeTravel } from "@/features/transport/totals";
 import type { RouteResult } from "./types";
 
 async function fetchRoute(leg: TripLeg, signal: AbortSignal): Promise<RouteResult> {
@@ -126,16 +127,18 @@ export function useTripRoutes(trip: Trip | null | undefined, places?: Map<string
   const routeMap = new Map<string, RouteResult>();
   for (const s of states) if (s.route) routeMap.set(legRequestId(s.leg), s.route);
 
+  const summary = summarizeTravel(states.map((s) => s.route));
   return {
     legs: states,
     stays,
     routeMap,
     isRouting: states.some((s) => s.isLoading),
     totals: {
-      distanceKm: states.reduce((a, s) => a + (s.route?.distanceKm ?? 0), 0),
-      durationMin: states.reduce((a, s) => a + (s.route?.durationMin ?? 0), 0),
+      distanceKm: summary.distanceKm,
+      durationMin: summary.totalMin,
       hasDemo: states.some((s) => s.route?.verification === "demo"),
       hasLive: states.some((s) => s.route?.verification === "live"),
+      summary,
     },
   };
 }

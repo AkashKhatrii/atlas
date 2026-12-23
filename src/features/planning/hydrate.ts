@@ -26,6 +26,7 @@ function toEstimate(route: Awaited<ReturnType<typeof getRoute>>, mode: TravelMod
           : "estimate",
     provider: route.provider.name,
     notes: route.notes,
+    journey: route.journey,
   };
 }
 

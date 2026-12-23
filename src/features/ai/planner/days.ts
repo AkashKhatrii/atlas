@@ -1,8 +1,11 @@
 import "server-only";
 import { z } from "zod";
 import { addDays, weekdayName } from "@/lib/opening-hours";
-import { completeJson, type LlmUsage } from "../llm";
+import { completeJson, deepseekStageModel, type LlmUsage } from "../llm";
+import type { SkeletonDay } from "./repair";
 import type { ProposedDay, ProposedRoute, ResearchDossier, TripProfile, ValidationIssue } from "./types";
+
+const clip = (max: number) => (s: string) => s.slice(0, max);
 
 const daysSchema = z.object({
   days: z
@@ -11,17 +14,17 @@ const daysSchema = z.object({
         dayIndex: z.number().int().min(0).max(20),
         baseSlug: z.string().min(1).max(80),
         staySlug: z.string().min(1).max(80).nullable(),
-        summary: z.string().min(1).max(320),
-        diningNote: z.string().max(300).optional(),
+        summary: z.string().min(1).transform(clip(480)),
+        diningNote: z.string().transform(clip(480)).optional(),
         stops: z
           .array(
             z.object({
               slug: z.string().min(1).max(80),
-              why: z.string().min(1).max(240),
-              tip: z.string().max(220).optional(),
+              why: z.string().min(1).transform(clip(400)),
+              tip: z.string().transform(clip(360)).optional(),
             }),
           )
-          .max(6),
+          .transform((arr) => arr.slice(0, 8)),
       }),
     )
     .min(1)
@@ -44,8 +47,9 @@ export async function buildDayPlans(
   route: ProposedRoute,
   revision?: { previous: ProposedDay[]; issues: ValidationIssue[] },
   signal?: AbortSignal,
+  skeleton?: SkeletonDay[],
 ): Promise<{ days: ProposedDay[]; usage: LlmUsage }> {
-  const calendar = dayDates(profile.request.startDate, profile.request.days);
+  const calendar = skeleton ?? dayDates(profile.request.startDate, profile.request.days);
 
   const res = await completeJson(
     {
@@ -56,7 +60,12 @@ export async function buildDayPlans(
         "Respect weeklyClosures and openingHours: NEVER place a stop on a weekday it is closed.",
         "Respect explicitExclusions strictly. Never repeat the same stop slug on two different days.",
         "Keep arrival and departure days lighter. Leave breathing room; do not pack every hour. Put evening-only stops (bestTime: 'evening') last.",
-        "Never fabricate opening hours, ticket prices, or specific unverified restaurant names; use sourced dining areas for diningNote.",
+        "The calendar is fixed by ATLAS: each day's wakeIn/sleepIn is where the night is spent (use sleepIn as staySlug) and `journey` is ATLAS's door-to-door estimate for a transfer.",
+        "On a 'transfer' day plan only light sightseeing at the destination after arrival; no long excursions. Never state journey times other than the ones given.",
+        "A child attraction seen inside another (e.g. a chapel within a museum visit) is not a separate stop. Do not plan the same attraction twice unless the instructions ask for it.",
+        "Headline sights (candidates with priority 1) are the places a first-time visitor expects. When the traveller asks for classic highlights, include the headline sights that fit the route and pace, each on its own unhurried day, rather than substituting easier stops. Pace limits how many you add, not whether you include them.",
+        "Never fabricate opening hours, ticket prices, availability, or specific unverified restaurant names. If `diningAreas` is empty, omit diningNote entirely; otherwise write diningNote using only names from `diningAreas`.",
+        "Keep every summary, why, and tip concise (one short sentence) and ensure strictly valid JSON.",
         "Return JSON: { days: [{ dayIndex, baseSlug, staySlug, summary, diningNote?, stops: [{ slug, why, tip? }] }] }.",
       ].join(" "),
       user: JSON.stringify({
@@ -79,19 +88,34 @@ export async function buildDayPlans(
         ...(revision
           ? {
               refinementRequired: {
-                instruction: "Fix every critical issue below while keeping the rest of the itinerary intact.",
-                issues: revision.issues,
+                instruction: "Fix every issue below while keeping the rest of the itinerary intact.",
+                issues: revision.issues.map((i) => ({ severity: i.severity, day: i.dayIndex !== undefined ? i.dayIndex + 1 : undefined, slug: i.slug, message: i.message })),
                 previousDays: revision.previous,
               },
             }
           : {}),
       }),
-      maxTokens: 3200,
-      timeoutMs: 55_000,
+      maxTokens: 6000,
+      timeoutMs: 75_000,
+      model: deepseekStageModel("days"),
       signal,
     },
     (raw) => daysSchema.parse(raw),
   );
 
-  return { days: res.data.days, usage: res.usage };
+  const diningAreas = dossier.briefs.flatMap((b) => b.diningAreas);
+  return { days: keepSourcedDining(res.data.days, diningAreas.length > 0), usage: res.usage };
+}
+
+/**
+ * Dining notes must come from the sourced dining areas. With none supplied, any note the model wrote is
+ * unsourced, so it is removed here rather than left to the prompt.
+ */
+export function keepSourcedDining<T extends { diningNote?: string }>(days: T[], hasDiningAreas: boolean): T[] {
+  if (hasDiningAreas) return days;
+  return days.map((d) => {
+    if (d.diningNote === undefined) return d;
+    const { diningNote: _unsourced, ...rest } = d;
+    return rest as T;
+  });
 }

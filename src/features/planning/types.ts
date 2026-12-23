@@ -1,6 +1,8 @@
 import type { Category, Exclusion, ExperienceType, Place } from "@/types/domain";
 import type { TravelMode } from "@/features/itineraries/types";
 import type { Pace } from "@/features/itineraries/draft";
+import type { Journey } from "@/features/transport/types";
+import type { PlanIssue, ValidationStatus } from "./assessment";
 
 export const WALKING_TOLERANCES = ["low", "moderate", "high"] as const;
 export type WalkingTolerance = (typeof WALKING_TOLERANCES)[number];
@@ -60,6 +62,8 @@ export interface TravelEstimate {
   verification: "estimate" | "provider" | "timetable" | "cached";
   provider: string;
   notes: string[];
+  /** Door-to-door breakdown; `durationMin` equals `journey.totalMin` when present. */
+  journey?: Journey;
 }
 
 export type TravelLookup = (from: Place, to: Place, mode: TravelMode) => TravelEstimate;
@@ -105,6 +109,9 @@ export interface QualityReport {
   rushedDays: number;
   transportConfidence: "timetable" | "provider" | "cached" | "estimate" | "mixed";
   warnings: string[];
+  /** Graded feasibility issues; `score` is capped by the most severe. */
+  issues: PlanIssue[];
+  status: ValidationStatus;
 }
 
 export interface CoverageDiagnostic {

@@ -9,6 +9,30 @@ export type BudgetCategory = (typeof BUDGET_CATEGORIES)[number];
 export const PLANNING_MODES = ["standard", "ai"] as const;
 export type PlanningMode = (typeof PLANNING_MODES)[number];
 
+/**
+ * Why the plan looks the way it does, generated from the itinerary data and validation results (not from
+ * model prose), so it can never claim more than the checks support.
+ */
+export interface PlanRationale {
+  destinations: string[];
+  overnight: string;
+  route: string;
+  experiences: string[];
+  tradeOffs: string[];
+  /** What ATLAS could not verify (estimated journeys, unknown hours, bookings). */
+  unverified: string[];
+  /** Warnings that need the traveller's attention. */
+  attention: string[];
+  /** Checked against recorded data (opening hours for the dates, timetabled journeys). */
+  verified?: string[];
+  /** Timed-entry or ticketed places to book ahead. */
+  requiresBooking?: string[];
+  /** Constraints taken from the traveller's own instructions. */
+  userProvided?: string[];
+  /** What ATLAS changed in the AI's proposal, and why. */
+  changes?: string[];
+}
+
 export interface AiPlanMeta {
   summary?: string;
   routeRationale?: string;
@@ -21,6 +45,20 @@ export interface AiPlanMeta {
     outputTokens: number;
     estimatedCostUsd?: number;
   };
+  rationale?: PlanRationale;
+}
+
+export const VALIDATION_STATUSES = ["ready", "ready-with-warnings", "needs-attention", "incomplete"] as const;
+export const ISSUE_SEVERITIES = ["critical", "high", "medium", "low"] as const;
+
+/** Deterministic validation recorded when a plan is generated (both planning modes). */
+export interface TripValidation {
+  status: (typeof VALIDATION_STATUSES)[number];
+  score: number;
+  issues: { severity: (typeof ISSUE_SEVERITIES)[number]; code: string; message: string; dayIndex?: number; slug?: string }[];
+  /** Weakest transport basis used: timetable, live route estimate, or ATLAS estimate. */
+  transport: "timetable" | "provider" | "cached" | "estimate" | "mixed";
+  checkedAt: string;
 }
 
 /** A booking the traveller holds. `confirmed` reservations are never dropped by regeneration. */
@@ -153,6 +191,8 @@ export interface Trip {
   planningMode?: PlanningMode;
   /** Rationale, trade-offs, research provenance and usage recorded by AI-Powered Planning. */
   aiPlan?: AiPlanMeta;
+  /** Validation status when the plan was generated; stale once the traveller edits the trip. */
+  validation?: TripValidation;
   createdAt: string;
   updatedAt: string;
 }

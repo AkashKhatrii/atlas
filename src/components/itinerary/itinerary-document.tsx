@@ -9,6 +9,8 @@ import type { PlaceSummary } from "@/features/destinations/summary";
 import { dayDate } from "@/features/itineraries/operations";
 import type { NightStay, Trip, TripLeg } from "@/features/itineraries/types";
 import type { LegState } from "@/features/routing/hooks";
+import { TRANSPORT_MODE_LABEL } from "@/features/transport/types";
+import { onBoard } from "./leg-connector";
 import { formatDistance, formatDuration, type DistanceUnit } from "@/lib/units";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +18,7 @@ const fmtDay = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 
 export function routeLabel(route: NonNullable<LegState["route"]>): string {
-  if (route.verification !== "live") return "Demo estimate";
+  if (route.verification !== "live") return route.basis === "estimated" ? "Estimate" : "Rough estimate";
   return route.scheduleBasis === "reference-date" ? "Timetable*" : "Live";
 }
 
@@ -108,7 +110,12 @@ export function ItineraryDocument({
       {(hasReferenceTimes || hasDemo) && (
         <footer className="grid gap-1 text-[11.5px] leading-relaxed text-faint">
           {hasReferenceTimes && <p>* Timetable: the trip date is beyond the published timetable, so times are from a reference date.</p>}
-          {hasDemo && <p>Demo estimate: straight-line distance with a detour factor — not directions.</p>}
+          {hasDemo && (
+            <p>
+              Estimate: door-to-door time from typical speeds, station access and changes (rough estimate: straight-line distance with a detour factor). Not a
+              timetable or directions.
+            </p>
+          )}
         </footer>
       )}
     </div>
@@ -129,7 +136,8 @@ function LegLine({ state, unit, label }: { state: LegState; unit: DistanceUnit; 
       {error && !isLoading && !route && <span>{MODE_LABELS[leg.mode]} · route unavailable</span>}
       {route && (
         <span className="tabular-nums">
-          {MODE_LABELS[route.mode]} · {formatDuration(route.durationMin)} · {formatDistance(route.distanceKm, unit)} ·{" "}
+          {route.journey ? TRANSPORT_MODE_LABEL[route.journey.mode] : MODE_LABELS[route.mode]} · {formatDuration(route.durationMin)} door to door
+          {onBoard(route) !== null && ` (${formatDuration(onBoard(route)!)} on board)`} · {formatDistance(route.distanceKm, unit)} ·{" "}
           <span className={route.verification === "live" ? "text-forest" : "text-demo"}>{routeLabel(route)}</span>
         </span>
       )}

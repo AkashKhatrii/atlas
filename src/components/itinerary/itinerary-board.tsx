@@ -247,9 +247,23 @@ export function ItineraryBoard({
         const stop = item.stop;
         const issues = timelines[dayIndex].conflicts.filter((c) => c.stopId === stop.id);
         const source = item.durationSource === "user" ? "your time" : item.durationSource === "guide" ? "guide" : "estimate";
+        const parent = item.includedIn ? day.stops.find((s) => s.id === item.includedIn) : undefined;
+        const status = parent
+          ? `included in ${places.get(parent.placeSlug)?.name ?? "the previous visit"}`
+          : item.unscheduled
+            ? item.hoursStatus === "closed"
+              ? "closed this day"
+              : "doesn't fit its opening hours"
+            : [
+                item.flexible ? `flexible, about ${formatDuration(item.durationMin)}` : `${formatDuration(item.durationMin)}`,
+                item.conditional ? "if your departure allows" : null,
+                item.hoursStatus === "provisional" ? "hours not verified" : null,
+              ]
+                .filter(Boolean)
+                .join(" · ");
         return (
           <li>
-            <Rail start={item.start} end={item.end} fixed={item.fixed !== null}>
+            <Rail start={item.unscheduled ? undefined : item.start} end={item.unscheduled || parent ? undefined : item.end} fixed={item.fixed !== null}>
               <SortableStopCard
                 dragDisabled={draggingDay}
                 stop={stop}
@@ -258,9 +272,10 @@ export function ItineraryBoard({
                 order={stopNumber.get(stop.id) ?? 0}
                 dayIndex={dayIndex}
                 meta={
-                  <span className="text-faint">
+                  <span className={item.unscheduled ? "text-demo" : "text-faint"}>
                     {" "}
-                    · {formatDuration(item.durationMin)} <span className="text-[10.5px]">({source})</span>
+                    · {status}
+                    {!parent && !item.unscheduled && <span className="text-[10.5px]"> ({source})</span>}
                   </span>
                 }
                 conflictCount={issues.length}

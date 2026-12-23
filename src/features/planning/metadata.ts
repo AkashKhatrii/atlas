@@ -8,6 +8,11 @@ export function isCurated(place: Place): boolean {
   return !place.openData;
 }
 
+/** Editorially recorded (ATLAS-curated) place, as opposed to a discovered or live open-data one. */
+export function isEditorial(place: Place): boolean {
+  return isCurated(place) && place.sourceReliability !== "open-data";
+}
+
 export function isBaseEligible(place: Place): boolean {
   if (!isCurated(place) || place.kind !== "destination") return false;
   if (place.overnightSuitable === false) return false;
@@ -28,7 +33,7 @@ export interface MetadataCoverage {
 
 /** Counts recorded planning fields. Missing values stay unknown. */
 export function metadataCoverage(places: Place[]): MetadataCoverage {
-  const curated = places.filter(isCurated);
+  const curated = places.filter(isEditorial);
   const known = (fn: (place: Place) => boolean) => curated.filter(fn).length;
   return {
     places: curated.length,

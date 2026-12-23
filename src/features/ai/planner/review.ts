@@ -4,9 +4,14 @@ import type { QualityReport } from "@/features/planning/types";
 import { completeJson, type LlmUsage } from "../llm";
 import type { ProposedDay, ProposedRoute, TripProfile, ValidationIssue } from "./types";
 
+const clip = (max: number) => (s: string) => s.slice(0, max);
+
 const reviewSchema = z.object({
-  summary: z.string().min(1).max(500),
-  tradeOffs: z.array(z.string().max(260)).max(6).default([]),
+  summary: z.string().min(1).transform(clip(1500)),
+  tradeOffs: z
+    .array(z.string().transform(clip(360)))
+    .default([])
+    .transform((arr) => arr.slice(0, 8)),
 });
 
 /**
@@ -39,7 +44,7 @@ export async function reviewItinerary(args: {
         warnings: quality.warnings.slice(0, 8),
         remainingIssues: issues.map((i) => i.message).slice(0, 6),
       }),
-      maxTokens: 600,
+      maxTokens: 1500,
       timeoutMs: 25_000,
       signal,
     },

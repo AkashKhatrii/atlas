@@ -39,6 +39,21 @@ export function activeLiveEngine(): { engine: LiveAiEngine; model: string } | nu
   return { engine, model };
 }
 
+/**
+ * Optional model override for one planner stage. Only DeepSeek has per-stage overrides
+ * (DEEPSEEK_ROUTE_MODEL, DEEPSEEK_DAYS_MODEL); other providers always use their single configured model.
+ */
+export function deepseekStageModel(stage: "route" | "days"): string | undefined {
+  if (assistantEngine() !== "deepseek") return undefined;
+  const model = stage === "route" ? serverEnv.deepseekRouteModel : serverEnv.deepseekDaysModel;
+  return model || undefined;
+}
+
+/** DeepSeek's reasoning model: no temperature control, reasoning tokens count against max_tokens. */
+export function isDeepseekReasoner(model: string): boolean {
+  return /reasoner/i.test(model);
+}
+
 function extractJsonObject(raw: string): unknown {
   const trimmed = raw.trim();
   const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
@@ -61,6 +76,8 @@ export interface JsonCompletionRequest {
   maxTokens?: number;
   timeoutMs?: number;
   signal?: AbortSignal;
+  /** Overrides the provider's configured model for this call (see `deepseekStageModel`). */
+  model?: string;
 }
 
 export interface JsonCompletionResult<T> {
@@ -75,7 +92,9 @@ async function callProvider(
   model: string,
   req: JsonCompletionRequest,
 ): Promise<{ text: string; inputTokens: number; outputTokens: number }> {
-  const timeout = AbortSignal.timeout(req.timeoutMs ?? 45_000);
+  // Reasoning models think before answering, so they need more output room and time.
+  const reasoner = engine === "deepseek" && isDeepseekReasoner(model);
+  const timeout = AbortSignal.timeout(reasoner ? Math.max(req.timeoutMs ?? 45_000, 150_000) : (req.timeoutMs ?? 45_000));
   const signal = req.signal ? AbortSignal.any([req.signal, timeout]) : timeout;
 
   try {
@@ -111,7 +130,9 @@ async function callProvider(
       headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
       body: JSON.stringify({
         model,
-        max_tokens: req.maxTokens ?? 2048,
+        max_tokens: reasoner ? Math.max(req.maxTokens ?? 2048, 12_000) : (req.maxTokens ?? 2048),
+        // The reasoner ignores sampling controls, so only send temperature to chat models.
+        ...(reasoner ? {} : { temperature: 0.2 }),
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: req.system },
@@ -154,13 +175,14 @@ export async function completeJson<T>(
   let lastError: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const { text, inputTokens, outputTokens } = await callProvider(active.engine, active.model, req);
+      const model = req.model ?? active.model;
+      const { text, inputTokens, outputTokens } = await callProvider(active.engine, model, req);
       const parsed = extractJsonObject(text);
       const data = validate(parsed);
       return {
         data,
         engine: active.engine,
-        model: active.model,
+        model,
         usage: {
           inputTokens,
           outputTokens,

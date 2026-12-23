@@ -92,9 +92,17 @@ describe("open-data places", () => {
     });
     afterEach(() => vi.unstubAllGlobals());
 
-    it("keeps only uncurated articles with coordinates, labelled as open data", async () => {
+    it("doesn't offer a Wikipedia article for a place already in the catalogue (discovered places included)", async () => {
+      // Kyoto is in the discovered Japan snapshot, so the live search must not add a second, duplicate "Kyoto".
       const curated = new Set(listPlaces().map((p) => p.facts.wikidataId));
       const results = await searchOpenData("kyoto test", 5, curated);
+      expect(results).toEqual([]);
+      expect(listPlaces().find((p) => p.facts.wikidataId === "Q34600")).toMatchObject({ name: "Kyoto", sourceReliability: "open-data" });
+    });
+
+    it("keeps uncurated articles with coordinates, labelled as open data", async () => {
+      // Lucerne (Q4191) is already curated, so only the uncurated Kyoto article should remain.
+      const results = await searchOpenData("kyoto test", 5, new Set(["Q4191"]));
       expect(results.map((r) => r.slug)).toEqual(["wd-q34600"]);
       expect(results[0]).toMatchObject({ name: "Kyoto", category: "city", openData: true, coordinates: { lat: 35.0117, lng: 135.7683 } });
     });

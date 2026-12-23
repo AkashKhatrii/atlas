@@ -10,6 +10,7 @@ import { setLegMode } from "@/features/itineraries/operations";
 import type { Trip } from "@/features/itineraries/types";
 import { useLegComparison, type LegState } from "@/features/routing/hooks";
 import type { RouteResult } from "@/features/routing/types";
+import { JOURNEY_BASIS_LABEL, TRANSPORT_MODE_LABEL, type Journey } from "@/features/transport/types";
 import { convert, formatMoney, formatPriceRange } from "@/lib/money";
 import { formatDistance, formatDuration, type DistanceUnit } from "@/lib/units";
 import { cn } from "@/lib/utils";
@@ -54,7 +55,8 @@ export function RoutesPanel({
       {totals.hasDemo && (
         <p className="flex gap-2 rounded-xl bg-demo/10 p-3 text-[12px] leading-relaxed text-ink/80">
           <TriangleExclamationPoint className="mt-0.5 size-3.5 shrink-0 text-demo" />
-          Dashed legs use demo routing: straight-line distance with typical speeds. They are for planning only and are not real directions.
+          Dashed legs are ATLAS estimates: door-to-door times from typical speeds, station access and changes. They are for planning only, not timetables
+          or directions.
         </p>
       )}
       <ol className="flex flex-col gap-1.5">
@@ -146,9 +148,32 @@ function LegRow({
 }
 
 export function VerificationBadge({ route }: { route: RouteResult }) {
-  if (route.verification === "demo") return <Badge tone="demo">Demo</Badge>;
+  if (route.verification === "demo") return <Badge tone="demo">{route.basis === "estimated" ? "Estimate" : "Rough estimate"}</Badge>;
   if (route.scheduleBasis === "reference-date") return <Badge tone="live">Timetable*</Badge>;
   return <Badge tone="live">Live</Badge>;
+}
+
+/** Door to door vs on board, and where the rest of the time goes. */
+function JourneyBreakdown({ journey, totalMin }: { journey: Journey; totalMin: number }) {
+  return (
+    <div className="rounded-lg bg-sage-50/60 px-2.5 py-2 text-[12px] leading-snug">
+      <p className="font-semibold text-ink">
+        {TRANSPORT_MODE_LABEL[journey.mode]} · {formatDuration(totalMin)} door to door
+        {journey.onboardMin > 0 && journey.onboardMin < totalMin && <span className="font-normal text-muted"> · {formatDuration(journey.onboardMin)} on board</span>}
+      </p>
+      <ul className="mt-1 space-y-0.5 text-muted">
+        {journey.segments.map((s, i) => (
+          <li key={i} className="flex justify-between gap-3">
+            <span>{s.label}</span>
+            <span className="tabular-nums">{formatDuration(s.minutes)}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-1 text-[11px] text-faint">
+        {JOURNEY_BASIS_LABEL[journey.basis]} · {journey.provider} · {journey.confidence} confidence
+      </p>
+    </div>
+  );
 }
 
 function RouteDetail({ route, travelers }: { route: RouteResult; travelers: number }) {
@@ -167,6 +192,7 @@ function RouteDetail({ route, travelers }: { route: RouteResult; travelers: numb
           )}
         </p>
       )}
+      {route.journey && route.journey.segments.length > 0 && <JourneyBreakdown journey={route.journey} totalMin={route.durationMin} />}
       {route.sections && route.sections.length > 0 && (
         <ol className="relative ml-1 space-y-1.5 border-l border-line-strong pl-3">
           {route.sections.map((s, i) => (

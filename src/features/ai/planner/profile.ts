@@ -6,10 +6,18 @@ import type { Place } from "@/types/domain";
 import { completeJson, type LlmUsage } from "../llm";
 import type { AiPlanInput, TripProfile } from "./types";
 
+const clip = (max: number) => (s: string) => s.slice(0, max);
+
 const intentSchema = z.object({
-  summary: z.string().min(1).max(400),
-  extractedPreferences: z.array(z.string().max(120)).max(10).default([]),
-  explicitExclusions: z.array(z.string().max(80)).max(10).default([]),
+  summary: z.string().min(1).transform(clip(500)),
+  extractedPreferences: z
+    .array(z.string().transform(clip(120)))
+    .default([])
+    .transform((arr) => arr.slice(0, 12)),
+  explicitExclusions: z
+    .array(z.string().transform(clip(80)))
+    .default([])
+    .transform((arr) => arr.slice(0, 12)),
   avoidReligious: z.boolean().optional(),
   minimalWalking: z.boolean().optional(),
   paceOverride: z.enum(["relaxed", "balanced", "packed"]).optional(),
@@ -53,7 +61,7 @@ export async function buildTripProfile(
           walkingTolerance: input.walkingTolerance ?? "moderate",
           instructions,
         }),
-        maxTokens: 512,
+        maxTokens: 1024,
         timeoutMs: 25_000,
         signal,
       },

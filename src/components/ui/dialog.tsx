@@ -22,10 +22,10 @@ export function DialogContent({
 }) {
   return (
     <D.Portal>
-      <D.Overlay className="fixed inset-0 z-50 bg-pine/25 backdrop-blur-[2px]" />
+      <D.Overlay className="atlas-fade fixed inset-0 z-50 bg-pine/25 backdrop-blur-[2px]" />
       <D.Content
         className={cn(
-          "panel fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 p-6 focus:outline-none",
+          "atlas-enter panel fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 p-6 focus:outline-none",
           className,
         )}
       >

@@ -2,6 +2,7 @@ import { weeklyClosures } from "@/lib/opening-hours";
 import type { Place } from "@/types/domain";
 import { dayTripFits, walkingAllowed } from "./feasibility";
 import { deservesOvernight, isFullDay, isMajorExcursion, isWeatherSensitive, seasonBand, visitHours } from "./metadata";
+import { groupRelated, relationBetween } from "./experiences";
 import { canCombine, isLocalHop, liesOnCorridor } from "./relationships";
 import { isExcluded, primaryCanFillTrip, wantsAbuDhabiStay } from "./preferences";
 import { categoryLimit, destinationSignificance, experienceAnchor, isGeographicLandmark, museumTripLimit, overlapsExperience, preferenceScore } from "./significance";
@@ -15,7 +16,7 @@ const PACE = {
   packed: { hours: 9.5, rest: 0.5 },
 } as const;
 
-function dayCapacity(request: InterpretedRequest, dayIndex: number): number {
+export function dayCapacity(request: InterpretedRequest, dayIndex: number): number {
   let hours = PACE[request.pace].hours - PACE[request.pace].rest;
   // Without a landing or departure time, the traveller may be in transit: keep those days light.
   if (dayIndex === 0) {
@@ -28,6 +29,33 @@ function dayCapacity(request: InterpretedRequest, dayIndex: number): number {
     else hours = Math.min(hours, request.departureHour === null ? 2.5 : 4.5);
   }
   return hours;
+}
+
+/** Arriving in the evening or leaving in the morning leaves no time to sightsee that day. */
+export function noSightseeingDay(request: InterpretedRequest, dayIndex: number): boolean {
+  if (request.days <= 1) return false;
+  if (dayIndex === 0 && request.arrivalHour !== null && request.arrivalHour >= 18) return true;
+  return dayIndex === request.days - 1 && request.departureHour !== null && request.departureHour <= 10;
+}
+
+/** Journeys at least this long make a base change a travel day with a reduced sightseeing budget. */
+export const MOVE_DAY_MIN_TRAVEL = 60;
+/** Dropping bags and checking in around a base change. */
+const SETTLING_IN_HOURS = 0.5;
+
+/** Sightseeing hours left on a day that changes base: the day's capacity minus the journey and settling in. */
+export function moveDayVisitHours(request: InterpretedRequest, dayIndex: number, inboundMin: number): number {
+  return Math.max(1.5, Math.round((dayCapacity(request, dayIndex) - inboundMin / 60 - SETTLING_IN_HOURS) * 2) / 2);
+}
+
+/**
+ * The sightseeing budget for days that must stay light: arrival and departure days (shorter still when
+ * the times are unknown) and days that change base. Other days are limited by their schedule instead.
+ */
+export function visitBudget(request: InterpretedRequest, dayIndex: number, inboundMin: number): number | null {
+  if (inboundMin >= MOVE_DAY_MIN_TRAVEL) return moveDayVisitHours(request, dayIndex, inboundMin);
+  if (request.days > 1 && (dayIndex === 0 || dayIndex === request.days - 1)) return dayCapacity(request, dayIndex);
+  return null;
 }
 
 /**
@@ -49,6 +77,8 @@ function dayIndexLimit(request: InterpretedRequest, dayIndex: number): boolean {
 }
 
 function allowed(place: Place, request: InterpretedRequest): boolean {
+  // Nested experiences are seen through their parent's visit, never as a stop of their own.
+  if (place.partOf) return false;
   if (!walkingAllowed(place, request)) return false;
   if (seasonBand(place, request.month) === "avoid") return false;
   if (isExcluded(place, request)) return false;
@@ -166,7 +196,8 @@ export function buildDays(
       const moving = previousStay !== null && previousStay.slug !== region.base.slug;
       const inbound = moving ? travel(previousStay!, region.base, request.mode).durationMin : 0;
       const transferDay = inbound > maxSharedTravelMin(request.pace);
-      let remaining = dayCapacity(request, dayIndex) - inbound / 60;
+      const restDay = noSightseeingDay(request, dayIndex);
+      let remaining = restDay ? 0 : dayCapacity(request, dayIndex) - inbound / 60;
       const stops: Place[] = [];
       const usedCategories = new Set<string>();
       let travelMin = inbound;
@@ -180,6 +211,7 @@ export function buildDays(
       const baseDistricts = new Set(pool.filter((p) => p.parentSlug === region.base.slug && p.cluster && !used.has(p.slug)).map((p) => p.cluster));
       const baseHasSights = baseDistricts.size >= 2;
       const excursionDay =
+        !restDay &&
         !transferDay &&
         !localDay &&
         (region.days >= 2 || (dayIndex > 0 && dayIndex < request.days - 1)) &&
@@ -324,7 +356,7 @@ export function buildDays(
         }
       }
 
-      if (moving && stops.length === 0 && previousStay) {
+      if (!restDay && moving && stops.length === 0 && previousStay) {
         const nextBase = region.base;
         const corridor = places
           .filter((place) => !used.has(place.slug) && allowed(place, request) && place.kind === "attraction")
@@ -337,7 +369,7 @@ export function buildDays(
         }
       }
 
-      if (stops.length === 0) {
+      if (stops.length === 0 && !restDay) {
         const fallback = pool.find((place) => !used.has(place.slug) && fitsDayMix(place, stops, request, region.base) && museumAllowed(place, used, places, request));
         const earlyDeparture = dayIndex === request.days - 1 && request.departureHour !== null && request.departureHour <= 12;
         const practicalLastDay = dayIndex === request.days - 1 && request.departureHour === null;
@@ -364,7 +396,8 @@ export function buildDays(
         }
       }
 
-      const ordered = orderStops(stops, region.base, travel, request.mode, dayDate(request, dayIndex));
+      if (!transferDay) addRelatedPartners(stops, pool, used, request, travel, region.base, dayIndex, inbound, places);
+      const ordered = groupRelated(orderStops(stops, region.base, travel, request.mode, dayDate(request, dayIndex)), (p) => p);
       stops.splice(0, stops.length, ...ordered);
       const stay = dayIndex < request.days - 1 ? region.base : null;
       const scheduled = scheduleDay(stops, region.base, stay, request, travel, dayIndex, inbound);
@@ -393,6 +426,12 @@ export function buildDays(
         const morning = stops.slice(0, Math.ceil(stops.length / 2)).map((s) => s.name).join(", ");
         const afternoon = stops.slice(Math.ceil(stops.length / 2)).map((s) => s.name).join(", ");
         noteParts.push(afternoon ? `Morning: ${morning}. Afternoon: ${afternoon}.` : `Morning: ${morning}.`);
+      } else if (restDay) {
+        noteParts.push(
+          dayIndex === 0
+            ? `You arrive in the evening: travel to ${region.base.name}, check in and rest. No sightseeing is planned.`
+            : "You leave in the morning: allow time to check out and reach your departure point. No sightseeing is planned.",
+        );
       } else {
         noteParts.push(`Free time in ${region.base.name}. No unused curated stop was reachable without repeating an earlier visit.`);
       }
@@ -492,6 +531,35 @@ function attachClusterCompanions(
       day.visitHours = scheduled.visitHours;
       day.travelMin = scheduled.travelMin;
       used.add(companion.slug);
+    }
+  }
+}
+
+/**
+ * Adds attractions that belong with today's stops (same complex, or usually visited together on a shared
+ * ticket) when they fit, so a site isn't split across days.
+ */
+function addRelatedPartners(
+  stops: Place[],
+  pool: Place[],
+  used: Set<string>,
+  request: InterpretedRequest,
+  travel: TravelLookup,
+  base: Place,
+  dayIndex: number,
+  inbound: number,
+  places: Place[],
+): void {
+  const stay = dayIndex < request.days - 1 ? base : null;
+  const capacity = dayCapacity(request, dayIndex);
+  for (const stop of [...stops]) {
+    const partners = pool.filter((p) => !used.has(p.slug) && allowed(p, request) && !isMajorExcursion(p) && relationBetween(stop, p) !== null && museumAllowed(p, used, places, request));
+    for (const partner of partners) {
+      const trial = orderStops([...stops, partner], base, travel, request.mode, dayDate(request, dayIndex));
+      const schedule = scheduleDay(trial, base, stay, request, travel, dayIndex, inbound);
+      if (!schedule.feasible || schedule.visitHours + schedule.travelMin / 60 > capacity + 0.5) continue;
+      stops.push(partner);
+      used.add(partner.slug);
     }
   }
 }

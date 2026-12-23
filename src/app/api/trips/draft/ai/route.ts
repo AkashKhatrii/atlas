@@ -4,8 +4,6 @@ import { listCountries, listPlaces } from "@/features/destinations/catalog";
 import { ApiError, parseBody } from "@/lib/api/http";
 import { draftRequestSchema } from "@/lib/validation/api";
 
-export const runtime = "nodejs";
-
 /**
  * Streams real backend stage progress (NDJSON) for AI-Powered Trip Planning.
  * Never saves a trip; the client saves only after receiving a valid `complete` event.

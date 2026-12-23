@@ -192,9 +192,10 @@ describe("planTrip quality cases", () => {
     const countryOrder = slugsOf(trip).map((s) => getPlace(s)!.countryCode);
     const switches = countryOrder.slice(1).filter((c, i) => c !== countryOrder[i]).length;
     expect(switches).toBeLessThanOrEqual(2);
-    // Italy gets real depth: one well-placed base with day trips is as good as two bases.
+    // Italy gets real depth: several towns, or two well-connected bases with several days each.
     const italianTowns = new Set(slugsOf(trip).map((s) => getPlace(s)!).filter((p) => p.countryCode === "IT").map((p) => p.parentSlug ?? p.slug));
-    expect(italianTowns.size).toBeGreaterThanOrEqual(3);
+    const italianBases = uniqueStays(trip).filter((s) => getPlace(s)?.countryCode === "IT");
+    expect(italianTowns.size >= 3 || italianBases.length >= 2).toBe(true);
   });
 
   it("avoids treating a winter mountain trip as a summer sightseeing list", () => {

@@ -58,7 +58,8 @@ describe("second-round itinerary cases", () => {
       departureTime: "08:10",
     });
     expect(constrained.trip.days[0].stops.length).toBeLessThanOrEqual(2);
-    expect(constrained.trip.days.at(-1)!.stops.map((stop) => stop.placeSlug)).toContain("zurich");
+    expect(constrained.plan.days.at(-1)!.base.slug).toBe("zurich");
+    expect(constrained.trip.days.at(-1)!.stops).toHaveLength(0);
 
     const winter = plan({ ...base, countries: ["CH"], days: 6, startDate: "2027-01-12", interests: ["mountain"] });
     expect(winter.plan.days.flatMap((day) => day.stops.map((stop) => stop.slug))).not.toContain("mount-pilatus");

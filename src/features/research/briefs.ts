@@ -74,16 +74,19 @@ export const RESEARCH_BRIEFS: DestinationBrief[] = [
         name: "Dubai Marina and JBR waterfront",
         note: "A practical area for an evening meal with marina or sea views. Individual restaurant availability and prices are not stored.",
         sources: [VISIT_DUBAI_HOME, VISIT_DUBAI_TIPS],
+        nearSlugs: ["dubai-marina", "jumeirah-beach-residence", "palm-jumeirah", "atlantis-the-palm", "jumeirah-beach"],
       },
       {
         name: "Downtown Dubai",
         note: "Useful after Burj Khalifa or the fountain, especially if you want a skyline setting. Check current restaurant listings rather than relying on a stored name.",
         sources: [VISIT_DUBAI],
+        nearSlugs: ["burj-khalifa", "dubai-mall", "dubai-fountain", "dubai-opera", "dubai-aquarium", "dubai-frame", "museum-of-the-future"],
       },
       {
         name: "Old Dubai around the Creek",
         note: "Better for casual local meals after the souks than for a formal view dinner.",
         sources: [VISIT_DUBAI],
+        nearSlugs: ["dubai-creek", "al-fahidi", "dubai-museum", "al-shindagha", "dubai-spice-souk", "dubai-gold-souk"],
       },
     ],
     findings: [

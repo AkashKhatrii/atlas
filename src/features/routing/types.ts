@@ -1,4 +1,6 @@
 import type { TravelMode } from "@/features/itineraries/types";
+import type { TransportPlace } from "@/features/transport/estimate";
+import type { Journey, JourneyBasis } from "@/features/transport/types";
 import type { LngLat, PriceInfo } from "@/types/domain";
 
 export interface RoutePoint {
@@ -7,6 +9,8 @@ export interface RoutePoint {
   coordinates: LngLat;
   countryCode: string;
   transitStop?: string;
+  /** Place metadata for mode-aware estimates; server-side only. */
+  place?: TransportPlace;
 }
 
 export interface RouteRequest {
@@ -31,7 +35,7 @@ export interface RouteSection {
 
 /**
  * `live`  — computed by a real routing / timetable provider.
- * `demo`  — schematic estimate for interface testing; never real directions.
+ * `demo`  — not live: an ATLAS estimate (see `basis`), never real directions or a timetable.
  */
 export type RouteVerification = "live" | "demo";
 
@@ -63,6 +67,10 @@ export interface RouteResult {
   costEstimate: PriceInfo | null;
   provider: ProviderInfo;
   verification: RouteVerification;
+  /** Door-to-door breakdown; `durationMin` is its `totalMin`. */
+  journey?: Journey;
+  /** Whether times are a timetable, an estimate or schematic only. */
+  basis?: JourneyBasis;
   /** True when this result was served from the in-process route cache. */
   cached?: boolean;
   /** A live provider failed and this is a fallback; worth asking again shortly. */
@@ -73,7 +81,7 @@ export interface RouteResult {
   notes: string[];
 }
 
-export type ProviderRoute = Omit<RouteResult, "requestId" | "costEstimate" | "fetchedAt" | "expiresAt" | "notes"> & {
+export type ProviderRoute = Omit<RouteResult, "requestId" | "costEstimate" | "fetchedAt" | "expiresAt" | "notes" | "basis"> & {
   notes?: string[];
 };
 

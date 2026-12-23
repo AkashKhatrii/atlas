@@ -1,5 +1,8 @@
+import { relationBetween } from "@/features/planning/experiences";
 import { visitHours } from "@/features/planning/metadata";
-import { diningSuggestions } from "@/features/research";
+import { diningAreasNear } from "@/features/research";
+import type { Journey, JourneyBasis, TransportMode } from "@/features/transport/types";
+import { INTERCITY_KM } from "@/features/transport/totals";
 import type { Place } from "@/types/domain";
 import { haversineKm } from "@/lib/geo";
 import { earliestFit, hoursOn, weekdayName } from "@/lib/opening-hours";
@@ -39,12 +42,27 @@ export type TimelinePlace = Pick<Place, "slug" | "name" | "category" | "kind" | 
       | "popularity"
       | "editorialPriority"
       | "facts"
+      | "parentSlug"
+      | "partOf"
+      | "complex"
+      | "combinedWith"
+      | "sameAs"
+      | "timedEntry"
+      | "components"
     >
   >;
 
 export interface TimelineLeg {
   leg: TripLeg;
-  route?: { durationMin: number; distanceKm: number; verification: "live" | "demo"; transfers?: number };
+  route?: {
+    durationMin: number;
+    distanceKm: number;
+    verification: "live" | "demo";
+    transfers?: number;
+    /** Door-to-door breakdown from the canonical transport model. */
+    journey?: Journey;
+    basis?: JourneyBasis;
+  };
 }
 
 export type Section = "morning" | "lunch" | "afternoon" | "evening";
@@ -60,16 +78,23 @@ interface ItemBase {
 
 export type TimelineItem =
   | (ItemBase & { type: "checkout" | "checkin"; staySlug: string; stayName: string })
+  /** Dropping bags at the new base after an intercity transfer, before sightseeing. */
+  | (ItemBase & { type: "luggage"; staySlug: string; stayName: string })
   | (ItemBase & {
       type: "travel";
       legKey: string;
       kind: LegKind;
       toStopId?: string;
       mode: TravelMode;
-      /** Null while the leg is not routed; the slot then uses a labelled planning buffer. */
+      /** Door-to-door minutes. Null while the leg is not routed; the slot then uses a labelled planning buffer. */
       durationMin: number | null;
+      /** Minutes on board, when the transport model separates them from access, waits and transfers. */
+      onboardMin: number | null;
+      transportMode?: TransportMode;
       distanceKm: number | null;
       verification: "live" | "demo" | "pending";
+      basis: JourneyBasis | "pending";
+      intercity: boolean;
     })
   | (ItemBase & {
       type: "visit";
@@ -81,6 +106,19 @@ export type TimelineItem =
       fixed: "reservation" | "user" | null;
       /** Recorded hours; `open`/`close` are the range used that day, `closed` when shut all day. */
       hours: { label: string; sourceUrl?: string; open?: number; close?: number; closed?: boolean } | null;
+      /**
+       * `verified`: the planned time fits recorded hours; `provisional`: no usable hours, the time is a guess;
+       * `outside`/`closed`: it can't fit that day, so the visit is listed but not given a time.
+       */
+      hoursStatus: "verified" | "provisional" | "outside" | "closed" | "not-applicable";
+      /** Listed without a time because it can't fit the day; it doesn't push later items. */
+      unscheduled: boolean;
+      /** Seen within another stop's visit that day (its stop id); takes no time of its own. */
+      includedIn?: string;
+      /** A loose block for wandering a town or neighbourhood, not a fixed attraction. */
+      flexible?: { areas: string[] };
+      /** Long visit on a departure day with no departure time set: only if the timing allows. */
+      conditional?: boolean;
     })
   | (ItemBase & {
       type: "meal";
@@ -116,6 +154,8 @@ export interface DayTimeline {
   dayIndex: number;
   date: string | null;
   role: "arrival" | "departure" | "single" | "full";
+  /** The day changes base by an intercity journey; sightseeing comes after arrival and luggage drop. */
+  transfer: { legKey: string; minutes: number | null; arrivesAt: number } | null;
   pace: Pace;
   instructions: ParsedInstructions;
   items: TimelineItem[];
@@ -123,6 +163,7 @@ export interface DayTimeline {
   tips: DayTip[];
   /** Start of the first and end of the last item, or null for an empty day. */
   span: { start: number; end: number } | null;
+  /** Door-to-door travel minutes, each leg counted once. */
   travelMin: number;
   /** True when any leg is still unrouted, so some times use planning buffers. */
   hasPendingTravel: boolean;
@@ -141,6 +182,10 @@ export interface ParsedInstructions {
   avoidReligious: boolean;
   skipLunch: boolean;
   skipDinner: boolean;
+  /** When the traveller arrives on this day, if stated. */
+  arrival?: number;
+  /** When the traveller leaves (flight, train...) on this day, if stated. */
+  departure?: { at: number; by: "flight" | "train" | "other" };
   /** Human-readable list of what the plan is applying. */
   applied: string[];
 }
@@ -221,6 +266,18 @@ export function parseInstructions(texts: (string | undefined | null)[]): ParsedI
     result.skipDinner = true;
     result.applied.push("No dinner plan");
   }
+  const arriving = new RegExp(String.raw`\b(?:arriv\w*|land\w*)\b[^.\n]*?\b(?:at|around|@)\s+${TIME}`, "i").exec(text);
+  if (arriving) {
+    result.arrival = clockFrom(arriving[1], arriving[2], norm(arriving[3]), 7);
+    result.applied.push(`Arrives at ${formatClock(result.arrival)}`);
+  }
+  const leaving = new RegExp(String.raw`\b(flight|fly(?:ing)?|plane|train|depart\w*|leav(?:e|es|ing))\b[^.\n]*?\b(?:at|around|@)\s+${TIME}`, "i").exec(text);
+  if (leaving) {
+    const word = leaving[1].toLowerCase();
+    const by = /^(flight|fly|flying|plane)$/.test(word) ? "flight" : word === "train" ? "train" : "other";
+    result.departure = { at: clockFrom(leaving[2], leaving[3], norm(leaving[4]), 7), by };
+    result.applied.push(`Leaves at ${formatClock(result.departure.at)}`);
+  }
   return result;
 }
 
@@ -256,6 +313,15 @@ const DINNER_MIN = 90;
 const EVENING_START = 18 * 60 + 30;
 const EVENING_END = 21 * 60;
 const CUSTOM_DEFAULT_MIN = 60;
+/** No suggested dinner starts later than this; a later arrival gets a note instead. */
+export const LATEST_DINNER = 21 * 60 + 30;
+const LUGGAGE_MIN = 20;
+/** A base change by a journey at least this long is planned as a transfer day. */
+const TRANSFER_JOURNEY_MIN = 75;
+/** Visits at least this long on a departure day with no departure time are flagged as conditional. */
+const LONG_VISIT_MIN = 150;
+/** Time to be at the airport or station before leaving. */
+const DEPARTURE_BUFFER = { flight: 180, train: 45, other: 60 } as const;
 
 function sectionFor(start: number, meal?: MealKind): Section {
   if (meal === "lunch") return "lunch";
@@ -273,13 +339,24 @@ export function visitLength(stop: TripStop, place: TimelinePlace | undefined): {
   return { minutes: Math.round(hours * 60), source: place.recommendedDuration ? "guide" : "estimate" };
 }
 
+/**
+ * Wandering a town is a flexible block, not an attraction: shorter when specific sights in the same town
+ * already cover part of it.
+ */
+function flexibleLength(guideMinutes: number, hasSightsInside: boolean): { minutes: number; source: "guide" | "estimate" } {
+  return { minutes: Math.min(guideMinutes, hasSightsInside ? 90 : 180), source: "estimate" };
+}
+
 function slugId(text: string) {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
 }
 
-/** Sourced dining areas from research briefs for the day's countries, rotated so days don't repeat. */
-export function mealSuggestions(countryCodes: string[], dayIndex: number, meal: MealKind): RestaurantPick[] {
-  const areas = diningSuggestions([...new Set(countryCodes)]);
+/**
+ * Sourced dining areas near the day's places (stops and stays), rotated so days don't repeat. Empty when
+ * no researched area applies, so the UI shows a placeholder rather than an invented restaurant.
+ */
+export function mealSuggestions(countryCodes: string[], dayIndex: number, meal: MealKind, nearSlugs: readonly string[] = []): RestaurantPick[] {
+  const areas = diningAreasNear([...new Set(countryCodes)], nearSlugs);
   if (!areas.length) return [];
   const offset = (dayIndex * 2 + (meal === "dinner" ? 1 : 0)) % areas.length;
   const picks = [areas[offset], areas[(offset + 1) % areas.length]].filter((a, i, all) => all.indexOf(a) === i);
@@ -314,8 +391,12 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
   const multiDay = trip.days.length > 1;
   const role: DayTimeline["role"] = !multiDay ? "single" : dayIndex === 0 ? "arrival" : dayIndex === trip.days.length - 1 ? "departure" : "full";
   // Arrival days assume landing, check-in and lunch first; set a start time on the day to change this.
-  const dayStart = instructions.earliestStart ?? (role === "arrival" ? 13 * 60 : pace === "relaxed" ? 9 * 60 + 30 : 9 * 60);
-  const windowEnd = instructions.latestEnd ?? (pace === "relaxed" ? 18 * 60 : pace === "packed" ? 20 * 60 + 30 : 19 * 60);
+  // Arrival: an hour to reach the hotel and drop bags after landing.
+  const arrivalStart = role === "arrival" && instructions.arrival !== undefined ? instructions.arrival + 60 : undefined;
+  const dayStart = instructions.earliestStart ?? arrivalStart ?? (role === "arrival" ? 13 * 60 : pace === "relaxed" ? 9 * 60 + 30 : 9 * 60);
+  const departure = role === "departure" ? instructions.departure : undefined;
+  const leaveBy = departure ? departure.at - DEPARTURE_BUFFER[departure.by] : undefined;
+  const windowEnd = Math.min(instructions.latestEnd ?? (pace === "relaxed" ? 18 * 60 : pace === "packed" ? 20 * 60 + 30 : 19 * 60), leaveBy ?? 24 * 60);
 
   const items: TimelineItem[] = [];
   const conflicts: TimelineConflict[] = [];
@@ -336,7 +417,22 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
   const countryCodes = day.stops.flatMap((s) => place(s.placeSlug)?.countryCode ?? []);
   const lastStay = dayIndex > 0 ? stays[dayIndex - 1] : null;
   const tonight = stays[dayIndex] ?? null;
+  const nearSlugs = [
+    ...day.stops.flatMap((s) => [s.placeSlug, place(s.placeSlug)?.parentSlug ?? []].flat()),
+    ...(tonight ? [tonight.slug] : []),
+    ...(lastStay ? [lastStay.slug] : []),
+  ];
   const hasPlans = day.stops.length > 0 || customs.length > 0;
+  const changingBase = Boolean(tonight && (!lastStay || lastStay.slug !== tonight.slug));
+  const legKm = (l: TimelineLeg) => {
+    if (l.route) return l.route.distanceKm;
+    const [a, b] = [place(l.leg.fromSlug), place(l.leg.toSlug)];
+    return a && b ? haversineKm(a.coordinates, b.coordinates) : 0;
+  };
+  const isIntercity = (l: TimelineLeg) => legKm(l) >= INTERCITY_KM || (l.route?.durationMin ?? 0) >= TRANSFER_JOURNEY_MIN;
+  // The journey that moves the traveller to tonight's new base, travelled before the day's sightseeing.
+  const morningTransfer =
+    changingBase && lastStay ? dayLegs.find((l) => l.leg.kind === "from-stay" && isIntercity(l) && day.stops.some((s) => s.id === l.leg.toStopId)) : undefined;
 
   let cursor = dayStart;
 
@@ -344,6 +440,7 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
     const minutes = entry.route?.durationMin ?? null;
     if (minutes === null) hasPendingTravel = true;
     const span = minutes ?? PENDING_TRAVEL_BUFFER;
+    const journey = entry.route?.journey;
     items.push({
       type: "travel",
       id: `travel-${entry.leg.key}`,
@@ -355,11 +452,21 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
       toStopId: entry.leg.toStopId,
       mode: entry.leg.mode,
       durationMin: minutes,
+      onboardMin: journey && journey.segments.length ? journey.onboardMin : null,
+      transportMode: journey?.mode,
       distanceKm: entry.route?.distanceKm ?? null,
       verification: entry.route ? entry.route.verification : "pending",
+      basis: entry.route ? (entry.route.basis ?? (entry.route.verification === "demo" ? "demo" : "estimated")) : "pending",
+      intercity: isIntercity(entry),
     });
     travelMin += minutes ?? 0;
     cursor += span;
+  };
+
+  const pushLuggage = () => {
+    if (!tonight) return;
+    items.push({ type: "luggage", id: `luggage-${day.id}`, start: cursor, end: cursor + LUGGAGE_MIN, section: sectionFor(cursor), staySlug: tonight.slug, stayName: nameOf(tonight.slug) });
+    cursor += LUGGAGE_MIN;
   };
 
   const flushTimedCustoms = (until: number) => {
@@ -405,7 +512,7 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
       id: lunch?.id ?? `lunch-${day.id}`,
       meal: "lunch",
       item: lunch,
-      suggestions: lunch?.restaurants?.length ? lunch.restaurants : mealSuggestions(countryCodes, dayIndex, "lunch"),
+      suggestions: lunch?.restaurants?.length ? lunch.restaurants : mealSuggestions(countryCodes, dayIndex, "lunch", nearSlugs),
       start,
       end: start + lunchLength,
       section: "lunch",
@@ -425,7 +532,13 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
     const fixedClock = stop.reservation?.time ?? stop.startTime;
     const leg = legByStop.get(stop.id);
     const info = place(stop.placeSlug);
-    const length = visitLength(stop, info);
+    const parentStop = info?.partOf ? day.stops.find((s) => s !== stop && s.placeSlug === info.partOf) : undefined;
+    const flexible = !stop.durationMin && info?.kind === "destination" ? { areas: (info.highlights ?? []).slice(0, 3) } : undefined;
+    const length = parentStop
+      ? { minutes: 0, source: "guide" as const }
+      : flexible
+        ? flexibleLength(visitLength(stop, info).minutes, day.stops.some((s) => s !== stop && place(s.placeSlug)?.parentSlug === info!.slug))
+        : visitLength(stop, info);
     const span = leg ? (leg.route?.durationMin ?? PENDING_TRAVEL_BUFFER) : 0;
 
     // Shows, sunsets and desert trips wait for the evening instead of filling the afternoon,
@@ -449,6 +562,7 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
       // Leave just in time for a fixed start; otherwise go straight on.
       if (fixedClock) cursor = Math.max(cursor, toMinutes(fixedClock) - span);
       pushTravel(leg);
+      if (leg === morningTransfer) pushLuggage();
     }
     flushTimedCustoms(cursor);
 
@@ -487,17 +601,34 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
         }
       }
     }
-    const end = start + length.minutes;
     const range: [number, number] | null =
       recorded?.status === "open"
         ? (recorded.ranges.find(([open, close]) => start >= open && start < close) ?? null)
         : parsed
           ? [parsed.open, parsed.close]
           : null;
+    const name = nameOf(stop.placeSlug);
+    const closedToday = recorded?.status === "closed" && Boolean(date);
+    const fitsHours = range !== null && start + Math.min(length.minutes, range[1] - range[0]) <= range[1];
+    const hoursStatus: Visit["hoursStatus"] =
+      parentStop || !info || info.kind === "destination"
+        ? "not-applicable"
+        : closedToday
+          ? "closed"
+          : recorded?.status === "open" || parsed
+            ? fitsHours
+              ? "verified"
+              : "outside"
+            : "provisional";
+    // A visit that can't happen that day is listed without a time instead of pushing the rest of the day.
+    const unscheduled = !fixed && (hoursStatus === "closed" || hoursStatus === "outside");
+    if (unscheduled || parentStop) start = cursor;
+    const end = unscheduled ? start : start + length.minutes;
+    const conditional = role === "departure" && !departure && !fixed && !unscheduled && length.minutes >= LONG_VISIT_MIN;
 
     // Long excursions span lunch: eat on site rather than breaking the visit.
-    if (!lunchDone && start <= 12 * 60 && end >= 14 * 60) {
-      lastVisitName = nameOf(stop.placeSlug);
+    if (!unscheduled && !lunchDone && start <= 12 * 60 && end >= 14 * 60) {
+      lastVisitName = name;
       placeLunch(Math.max(start + 60, 12 * 60 + 30), stop.id);
     }
 
@@ -506,35 +637,55 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
       id: stop.id,
       stop,
       place: info,
-      durationMin: length.minutes,
+      durationMin: unscheduled ? 0 : length.minutes,
       durationSource: length.source,
       fixed,
       hours: hoursLabel
         ? { label: hoursLabel.label, sourceUrl: hoursLabel.sourceUrl, open: range?.[0], close: range?.[1], closed: recorded?.status === "closed" || undefined }
         : null,
+      hoursStatus,
+      unscheduled,
+      ...(parentStop ? { includedIn: parentStop.id } : {}),
+      ...(flexible ? { flexible } : {}),
+      ...(conditional ? { conditional } : {}),
       start,
       end,
       section: sectionFor(start),
     });
 
-    const name = nameOf(stop.placeSlug);
-    if (recorded?.status === "closed" && date) {
+    if (hoursStatus === "closed") {
       conflicts.push({
         id: `hours-${stop.id}`,
         severity: "warning",
         stopId: stop.id,
-        message: `${name} is closed on ${weekdayName(date)}s (${hoursLabel!.label}). Move it to another day.`,
+        message: `${name} is closed on ${weekdayName(date!)}s (${hoursLabel!.label}). ${unscheduled ? "It is listed without a time; move" : "Move"} it to another day.`,
       });
-    } else if (recorded?.status === "open" || parsed) {
-      const fits = range !== null && start + Math.min(length.minutes, range[1] - range[0]) <= range[1];
-      if (!fits) {
-        conflicts.push({
-          id: `hours-${stop.id}`,
-          severity: "warning",
-          stopId: stop.id,
-          message: `${name} is planned ${formatClock(start)}–${formatClock(end)}, outside its ${recorded?.status === "open" && recorded.dated ? "hours that day" : "listed hours"} (${hoursLabel!.label}).`,
-        });
-      }
+    } else if (hoursStatus === "outside") {
+      const which = recorded?.status === "open" && recorded.dated ? "hours that day" : "listed hours";
+      conflicts.push({
+        id: `hours-${stop.id}`,
+        severity: "warning",
+        stopId: stop.id,
+        message: unscheduled
+          ? `${name} doesn't fit within its ${which} (${hoursLabel!.label}) after the earlier plans, so it has no time yet. Move it earlier or to another day.`
+          : `${name} is planned ${formatClock(start)}–${formatClock(start + length.minutes)}, outside its ${which} (${hoursLabel!.label}).`,
+      });
+    }
+    if (conditional) {
+      conflicts.push({
+        id: `conditional-${stop.id}`,
+        severity: "info",
+        stopId: stop.id,
+        message: `${name} takes about ${formatDuration(length.minutes)} on your departure day. Keep it only if your departure time allows; add "flight at HH:MM" to the day's notes to plan around it.`,
+      });
+    }
+    if (leaveBy !== undefined && !unscheduled && end > leaveBy) {
+      conflicts.push({
+        id: `leave-${stop.id}`,
+        severity: "warning",
+        stopId: stop.id,
+        message: `${name} runs until ${formatClock(end)}, but you need to leave around ${formatClock(leaveBy)} for your ${departure!.by === "other" ? "departure" : departure!.by} at ${formatClock(departure!.at)}.`,
+      });
     }
     if (info?.closedUntil && date && date < info.closedUntil) {
       conflicts.push({ id: `closed-${stop.id}`, severity: "warning", stopId: stop.id, message: info.closureNote ?? `${name} is closed until ${info.closedUntil}.` });
@@ -545,9 +696,10 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
     if (info?.walkingIntensity === "high" && instructions.minimalWalking) {
       conflicts.push({ id: `walking-${stop.id}`, severity: "warning", stopId: stop.id, message: `${name} involves a lot of walking, which your instructions ask to limit.` });
     }
-    if (instructions.earliestStart !== undefined && start < instructions.earliestStart) {
+    if (!unscheduled && instructions.earliestStart !== undefined && start < instructions.earliestStart) {
       conflicts.push({ id: `before-${stop.id}`, severity: "warning", stopId: stop.id, message: `${name} starts at ${formatClock(start)}, before your ${formatClock(instructions.earliestStart)} start.` });
     }
+    if (unscheduled || parentStop) return;
     lastVisitName = name;
     eveningVisitEnd = eveningAt !== null ? end : null;
     cursor = Math.max(cursor, end);
@@ -564,7 +716,6 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
   const activitiesEnd = cursor;
 
   // Evening: travel to tonight's base, check-in and dinner.
-  const changingBase = Boolean(tonight && (!lastStay || lastStay.slug !== tonight.slug));
   const eveningTravel = eveningLeg?.route?.durationMin ?? null;
   const travelFirst = Boolean(eveningLeg && (changingBase || eveningTravel === null || eveningTravel >= 45));
   if (eveningLeg && travelFirst) pushTravel(eveningLeg);
@@ -599,19 +750,25 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
     }
     const start = dinnerFixed ?? Math.max(cursor, target);
     const length = dinner?.durationMin ?? DINNER_MIN;
-    items.push({
+    if (dinnerFixed === null && start > LATEST_DINNER) {
+      conflicts.push({
+        id: `late-arrival-${day.id}`,
+        severity: "info",
+        message: `The day's plans end around ${formatClock(cursor)}, too late for a planned dinner. Eat on the way or somewhere near ${tonight ? nameOf(tonight.slug) : "your hotel"}.`,
+      });
+    } else items.push({
       type: "meal",
       id: dinner?.id ?? `dinner-${day.id}`,
       meal: "dinner",
       item: dinner,
-      suggestions: dinner?.restaurants?.length ? dinner.restaurants : mealSuggestions(countryCodes, dayIndex, "dinner"),
+      suggestions: dinner?.restaurants?.length ? dinner.restaurants : mealSuggestions(countryCodes, dayIndex, "dinner", nearSlugs),
       start,
       end: start + length,
       section: "evening",
       near: tonight ? nameOf(tonight.slug) : lastVisitName,
       fixed: dinnerFixed !== null,
     });
-    cursor = Math.max(cursor, start + length);
+    if (dinnerFixed !== null || start <= LATEST_DINNER) cursor = Math.max(cursor, start + length);
   }
   if (eveningLeg && !travelFirst) pushTravel(eveningLeg);
   if (!travelFirst) pushCheckin();
@@ -640,7 +797,18 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
     }
   }
 
-  const visits = items.filter((i): i is Extract<TimelineItem, { type: "visit" }> => i.type === "visit");
+  const visits = items.filter((i): i is Visit => i.type === "visit" && !i.includedIn && !i.unscheduled);
+  const transferItem = changingBase
+    ? items.find((i): i is Extract<TimelineItem, { type: "travel" }> => i.type === "travel" && i.intercity && (i.kind === "from-stay" || i.kind === "to-stay"))
+    : undefined;
+  const transfer = transferItem ? { legKey: transferItem.legKey, minutes: transferItem.durationMin, arrivesAt: transferItem.end } : null;
+  if (transferItem && transferItem.kind === "to-stay" && transferItem.end > 22 * 60) {
+    conflicts.push({
+      id: `late-transfer-${day.id}`,
+      severity: "warning",
+      message: `The journey to ${tonight ? nameOf(tonight.slug) : "tonight's base"} arrives around ${formatClock(transferItem.end)}. Leave earlier, or move a stop so you arrive before dark and check in comfortably.`,
+    });
+  }
   if (activitiesEnd > windowEnd + 30 && activitiesEnd !== eveningVisitEnd && visits.length) {
     const drop = lowestPriority(visits);
     conflicts.push({
@@ -659,8 +827,8 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
   }
   const routeOrder = day.stops.flatMap((stop) => visits.filter((v) => v.stop.id === stop.id));
   conflicts.push(...detourConflicts(routeOrder, nameOf));
-  if (dayLegs.some((l) => l.route?.verification === "demo")) {
-    conflicts.push({ id: `demo-${day.id}`, severity: "info", message: "Some travel times are estimates from demo routing, not live schedules." });
+  if (dayLegs.some((l) => l.route && l.route.verification === "demo")) {
+    conflicts.push({ id: `demo-${day.id}`, severity: "info", message: "Some travel times are ATLAS estimates, not timetables. Check schedules before you travel." });
   }
 
   const span = items.length ? { start: Math.min(...items.map((i) => i.start)), end: Math.max(...items.map((i) => i.end)) } : null;
@@ -668,18 +836,19 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
     dayIndex,
     date,
     role,
+    transfer,
     pace,
     instructions,
     items,
     conflicts,
-    tips: dayTips({ visits, items, role, date, instructions, checkout: items.some((i) => i.type === "checkout"), nameOf }),
+    tips: dayTips({ visits, items, role, date, instructions, checkout: items.some((i) => i.type === "checkout"), transfer: transferItem, nameOf }),
     span,
     travelMin,
     hasPendingTravel,
   };
 }
 
-const ORDER: Record<TimelineItem["type"], number> = { checkout: 0, travel: 1, visit: 2, custom: 3, meal: 4, evening: 5, checkin: 6 };
+const ORDER: Record<TimelineItem["type"], number> = { checkout: 0, travel: 1, luggage: 2, visit: 3, custom: 4, meal: 5, evening: 6, checkin: 7 };
 const order = (item: TimelineItem) => ORDER[item.type];
 const isFixed = (item: TimelineItem) =>
   (item.type === "visit" && item.fixed !== null) || (item.type === "meal" && item.fixed) || (item.type === "custom" && item.fixed);
@@ -698,6 +867,8 @@ function labelOf(item: TimelineItem, nameOf: (slug: string) => string): string {
       return "Check-out";
     case "checkin":
       return "Check-in";
+    case "luggage":
+      return "Luggage drop";
     default:
       return "Evening";
   }
@@ -756,10 +927,20 @@ function dayTips(input: {
   date: string | null;
   instructions: ParsedInstructions;
   checkout: boolean;
+  transfer?: Extract<TimelineItem, { type: "travel" }>;
   nameOf: (slug: string) => string;
 }): DayTip[] {
-  const { visits, items, role, date, instructions, checkout, nameOf } = input;
+  const { visits, items, role, date, instructions, checkout, transfer, nameOf } = input;
   const tips: DayTip[] = [];
+  if (transfer) {
+    const arrive = transfer.kind === "from-stay" ? `, arriving around ${formatClock(transfer.end)}` : "";
+    tips.push({
+      id: "transfer",
+      kind: "day",
+      basis: "schedule",
+      text: `Transfer day: ${transfer.durationMin !== null ? `about ${formatDuration(transfer.durationMin)} door to door` : "the journey time is not routed yet"}${arrive}. Sightseeing is kept near your new base.`,
+    });
+  }
   if (!visits.length) return tips;
 
   if (role === "arrival") {
@@ -771,7 +952,9 @@ function dayTips(input: {
     const text =
       role === "departure"
         ? "Check out in the morning and leave luggage with the hotel, then collect it on the way to your departure."
-        : "You change base today: leave luggage at the hotel or in station lockers so you can sightsee unencumbered.";
+        : transfer?.kind === "from-stay"
+          ? "Rooms are rarely ready before mid-afternoon: drop your bags at the new hotel (or station lockers) and check in later."
+          : "You change base today: leave luggage at the hotel or in station lockers so you can sightsee unencumbered.";
     tips.push({ id: "luggage", kind: "practical", basis: "schedule", text });
   }
 
@@ -783,12 +966,14 @@ function dayTips(input: {
   if (visits.length >= 3) {
     const drop = lowestPriority(visits);
     if (drop && drop !== top) {
-      const sameKind = top?.place && drop.place && top.place.category === drop.place.category;
+      // Only recorded relationships justify "covered by"; sharing a category or a city does not.
+      const relation = top?.place && drop.place ? relationBetween(top.place, drop.place) : null;
+      const covered = relation === "same" || (relation === "nested" && drop.place?.partOf === top?.place?.slug);
       tips.push({
         id: "skip",
         kind: "skip",
         basis: "catalogue",
-        text: `${nameOf(drop.stop.placeSlug)} is the easiest to drop if the day runs long${sameKind ? ` — it overlaps with ${nameOf(top!.stop.placeSlug)}` : ""}.`,
+        text: `${nameOf(drop.stop.placeSlug)} is the easiest to drop if the day runs long${covered ? ` — it's covered by your visit to ${nameOf(top!.stop.placeSlug)}` : ""}.`,
       });
     }
   }

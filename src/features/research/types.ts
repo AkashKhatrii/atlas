@@ -24,7 +24,8 @@ export interface DestinationBrief {
   optionalSlugs: string[];
   skipUnlessInterested: string[];
   commonlyCombined: string[][];
-  diningAreas: { name: string; note: string; sources: ResearchSource[] }[];
+  /** `nearSlugs`: catalogue places the area is a sensible meal stop for. */
+  diningAreas: { name: string; note: string; sources: ResearchSource[]; nearSlugs?: string[] }[];
   findings: ResearchFinding[];
   sources: ResearchSource[];
 }
