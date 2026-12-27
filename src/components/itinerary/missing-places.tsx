@@ -1,6 +1,6 @@
 "use client";
 
-import { LoaderCircle, MapPinned } from "lucide-react";
+import { ChevronDown, LoaderCircle, MapPinned } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -34,6 +34,7 @@ export function MissingPlaces({
   const [adding, setAdding] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
   const checking = loadedKey !== activeKey;
 
   if (loadedKey !== null && loadedKey !== activeKey && selected.length) {
@@ -96,56 +97,73 @@ export function MissingPlaces({
 
   if (!checking && !adding && !error && places.length === 0 && !result) return null;
 
+  const summary = checking
+    ? "Checking which headline sights are missing…"
+    : adding
+      ? "Fitting the selected places onto the trip…"
+      : places.length
+        ? `${places.length} place${places.length === 1 ? "" : "s"}${selected.length ? ` · ${selected.length} selected` : ""}`
+        : error
+          ? "The check could not be completed"
+          : "Places updated";
+
   return (
-    <section aria-label="Missing must-visit places" className="border-b border-line px-4 py-3">
-      <div className="flex items-start gap-2">
-        <MapPinned className="mt-0.5 size-4 text-forest" aria-hidden />
-        <div className="min-w-0 flex-1">
-          <h2 className="text-[13px] font-semibold text-ink">Must-visit places not on this trip</h2>
-          {checking && (
-            <p className="mt-1 flex items-center gap-1.5 text-[12.5px] text-muted">
-              <LoaderCircle className="size-3.5 animate-spin" /> Checking which headline sights are missing…
-            </p>
-          )}
-          {adding && (
-            <p className="mt-1 flex items-center gap-1.5 text-[12.5px] text-muted">
-              <LoaderCircle className="size-3.5 animate-spin" /> Fitting the selected places onto the trip…
-            </p>
-          )}
-          {!checking && error && (
-            <div className="mt-1 flex flex-wrap items-center gap-2">
-              <p className="text-[12.5px] text-danger">{error}</p>
-              <Button size="sm" variant="secondary" onClick={() => setReload((value) => value + 1)}>
-                Try again
-              </Button>
-            </div>
-          )}
+    <section aria-label="Missing must-visit places" className="border-b border-line px-4 py-2">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+        className="flex min-h-11 w-full items-center gap-2 rounded-[10px] py-1 text-left"
+      >
+        <MapPinned className="size-4 shrink-0 text-forest" aria-hidden />
+        <span className="min-w-0 flex-1">
+          <span className="block text-[13px] font-semibold text-ink">Must-visit places not on this trip</span>
+          <span className="mt-0.5 flex items-center gap-1.5 text-[12.5px] text-muted">
+            {(checking || adding) && <LoaderCircle className="size-3.5 animate-spin" aria-hidden />}
+            {summary}
+          </span>
+        </span>
+        <ChevronDown className={cn("size-4 shrink-0 text-faint transition-transform", open && "rotate-180")} aria-hidden />
+      </button>
+      {!checking && error && (
+        <div className="mt-1 flex flex-wrap items-center gap-2 pl-6">
+          <p className="text-[12.5px] text-danger">{error}</p>
+          <Button size="sm" variant="secondary" onClick={() => setReload((value) => value + 1)}>
+            Try again
+          </Button>
+        </div>
+      )}
+      {open && (
+        <div className="pb-1 pl-6">
           {!checking && places.length > 0 && (
-            <ul className="mt-2 space-y-1.5">
+            <ul className="mt-1 space-y-1">
               {places.map((place) => {
                 const checked = selected.includes(place.slug);
-                const summary = placesBySlug.get(place.slug);
+                const placeSummary = placesBySlug.get(place.slug);
+                const inputId = `missing-${place.slug}`;
                 return (
                   <li key={place.slug}>
-                    <div className={cn("flex items-start gap-2 rounded-[10px] px-1 py-1 hover:bg-sage-50", checked && "bg-sage-50")}>
-                      <input
-                        type="checkbox"
-                        className="mt-3"
-                        aria-label={`Select ${place.name}`}
-                        checked={checked}
-                        disabled={adding}
-                        onChange={() => {
-                          setSelected((current) => (current.includes(place.slug) ? current.filter((slug) => slug !== place.slug) : [...current, place.slug]));
-                          onSelectPlace(place.slug);
-                        }}
-                      />
+                    <div className={cn("flex items-start gap-1 rounded-[10px] pr-1 hover:bg-sage-50", checked && "bg-sage-50")}>
+                      <label htmlFor={inputId} className="grid size-11 shrink-0 cursor-pointer place-items-center">
+                        <input
+                          id={inputId}
+                          type="checkbox"
+                          className="size-5 accent-forest"
+                          aria-label={`Select ${place.name}`}
+                          checked={checked}
+                          disabled={adding}
+                          onChange={() => {
+                            setSelected((current) => (current.includes(place.slug) ? current.filter((slug) => slug !== place.slug) : [...current, place.slug]));
+                          }}
+                        />
+                      </label>
                       <button
                         type="button"
-                        className="flex min-w-0 flex-1 items-start gap-2 text-left"
+                        className="flex min-w-0 flex-1 items-start gap-2 py-1.5 text-left"
                         onClick={() => onSelectPlace(place.slug)}
                       >
                         <span className="relative mt-0.5 size-12 shrink-0 overflow-hidden rounded-[8px] bg-sage-50">
-                          {summary?.thumbUrl && <Image src={summary.thumbUrl} alt="" fill unoptimized sizes="48px" className="object-cover" />}
+                          {placeSummary?.thumbUrl && <Image src={placeSummary.thumbUrl} alt="" fill unoptimized sizes="48px" className="object-cover" />}
                         </span>
                         <span className="min-w-0">
                           <span className="block text-[13px] font-semibold text-ink">{place.name}</span>
@@ -165,9 +183,9 @@ export function MissingPlaces({
               Add selected places
             </Button>
           )}
-          {result && <p className="mt-2 text-[12.5px] text-ink">{result}</p>}
         </div>
-      </div>
+      )}
+      {result && <p className="mt-1 pl-6 text-[12.5px] text-ink">{result}</p>}
     </section>
   );
 }
