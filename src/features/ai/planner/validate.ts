@@ -66,9 +66,11 @@ export function validateProposedItinerary(args: {
       tripStops.push({ id: uid("stop"), placeSlug: place.slug, aiNote: [s.why, s.tip].filter(Boolean).join(" ") });
     }
 
-    const start = previousStay ?? base;
-    const inbound = previousStay && previousStay.slug !== base.slug ? travel(previousStay, base, profile.request.mode).durationMin : 0;
-    const scheduled = scheduleDay(stops, base, stay, profile.request, travel, i, inbound);
+    const start = previousStay ?? (i === 0 ? profile.request.arrival : null) ?? base;
+    const inbound = start.slug !== base.slug ? travel(start, base, profile.request.mode).durationMin : 0;
+    // The last day's time must also cover the journey to the departure point, so the validator counts it.
+    const returnTo = stay ?? (i === profile.request.days - 1 ? profile.request.departure : null);
+    const scheduled = scheduleDay(stops, base, returnTo, profile.request, travel, i, inbound);
     dayPlans.push({
       dayIndex: i,
       regionName: route.bases.find((b) => b.baseSlug === base.slug)?.regionName ?? base.region,
@@ -108,8 +110,10 @@ export function validateProposedItinerary(args: {
 
   const trip: Trip = {
     ...baseTrip,
+    arrivalSlug: profile.request.arrival?.slug,
+    departureSlug: profile.request.departure?.slug,
     days: tripDays,
-    notes: route.routeRationale,
+    notes: [route.routeRationale, ...profile.request.assumptions].filter(Boolean).join(" ").slice(0, 5000),
     instructions: profile.instructions || undefined,
     preferences: {
       interests: [...profile.request.interests],

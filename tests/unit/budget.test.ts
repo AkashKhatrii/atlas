@@ -73,7 +73,10 @@ describe("computeBudget", () => {
     const trip = tripWith([["zurich"], ["zurich"]]);
     const mid = computeBudget({ trip, places, routes: new Map(), currency: "CHF", style: "mid" });
     const budget = computeBudget({ trip, places, routes: new Map(), currency: "CHF", style: "budget" });
-    expect(budget.estimatedTotal).toBeCloseTo(mid.estimatedTotal * 0.7);
+    // Zurich catalogue costs are ranges: budget uses the low end, not a flat percentage of the mid total.
+    expect(budget.categories.accommodation.planned).toBeLessThan(mid.categories.accommodation.planned);
+    expect(budget.categories.food.planned).toBeLessThan(mid.categories.food.planned);
+    expect(budget.estimatedTotal).not.toBeCloseTo(mid.estimatedTotal * 0.7);
   });
 
   it("converts to the display currency and says so", () => {
@@ -81,7 +84,16 @@ describe("computeBudget", () => {
     const inChf = computeBudget({ trip, places, routes: new Map(), currency: "CHF" });
     const inEur = computeBudget({ trip, places, routes: new Map(), currency: "EUR" });
     expect(inEur.total).toBeCloseTo(convert(inChf.total, "CHF", "EUR"));
-    expect(inEur.notes.join(" ")).toMatch(/reference rates/);
+    expect(inEur.notes.join(" ")).toMatch(/Xe mid-market/);
+  });
+
+  it("prices a Dubai night from Dubai's own averages, not the UAE-wide baseline", () => {
+    const trip = tripWith([["dubai"], ["dubai"]], { travelers: 3 });
+    const budget = computeBudget({ trip, places, routes: new Map(), currency: "USD", style: "mid" });
+    // 3 travellers need 2 rooms. Dubai: $340 room, $96 food per person (Budget Your Trip, 18 Dec 2026).
+    expect(budget.categories.accommodation.planned).toBeCloseTo(340 * 2);
+    expect(budget.categories.food.planned).toBeCloseTo(96 * 3 * 2);
+    expect(budget.notes.join(" ")).not.toMatch(/country-level/);
   });
 
   it("bases overnight costs on the destination, not its attractions", () => {
@@ -109,7 +121,7 @@ describe("computeBudget", () => {
     expect(budget.categories.accommodation.planned).toBeGreaterThan(800);
     expect(budget.categories.food.planned).toBeGreaterThan(600);
     expect(budget.total).toBeGreaterThan(1500);
-    expect(budget.notes.join(" ")).toMatch(/country-level reference average/);
+    expect(budget.categories.accommodation.planned).toBeCloseTo(340 * 5);
   });
 
   it("prices local transport and sightseeing per day from the country averages", () => {

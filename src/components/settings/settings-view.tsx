@@ -300,7 +300,7 @@ function PreferencesSection() {
           onChange={(v) => prefs.set({ budgetStyle: v })}
           options={[
             { value: "budget", label: "Budget" },
-            { value: "mid", label: "Mid-range" },
+            { value: "mid", label: "Comfortable" },
             { value: "premium", label: "Premium" },
           ]}
         />

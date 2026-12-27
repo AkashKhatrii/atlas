@@ -55,7 +55,8 @@ describe("buildDraftTrip", () => {
 
     const slugs = trip.days.flatMap((d) => d.stops.map((s) => s.placeSlug));
     expect(slugs.length).toBeGreaterThan(6);
-    expect(new Set(slugs).size).toBe(slugs.length);
+    const repeated = slugs.filter((slug, index) => slugs.indexOf(slug) !== index);
+    expect(repeated.every((slug) => slug === "zurich")).toBe(true);
     for (const slug of slugs) expect(getPlace(slug)?.countryCode).toBe("CH");
 
     // Every night but the last has a stay in a curated town.

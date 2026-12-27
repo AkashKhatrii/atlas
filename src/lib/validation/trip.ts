@@ -91,8 +91,31 @@ export const tripSchema = z.object({
   startDate: isoDate.nullable(),
   travelers: z.number().int().min(1).max(50),
   rooms: z.number().int().min(1).max(50).optional(),
+  budget: z
+    .object({
+      tier: z.enum(["budget", "comfortable", "premium"]).optional(),
+      hotelTier: z.enum(["budget", "comfortable", "premium"]).optional(),
+      foodTier: z.enum(["budget", "comfortable", "premium"]).optional(),
+      transportTier: z.enum(["budget", "comfortable", "premium"]).optional(),
+      optionalStopIds: z.array(z.string().max(80)).max(200).optional(),
+      contingencyPercent: z.number().min(0).max(50).optional(),
+      breakfastIncluded: z.boolean().optional(),
+      hotelNightly: z
+        .record(
+          z.string().regex(/^\d+$/),
+          z.object({
+            amount: z.number().positive().max(1_000_000),
+            currency: z.enum(CURRENCIES),
+            hotelName: z.string().max(120).optional(),
+          }),
+        )
+        .optional(),
+    })
+    .optional(),
   defaultMode: travelModeSchema,
   legModes: z.record(z.string().max(170), travelModeSchema),
+  arrivalSlug: z.string().max(80).optional(),
+  departureSlug: z.string().max(80).optional(),
   days: z.array(tripDaySchema).min(1).max(60),
   expenses: z.array(expenseSchema).max(500),
   notes: z.string().max(5000).optional(),
@@ -135,6 +158,37 @@ export const tripSchema = z.object({
           requiresBooking: z.array(z.string().max(400)).max(16).optional(),
           userProvided: z.array(z.string().max(400)).max(12).optional(),
           changes: z.array(z.string().max(400)).max(24).optional(),
+        })
+        .optional(),
+      rating: z
+        .object({
+          score: z.number().min(0).max(100).optional(),
+          reason: z.string().max(1200).optional(),
+          weakPart: z.enum(["route", "days"]).optional(),
+          engine: z.string().max(40).optional(),
+          model: z.string().max(80).optional(),
+          attempts: z.number().int().min(1).max(5),
+          skipped: z.boolean(),
+          missing: z.array(z.string().max(240)).max(8).optional(),
+          feedback: z.string().max(1200).optional(),
+          log: z
+            .array(
+              z.object({
+                attempt: z.number().int().min(1).max(5),
+                checklistScore: z.number().min(0).max(100),
+                checklistStatus: z.string().max(40),
+                ratingScore: z.number().min(0).max(100).optional(),
+                ratingSkipped: z.boolean(),
+                reason: z.string().max(1200).optional(),
+                missing: z.array(z.string().max(240)).max(8),
+                feedback: z.string().max(1200).optional(),
+                weakPart: z.enum(["route", "days"]).optional(),
+                retry: z.enum(["route", "days"]).optional(),
+                kept: z.boolean(),
+              }),
+            )
+            .max(5)
+            .optional(),
         })
         .optional(),
     })

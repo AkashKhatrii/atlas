@@ -85,7 +85,11 @@ export function buildRationale(args: {
   if (!startDate && recorded) verified.push(`Typical opening hours recorded for ${recorded} of ${stops.length} places.`);
 
   const unverified: string[] = [];
-  if (journeys.length) unverified.push("Intercity journey times are ATLAS estimates (typical speeds, station access and changes), not timetables. Check schedules before booking.");
+  if (journeys.some((d) => d.journey!.basis !== "scheduled")) {
+    unverified.push("Some intercity journey times are ATLAS estimates (typical speeds, station access and changes), not timetables. Check schedules before booking.");
+  } else if (journeys.length) {
+    unverified.push("Intercity journey times come from the live timetable for a typical departure. Check schedules before booking.");
+  }
   if (!startDate) unverified.push("No start date, so weekly closures and seasonal hours could not be checked.");
   const openData = [...new Map(stops.filter((s) => s.place.sourceReliability === "open-data").map((s) => [s.place.slug, s.place])).values()];
   if (openData.length) {

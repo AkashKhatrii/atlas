@@ -167,7 +167,9 @@ describe("planTrip quality cases", () => {
     const { trip, warnings } = plan({ countries: ["MV"], days: 5, startDate: "2027-02-08" });
     const stayRegions = new Set(uniqueStays(trip).map((s) => getPlace(s)!.region));
     expect(stayRegions.size).toBeLessThanOrEqual(2);
-    expect(uniqueStays(trip).some((s) => getPlace(s)?.category === "beach")).toBe(true);
+    expect(uniqueStays(trip)).toContain("male");
+    expect(staysOf(trip).at(-1)).toBe("male");
+    expect(trip.days.at(-2)?.stay).toBe("male");
     expect(warnings.join(" ") + trip.notes).toMatch(/estimate|unverified|transfer|ferry|boat/i);
     expect(trip.days.every((d) => d.stops.length > 0)).toBe(true);
   });

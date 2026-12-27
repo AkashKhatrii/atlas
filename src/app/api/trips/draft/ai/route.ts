@@ -1,8 +1,18 @@
-import { AiPlannerError } from "@/features/ai/llm";
+import { activeLiveEngine, AiPlannerError, availableLiveEngines, resolveLiveEngine } from "@/features/ai/llm";
+import { isPlanningProvider, resolvePlanningModel } from "@/features/ai/planning-models";
 import { runAiTripPlanner } from "@/features/ai/planner/orchestrator";
 import { listCountries, listPlaces } from "@/features/destinations/catalog";
 import { ApiError, parseBody } from "@/lib/api/http";
 import { draftRequestSchema } from "@/lib/validation/api";
+
+/** Returns which AI providers (DeepSeek, Claude) are configured on this server (never exposes keys). */
+export async function GET() {
+  const active = activeLiveEngine();
+  return Response.json({
+    defaultEngine: active?.engine === "anthropic" ? "anthropic" : "deepseek",
+    providers: availableLiveEngines(),
+  });
+}
 
 /**
  * Streams real backend stage progress (NDJSON) for AI-Powered Trip Planning.
@@ -16,6 +26,14 @@ export async function POST(request: Request) {
     const status = error instanceof ApiError ? error.status : 400;
     const message = error instanceof Error ? error.message : "Invalid trip request.";
     return Response.json({ error: message }, { status });
+  }
+
+  if (answers.aiModel) {
+    const active = resolveLiveEngine(answers.aiEngine);
+    const engine = active?.engine ?? answers.aiEngine;
+    if (!engine || !isPlanningProvider(engine) || !resolvePlanningModel(engine, answers.aiModel)) {
+      return Response.json({ error: "That AI model is not available for the selected provider." }, { status: 400 });
+    }
   }
 
   const countries = listCountries();

@@ -13,6 +13,22 @@ export interface CountryCostBaseline {
   source: string;
   sourceUrl: string;
   asOf: string;
+  /**
+   * Published budget and luxury figures for the same source. Lodging is the double-room rate.
+   * Absent when the source does not publish those tiers — scenarios then leave the tier unpriced
+   * rather than scaling the mid-range figure.
+   */
+  tiers?: {
+    budget: CostTier;
+    premium: CostTier;
+  };
+}
+
+export interface CostTier {
+  lodging: number;
+  food: number;
+  localTransport?: number;
+  sightseeing?: number;
 }
 
 /**
@@ -22,6 +38,42 @@ export interface CountryCostBaseline {
  * Countries without a verified source (e.g. Mauritius, open-data countries)
  * are omitted so ATLAS leaves them unpriced rather than guessing.
  */
+/**
+ * City-level averages, used ahead of the country baseline when a night is spent in that city.
+ * Same sourcing rule as `COUNTRY_COSTS`.
+ */
+export const CITY_COSTS: Record<string, CountryCostBaseline> = {
+  dubai: {
+    lodging: 340,
+    food: 96,
+    localTransport: 13,
+    sightseeing: 19,
+    currency: "USD",
+    source: "Budget Your Trip",
+    sourceUrl: "https://www.budgetyourtrip.com/united-arab-emirates/dubai",
+    asOf: "2026-12-18",
+    // Per-person double-occupancy lodging $65 / $456, doubled to a room rate.
+    tiers: {
+      budget: { lodging: 130, food: 39, localTransport: 4, sightseeing: 6 },
+      premium: { lodging: 912, food: 235, localTransport: 43, sightseeing: 77 },
+    },
+  },
+  "abu-dhabi": {
+    lodging: 196,
+    food: 78,
+    localTransport: 20,
+    sightseeing: 39,
+    currency: "USD",
+    source: "Budget Your Trip",
+    sourceUrl: "https://www.budgetyourtrip.com/united-arab-emirates/abu-dhabi",
+    asOf: "2026-11-29",
+    tiers: {
+      budget: { lodging: 80, food: 33, localTransport: 8, sightseeing: 17 },
+      premium: { lodging: 452, food: 171, localTransport: 45, sightseeing: 75 },
+    },
+  },
+};
+
 export const COUNTRY_COSTS: Record<string, CountryCostBaseline> = {
   CH: {
     lodging: 200,
@@ -40,6 +92,10 @@ export const COUNTRY_COSTS: Record<string, CountryCostBaseline> = {
     source: "Budget Your Trip",
     sourceUrl: "https://www.budgetyourtrip.com/united-arab-emirates",
     asOf: "2026-12-21",
+    tiers: {
+      budget: { lodging: 122, food: 34, localTransport: 5.91, sightseeing: 11 },
+      premium: { lodging: 864, food: 210, localTransport: 49, sightseeing: 87 },
+    },
   },
   AT: {
     lodging: 177,
@@ -180,5 +236,15 @@ export const COUNTRY_COSTS: Record<string, CountryCostBaseline> = {
     source: "Budget Your Trip",
     sourceUrl: "https://www.budgetyourtrip.com/thailand",
     asOf: "2026-12-21",
+  },
+  VN: {
+    lodging: 52,
+    food: 21,
+    localTransport: 11,
+    sightseeing: 13,
+    currency: "USD",
+    source: "Budget Your Trip",
+    sourceUrl: "https://www.budgetyourtrip.com/vietnam",
+    asOf: "2026-12-15",
   },
 };

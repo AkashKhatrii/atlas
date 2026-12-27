@@ -7,7 +7,7 @@ const COOL_WIDE = [10, 11, 12, 1, 2, 3, 4];
 const HEAT_NOTE = "Summers reach 40°C or more; plan outdoor sights for November to March.";
 const RAMADAN_NOTE = "During Ramadan, avoid eating or drinking in public during daylight hours.";
 
-/** United Arab Emirates — editorial guidance only; no cost guidance yet. */
+/** United Arab Emirates — editorial guidance only; city cost averages live in `CITY_COSTS`. */
 export const uaeCatalog: EditorialEntry[] = [
   // ───────────────────────────── Destinations ─────────────────────────────
   {

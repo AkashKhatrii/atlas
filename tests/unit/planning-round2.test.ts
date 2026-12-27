@@ -37,8 +37,14 @@ describe("second-round itinerary cases", () => {
     expect(netherlands.trip.days.flatMap((day) => day.stops.map((stop) => stop.placeSlug)).some((slug) => ["haarlem", "zaanse-schans", "keukenhof"].includes(slug))).toBe(true);
 
     const maldives = plan({ ...base, countries: ["MV"], days: 5, startDate: "2027-02-08" });
-    expect(stays(maldives.trip).some((slug) => getPlace(slug)?.category === "beach")).toBe(true);
+    const maldivesStays = maldives.trip.days.flatMap((day) => (day.stay ? [day.stay] : []));
+    const maldivesStayRegions = new Set(maldivesStays.map((slug) => getPlace(slug)?.region).filter(Boolean));
+    expect(maldivesStayRegions.size).toBeLessThanOrEqual(2);
+    expect(maldivesStays).toContain("male");
+    expect(maldivesStays.at(-1)).toBe("male");
+    expect(maldives.trip.days.at(-2)?.stay).toBe("male");
     expect(maldives.warnings.join(" ")).toMatch(/ferry|boat|estimate|unverified/i);
+    expect(maldives.trip.days.every((day) => day.stops.length > 0)).toBe(true);
 
     const europe = plan({ ...base, countries: ["CH", "IT", "FR"], days: 12, startDate: "2027-06-02" });
     const countries = new Set(europe.trip.days.flatMap((day) => day.stops.map((stop) => getPlace(stop.placeSlug)!.countryCode)));

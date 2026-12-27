@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { serverEnv } from "@/config/server-env";
-import { completeJson, deepseekStageModel, isDeepseekReasoner } from "@/features/ai/llm";
+import { AiPlannerError, availableLiveEngines, completeJson, deepseekStageModel, isDeepseekReasoner } from "@/features/ai/llm";
 import { keepSourcedDining } from "@/features/ai/planner/days";
 
 const savedEnv = { ...serverEnv };
@@ -93,5 +93,110 @@ describe("sourced dining notes", () => {
 
   it("keeps diningNote when dining areas were supplied", () => {
     expect(keepSourcedDining(days, true)).toEqual(days);
+  });
+});
+
+describe("AI model selection (DeepSeek vs Claude)", () => {
+  it("routes requests to Anthropic when engine is 'anthropic', with prompt caching and effort", async () => {
+    useDeepseek({ anthropicKey: "ant-key", anthropicModel: "claude-sonnet-5-6" });
+    const urls: string[] = [];
+    const bodies: Record<string, unknown>[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init: RequestInit) => {
+        urls.push(url);
+        bodies.push(JSON.parse(String(init.body)));
+        return new Response(
+          JSON.stringify({
+            content: [{ type: "text", text: '{"ok":true}' }],
+            usage: { input_tokens: 100, cache_read_input_tokens: 1000, output_tokens: 50 },
+          }),
+          { headers: { "Content-Type": "application/json" } },
+        );
+      }),
+    );
+
+    const res = await completeJson({ system: "s", user: "u", engine: "anthropic", effort: "low" }, (raw) => raw);
+    expect(res.engine).toBe("anthropic");
+    expect(res.model).toBe("claude-sonnet-5-6");
+    expect(urls[0]).toBe("https://api.anthropic.com/v1/messages");
+    expect(bodies[0].system).toEqual([{ type: "text", text: "s", cache_control: { type: "ephemeral" } }]);
+    expect(bodies[0].output_config).toEqual({ effort: "low" });
+    // 100 uncached + 0.1 * 1000 cache-read = 200 effective input tokens
+    expect(res.usage.inputTokens).toBe(200);
+  });
+
+  it("throws unavailable when Claude is selected without ANTHROPIC_API_KEY", async () => {
+    useDeepseek({ anthropicKey: "" });
+    await expect(completeJson({ system: "s", user: "u", engine: "anthropic" }, (raw) => raw)).rejects.toThrow(AiPlannerError);
+  });
+
+  it("reports configuration status for both DeepSeek and Claude", () => {
+    useDeepseek({ anthropicKey: "ant-key" });
+    const list = availableLiveEngines();
+    expect(list.map((p) => [p.engine, p.configured])).toEqual([
+      ["deepseek", true],
+      ["anthropic", true],
+    ]);
+    expect(list.find((p) => p.engine === "deepseek")?.models.map((model) => model.id)).toEqual(["deepseek-reasoner", "deepseek-chat"]);
+    expect(list.find((p) => p.engine === "anthropic")?.models.map((model) => model.id)).toEqual(["claude-opus-5-6", "claude-sonnet-5-6"]);
+  });
+
+  it("keeps the assistant on the server model", async () => {
+    useDeepseek({ anthropicKey: "ant-key", anthropicModel: "claude-sonnet-5-6", aiProvider: "anthropic" });
+    const bodies: Record<string, unknown>[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string, init: RequestInit) => {
+        bodies.push(JSON.parse(String(init.body)));
+        return new Response(
+          JSON.stringify({
+            content: [{ type: "text", text: '{"ok":true}' }],
+            usage: { input_tokens: 4, output_tokens: 2 },
+          }),
+          { headers: { "Content-Type": "application/json" } },
+        );
+      }),
+    );
+
+    const res = await completeJson({ system: "s", user: "u" }, (raw) => raw);
+    expect(res.model).toBe("claude-sonnet-5-6");
+    expect(bodies[0].model).toBe("claude-sonnet-5-6");
+  });
+});
+
+describe("unreadable model replies", () => {
+  it("retries a blank reply and keeps the later JSON", async () => {
+    useDeepseek();
+    const replies = ["   ", '{"ok":true}'];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        const content = replies.shift() ?? '{"ok":true}';
+        return new Response(JSON.stringify({ choices: [{ message: { content } }], usage: { prompt_tokens: 1, completion_tokens: 1 } }), {
+          headers: { "Content-Type": "application/json" },
+        });
+      }),
+    );
+
+    const res = await completeJson({ system: "s", user: "u" }, (raw) => raw);
+    expect(res.data).toEqual({ ok: true });
+  });
+
+  it("tries a third time when the first two replies are not JSON", async () => {
+    useDeepseek();
+    const replies = ["", "not json", '{"ok":true}'];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        const content = replies.shift() ?? "";
+        return new Response(JSON.stringify({ choices: [{ message: { content } }], usage: { prompt_tokens: 1, completion_tokens: 1 } }), {
+          headers: { "Content-Type": "application/json" },
+        });
+      }),
+    );
+
+    const res = await completeJson({ system: "s", user: "u" }, (raw) => raw);
+    expect(res.data).toEqual({ ok: true });
   });
 });

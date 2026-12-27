@@ -1,6 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { computeBudget } from "@/features/budget/compute";
+import { quoteTripHotels } from "@/features/hotels/service";
 import { getNearby, getPlace, getPlaces, listCountries, listPlaces, liveCountryNames, searchPlaces } from "@/features/destinations/catalog";
 import { planTrip as planDraftTrip } from "@/features/planning/engine";
 import { isExcluded } from "@/features/planning/preferences";
@@ -287,12 +288,12 @@ export const TOOLS = [
   tool({
     name: "estimate_trip_budget",
     description:
-      "Budget estimate for the open trip from curated lodging/food/admission ranges and routed transport. Separates verified, estimated and user-entered amounts.",
-    input: z.object({ style: z.enum(["budget", "mid", "premium"]).optional() }),
+      "Deterministic budget for the open trip. ATLAS calculates every total from recorded prices; do not invent ticket prices or recompute the total.",
+    input: z.object({ style: z.enum(["budget", "mid", "comfortable", "premium"]).optional() }),
     async run({ style = "mid" }, ctx) {
       const trip = requireTrip(ctx);
-      const { places, stays, routes } = await planTrip(trip);
-      const b = computeBudget({ trip, places, routes, currency: ctx.currency, style, stays });
+      const [{ places, stays, routes }, hotels] = await Promise.all([planTrip(trip), quoteTripHotels(trip)]);
+      const b = computeBudget({ trip, places, routes, currency: ctx.currency, style, stays, hotelQuotes: hotels.quotes });
       const round = (n: number) => Math.round(n);
       return {
         result: {
@@ -306,7 +307,11 @@ export const TOOLS = [
           nights: b.nights,
           travellers: b.travelers,
           categories: Object.fromEntries(Object.entries(b.categories).map(([k, c]) => [k, round(c.planned)])),
-          notes: [...b.notes, "Estimates are planning guidance from curated ranges (mid-2025), not quotes."],
+          known_subtotal: round(b.knownSubtotal),
+          estimated_subtotal: round(b.estimatedSubtotal),
+          completeness_percent: b.completeness,
+          unpriced: b.unknownCosts.slice(0, 12),
+          notes: [...b.notes, "Estimates are planning guidance, not quotes. Unpriced items are not zero."],
         },
         summary: `Estimated budget (${style})`,
       };

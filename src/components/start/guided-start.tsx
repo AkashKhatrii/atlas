@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight, Check, Compass, LoaderCircle, Minus, Plus, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NewTripDialog } from "@/components/itinerary/trips-overview";
 import { CategoryIcon } from "@/components/map/category-icon";
 import { ModeIcon, MODE_LABELS } from "@/components/routing/mode-icon";
@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { CATEGORY_STYLES } from "@/config/categories";
+import { bestPlanningModel, planningModelsFor, type PlanningModel } from "@/features/ai/planning-models";
 import { useCountries } from "@/features/destinations/hooks";
 import type { DraftResult, Pace } from "@/features/itineraries/draft";
 import { useCreateTrip } from "@/features/itineraries/hooks";
@@ -24,17 +25,30 @@ const STEPS = ["Where", "When", "Who", "Pace", "Plan"] as const;
 const MAX_COUNTRIES = 5;
 const INTERESTS = CATEGORIES.filter((c) => c !== "city");
 
-type AiStageId = "intent" | "research" | "route" | "days" | "validate" | "review";
+type AiStageId = "intent" | "research" | "route" | "days" | "validate" | "rate" | "review";
 const AI_STAGES: { id: AiStageId; label: string }[] = [
   { id: "intent", label: "Understanding your travel preferences" },
   { id: "research", label: "Researching destinations and experiences" },
   { id: "route", label: "Designing your route and overnight stays" },
   { id: "days", label: "Building your daily itinerary" },
   { id: "validate", label: "Checking travel times and opening hours" },
+  { id: "rate", label: "Rating the trip" },
   { id: "review", label: "Reviewing and refining your trip" },
 ];
 
 type StageState = { status: "pending" | "running" | "done"; detail?: string };
+type AiProviderOption = {
+  engine: "deepseek" | "anthropic";
+  label: string;
+  model: string;
+  models: PlanningModel[];
+  configured: boolean;
+};
+
+const FALLBACK_AI_PROVIDERS: AiProviderOption[] = [
+  { engine: "deepseek", label: "DeepSeek", model: bestPlanningModel("deepseek"), models: planningModelsFor("deepseek"), configured: true },
+  { engine: "anthropic", label: "Claude", model: bestPlanningModel("anthropic"), models: planningModelsFor("anthropic"), configured: true },
+];
 
 const PACE_OPTIONS: { value: Pace; label: string; hint: string }[] = [
   { value: "relaxed", label: "Relaxed", hint: "Fewer stops, more breaks, lighter travel days" },
@@ -56,7 +70,7 @@ async function requestDraft(body: unknown, signal?: AbortSignal): Promise<DraftR
 
 async function requestAiDraft(
   body: unknown,
-  onProgress: (event: { stage: AiStageId; status: "running" | "done"; detail?: string }) => void,
+  onProgress: (event: { stage: AiStageId; status: "running" | "done"; detail?: string; log?: string }) => void,
   signal: AbortSignal,
 ): Promise<DraftResult> {
   const res = await fetch("/api/trips/draft/ai", {
@@ -83,7 +97,7 @@ async function requestAiDraft(
     for (const line of lines) {
       if (!line.trim()) continue;
       const msg = JSON.parse(line) as
-        | { type: "progress"; event: { stage: AiStageId; status: "running" | "done"; detail?: string } }
+        | { type: "progress"; event: { stage: AiStageId; status: "running" | "done"; detail?: string; log?: string } }
         | { type: "complete"; result: DraftResult }
         | { type: "error"; error: string };
       if (msg.type === "progress") onProgress(msg.event);
@@ -118,6 +132,7 @@ export function GuidedStart() {
   const [preferences, setPreferences] = useState<ExperienceType[]>([]);
   const [firstVisit, setFirstVisit] = useState(true);
   const [party, setParty] = useState<"solo" | "couple" | "family" | "friends">("couple");
+  const [originPlace, setOriginPlace] = useState("");
   const [arrivalPlace, setArrivalPlace] = useState("");
   const [departurePlace, setDeparturePlace] = useState("");
   const [arrivalTime, setArrivalTime] = useState("");
@@ -128,9 +143,32 @@ export function GuidedStart() {
   const [maxTravelMin, setMaxTravelMin] = useState<number | "">("");
   const [instructions, setInstructions] = useState("");
   const [planningMode, setPlanningMode] = useState<PlanningMode>("ai");
+  const [aiEngine, setAiEngine] = useState<"deepseek" | "anthropic">("deepseek");
+  const [aiModel, setAiModel] = useState(bestPlanningModel("deepseek"));
+  const [aiProviders, setAiProviders] = useState<AiProviderOption[]>(FALLBACK_AI_PROVIDERS);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/trips/draft/ai")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { defaultEngine?: "deepseek" | "anthropic"; providers?: AiProviderOption[] } | null) => {
+        if (!active || !data) return;
+        const providers = data.providers?.filter((provider) => provider.models?.length) ?? [];
+        if (providers.length) setAiProviders(providers);
+        const engine = data.defaultEngine ?? "deepseek";
+        const chosen = (providers.length ? providers : FALLBACK_AI_PROVIDERS).find((provider) => provider.engine === engine);
+        setAiEngine(engine);
+        setAiModel(chosen?.models.find((model) => model.bestForPlanning)?.id ?? bestPlanningModel(engine));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
   const [stages, setStages] = useState<Record<AiStageId, StageState>>(() =>
     Object.fromEntries(AI_STAGES.map((s) => [s.id, { status: "pending" }])) as Record<AiStageId, StageState>,
   );
+  const [planLog, setPlanLog] = useState<string[]>([]);
   const abortRef = useRef<AbortController | null>(null);
   const [building, setBuilding] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -155,6 +193,7 @@ export function GuidedStart() {
     abortRef.current = controller;
     if (activeMode === "ai") {
       setStages(Object.fromEntries(AI_STAGES.map((s) => [s.id, { status: "pending" }])) as Record<AiStageId, StageState>);
+      setPlanLog([]);
     }
     const payload = {
       countries: picked,
@@ -168,6 +207,7 @@ export function GuidedStart() {
       preferences,
       firstVisit,
       party,
+      originPlace: originPlace.trim() || null,
       arrivalPlace: arrivalPlace.trim() || null,
       departurePlace: departurePlace.trim() || null,
       arrivalTime: arrivalTime || null,
@@ -178,13 +218,17 @@ export function GuidedStart() {
       maxTravelMin: maxTravelMin === "" ? null : maxTravelMin,
       instructions: instructions.trim() || undefined,
       planningMode: activeMode,
+      ...(activeMode === "ai" ? { aiEngine, aiModel } : {}),
     };
     try {
       const { trip, warnings, assumptions } =
         activeMode === "ai"
           ? await requestAiDraft(
               payload,
-              (ev) => setStages((prev) => ({ ...prev, [ev.stage]: { status: ev.status, detail: ev.detail } })),
+              (ev) => {
+                setStages((prev) => ({ ...prev, [ev.stage]: { status: ev.status, detail: ev.detail } }));
+                if (ev.log) setPlanLog((prev) => (prev.at(-1) === ev.log ? prev : [...prev, ev.log!]));
+              },
               controller.signal,
             )
           : await requestDraft(payload, controller.signal);
@@ -277,6 +321,10 @@ export function GuidedStart() {
                 <Label htmlFor="start-date">Start date</Label>
                 <Input id="start-date" type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
                 <p className="mt-1.5 text-[12px] text-muted">Optional. With a date, ATLAS favours places in season.</p>
+              </div>
+              <div>
+                <Label htmlFor="origin-place">Travelling from</Label>
+                <Input id="origin-place" value={originPlace} onChange={(e) => setOriginPlace(e.target.value)} placeholder="Optional, e.g. Mumbai or India" />
               </div>
               <div>
                 <Label htmlFor="arrival-place">Arrival city</Label>
@@ -572,6 +620,78 @@ export function GuidedStart() {
                     </p>
                   </button>
                 </div>
+
+                {planningMode === "ai" && (
+                  <div className="mt-4">
+                    <Label>AI provider</Label>
+                    <div className="mt-2 grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="AI provider">
+                      {aiProviders.map((provider) => {
+                        const selected = aiEngine === provider.engine;
+                        return (
+                          <button
+                            key={provider.engine}
+                            type="button"
+                            role="radio"
+                            aria-checked={selected}
+                            disabled={building}
+                            onClick={() => {
+                              setAiEngine(provider.engine);
+                              setAiModel(provider.models.find((model) => model.bestForPlanning)?.id ?? provider.model);
+                              setError(null);
+                              setAiFailed(false);
+                            }}
+                            className={cn(
+                              "flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-colors",
+                              selected
+                                ? "border-forest bg-sage-50/70 ring-1 ring-forest/30"
+                                : "border-line-strong bg-white/60 hover:border-forest/40",
+                              !provider.configured && "opacity-70",
+                            )}
+                          >
+                            <span className="text-[13px] font-bold text-pine">{provider.label}</span>
+                            <Badge tone={provider.configured ? "live" : "estimate"}>
+                              {provider.configured ? "Ready" : "Add API key"}
+                            </Badge>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="mt-3">
+                      <Label>AI model</Label>
+                      <div className="mt-2 grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="AI model">
+                        {(aiProviders.find((provider) => provider.engine === aiEngine)?.models ?? []).map((model) => {
+                          const selected = aiModel === model.id;
+                          return (
+                            <button
+                              key={model.id}
+                              type="button"
+                              role="radio"
+                              aria-checked={selected}
+                              disabled={building}
+                              onClick={() => {
+                                setAiModel(model.id);
+                                setError(null);
+                                setAiFailed(false);
+                              }}
+                              className={cn(
+                                "flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-colors",
+                                selected
+                                  ? "border-forest bg-sage-50/70 ring-1 ring-forest/30"
+                                  : "border-line-strong bg-white/60 hover:border-forest/40",
+                              )}
+                            >
+                              <div className="min-w-0">
+                                <span className="block text-[13px] font-bold text-pine">{model.label}</span>
+                                <span className="block truncate text-[11.5px] text-muted">{model.id}</span>
+                              </div>
+                              {model.bestForPlanning && <Badge tone="live">Best for planning</Badge>}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {building && planningMode === "ai" && (
@@ -604,6 +724,16 @@ export function GuidedStart() {
                       );
                     })}
                   </ol>
+                  {planLog.length > 0 && (
+                    <div className="mt-3 border-t border-line pt-3">
+                      <p className="eyebrow">Planning log</p>
+                      <ol className="mt-2 flex max-h-48 flex-col gap-1.5 overflow-y-auto text-[12px] leading-relaxed text-muted">
+                        {planLog.map((line, i) => (
+                          <li key={i} className="whitespace-pre-wrap">{line}</li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

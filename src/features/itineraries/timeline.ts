@@ -77,7 +77,7 @@ interface ItemBase {
 }
 
 export type TimelineItem =
-  | (ItemBase & { type: "checkout" | "checkin"; staySlug: string; stayName: string })
+  | (ItemBase & { type: "checkout" | "checkin"; staySlug: string; stayName: string; untimed?: boolean })
   /** Dropping bags at the new base after an intercity transfer, before sightseeing. */
   | (ItemBase & { type: "luggage"; staySlug: string; stayName: string })
   | (ItemBase & {
@@ -404,6 +404,8 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
   const dayLegs = legs.filter((l) => l.leg.dayIndex === dayIndex);
   const legByStop = new Map(dayLegs.filter((l) => l.leg.toStopId).map((l) => [l.leg.toStopId!, l]));
   const eveningLeg = dayLegs.find((l) => l.leg.kind === "to-stay");
+  const departureLeg = dayLegs.find((l) => l.leg.kind === "to-departure");
+  const arrivalLeg = dayIndex === 0 ? dayLegs.find((l) => l.leg.kind === "from-arrival" && !l.leg.toStopId) : undefined;
   let travelMin = 0;
   let hasPendingTravel = false;
 
@@ -525,6 +527,11 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
   };
 
   let eveningVisitEnd: number | null = null;
+  // The first day starts with the journey out of the arrival city when that journey is not already tied to a stop.
+  if (arrivalLeg) {
+    pushTravel(arrivalLeg);
+    if (isIntercity(arrivalLeg)) pushLuggage();
+  }
   // Evening experiences (shows, sunsets, desert trips) close the day, whatever order they were saved in.
   const isEvening = (s: TripStop) => place(s.placeSlug)?.bestTime === "evening" && !s.reservation?.time && !s.startTime;
   const stopsInOrder = [...day.stops.filter((s) => !isEvening(s)), ...day.stops.filter(isEvening)];
@@ -719,6 +726,8 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
   const eveningTravel = eveningLeg?.route?.durationMin ?? null;
   const travelFirst = Boolean(eveningLeg && (changingBase || eveningTravel === null || eveningTravel >= 45));
   if (eveningLeg && travelFirst) pushTravel(eveningLeg);
+  // Leaving the trip: the journey to the departure point comes after the day's activities, before any dinner.
+  if (departureLeg) pushTravel(departureLeg);
   const pushCheckin = () => {
     if (!tonight || !changingBase) return;
     items.push({
@@ -729,10 +738,13 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
       section: sectionFor(cursor),
       staySlug: tonight.slug,
       stayName: nameOf(tonight.slug),
+      // On an arrival day with no arrival time and nothing planned, the position is a default, not a booked time.
+      untimed: role === "arrival" && instructions.arrival === undefined && day.stops.length === 0 && !arrivalLeg && !dayLegs.some((l) => l.leg.kind === "from-arrival"),
     });
     cursor += CHECKIN_MIN;
   };
-  if (travelFirst) pushCheckin();
+  // Check in before dinner whenever the night is in a new base, even without a travel leg into it.
+  pushCheckin();
 
   const dinner = mealItem("dinner");
   // No default dinner once the traveller has left, or after an evening trip that ends late (desert camps serve dinner).
@@ -771,7 +783,6 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
     if (dinnerFixed !== null || start <= LATEST_DINNER) cursor = Math.max(cursor, start + length);
   }
   if (eveningLeg && !travelFirst) pushTravel(eveningLeg);
-  if (!travelFirst) pushCheckin();
 
   // Chronological, with each travel row kept directly before the visit it leads to.
   const visitStart = new Map(items.flatMap((i) => (i.type === "visit" ? [[i.stop.id, i.start] as const] : [])));
@@ -799,7 +810,7 @@ export function buildDayTimeline({ trip, dayIndex, place, legs, stays, date = nu
 
   const visits = items.filter((i): i is Visit => i.type === "visit" && !i.includedIn && !i.unscheduled);
   const transferItem = changingBase
-    ? items.find((i): i is Extract<TimelineItem, { type: "travel" }> => i.type === "travel" && i.intercity && (i.kind === "from-stay" || i.kind === "to-stay"))
+    ? items.find((i): i is Extract<TimelineItem, { type: "travel" }> => i.type === "travel" && i.intercity && (i.kind === "from-stay" || i.kind === "to-stay" || i.kind === "from-arrival"))
     : undefined;
   const transfer = transferItem ? { legKey: transferItem.legKey, minutes: transferItem.durationMin, arrivesAt: transferItem.end } : null;
   if (transferItem && transferItem.kind === "to-stay" && transferItem.end > 22 * 60) {

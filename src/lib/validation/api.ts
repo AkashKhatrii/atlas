@@ -54,6 +54,7 @@ export const draftRequestSchema = z.object({
   firstVisit: z.boolean().optional(),
   party: z.enum(["solo", "couple", "family", "friends"]).optional(),
   name: z.string().trim().max(80).optional(),
+  originPlace: z.string().trim().max(80).nullish(),
   arrivalPlace: z.string().trim().max(80).nullish(),
   departurePlace: z.string().trim().max(80).nullish(),
   arrivalTime: z
@@ -68,6 +69,8 @@ export const draftRequestSchema = z.object({
   stayStyle: z.enum(["one-base", "few-bases", "flexible"]).optional(),
   walkingTolerance: z.enum(["low", "moderate", "high"]).optional(),
   maxTravelMin: z.number().int().min(30).max(360).nullish(),
+  aiEngine: z.enum(["deepseek", "anthropic"]).optional(),
+  aiModel: z.string().trim().min(1).max(80).optional(),
   earlyStarts: z.boolean().optional(),
   budget: z.enum(["budget", "moderate", "comfortable", "luxury"]).nullish(),
   instructions: z.string().trim().max(1500).optional(),
@@ -77,5 +80,5 @@ export const draftRequestSchema = z.object({
 export const budgetRequestSchema = z.object({
   trip: tripSchema,
   currency: z.enum(CURRENCIES).default("CHF"),
-  style: z.enum(["budget", "mid", "premium"]).default("mid"),
+  style: z.enum(["budget", "mid", "comfortable", "premium"]).default("mid"),
 });

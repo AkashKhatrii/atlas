@@ -1,9 +1,9 @@
 import type { AiPlanMeta, SourceRef, Trip } from "@/features/itineraries/types";
 import type { PlanIssue } from "@/features/planning/assessment";
 import type { InterpretedRequest, QualityReport, TripRequest } from "@/features/planning/types";
-import type { LlmUsage } from "../llm";
+import type { LiveAiEngine, LlmUsage } from "../llm";
 
-export type AiStage = "intent" | "research" | "route" | "days" | "validate" | "review";
+export type AiStage = "intent" | "research" | "route" | "days" | "validate" | "rate" | "review";
 
 export const AI_STAGE_LABELS: Record<AiStage, string> = {
   intent: "Understanding your travel preferences",
@@ -11,6 +11,7 @@ export const AI_STAGE_LABELS: Record<AiStage, string> = {
   route: "Designing your route and overnight stays",
   days: "Building your daily itinerary",
   validate: "Checking travel times and opening hours",
+  rate: "Rating the trip",
   review: "Reviewing and refining your trip",
 };
 
@@ -19,10 +20,16 @@ export interface AiProgressEvent {
   status: "running" | "done";
   label: string;
   detail?: string;
+  /** One line for the traveller's planning log. */
+  log?: string;
 }
 
 export interface AiPlanInput extends TripRequest {
   instructions?: string;
+  /** Optional provider override selected in the UI ("deepseek" or "anthropic"). */
+  aiEngine?: LiveAiEngine;
+  /** Optional planning model from that provider's fixed list. */
+  aiModel?: string;
 }
 
 export interface TripProfile {
@@ -52,6 +59,10 @@ export interface CatalogueCandidate {
   openingHours?: string;
   weeklyClosures?: string[];
   priority?: number;
+  /** Destinations only: the airport with scheduled flights a traveller would use, e.g. "DAD Da Nang International Airport, 23 km". */
+  airport?: string;
+  /** Usually done as an overnight trip that includes the night's accommodation, e.g. an overnight cruise. */
+  overnight?: boolean;
   summary: string;
 }
 

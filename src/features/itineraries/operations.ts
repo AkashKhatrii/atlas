@@ -288,7 +288,7 @@ export function tripSlugs(trip: Trip): string[] {
 
 /** Every place the trip refers to: stops and chosen stays. */
 export function tripPlaceSlugs(trip: Trip): string[] {
-  return [...new Set([...tripSlugs(trip), ...trip.days.flatMap((d) => (d.stay ? [d.stay] : []))])];
+  return [...new Set([...tripSlugs(trip), ...trip.days.flatMap((d) => (d.stay ? [d.stay] : [])), ...(trip.arrivalSlug ? [trip.arrivalSlug] : []), ...(trip.departureSlug ? [trip.departureSlug] : [])])];
 }
 
 export function containsPlace(trip: Trip, slug: string) {
@@ -325,18 +325,30 @@ export function deriveLegs(trip: Trip, stays?: (NightStay | null)[]): TripLeg[] 
       date: dayDate(trip, dayIndex),
     });
   };
+  if (trip.arrivalSlug) prev = trip.arrivalSlug;
   trip.days.forEach((day, dayIndex) => {
     day.stops.forEach((stop, i) => {
-      if (prev && prev !== stop.placeSlug) push(stop.placeSlug, dayIndex, i === 0 && atStay ? "from-stay" : "stop", stop.id);
+      if (prev && prev !== stop.placeSlug) {
+        const kind: LegKind = dayIndex === 0 && prev === trip.arrivalSlug && i === 0 ? "from-arrival" : i === 0 && atStay ? "from-stay" : "stop";
+        push(stop.placeSlug, dayIndex, kind, stop.id);
+      }
       prev = stop.placeSlug;
       atStay = false;
     });
     const stay = stays?.[dayIndex];
     if (!stay) return;
-    if (prev && prev !== stay.slug) push(stay.slug, dayIndex, "to-stay");
+    if (prev && prev !== stay.slug) {
+      const kind: LegKind = dayIndex === 0 && day.stops.length === 0 && prev === trip.arrivalSlug ? "from-arrival" : "to-stay";
+      push(stay.slug, dayIndex, kind);
+    }
     prev = stay.slug;
     atStay = true;
   });
+  // The last day ends by travelling to where the traveller leaves from.
+  const lastDay = trip.days.length - 1;
+  if (trip.departureSlug && prev && prev !== trip.departureSlug && lastDay >= 0) {
+    push(trip.departureSlug, lastDay, "to-departure");
+  }
   return legs;
 }
 

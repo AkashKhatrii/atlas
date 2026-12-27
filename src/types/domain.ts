@@ -27,7 +27,7 @@ export type Exclusion = (typeof EXCLUSIONS)[number];
 export type PlaceKind = "destination" | "attraction";
 export type SettlementType = "city" | "town" | "village";
 
-export const CURRENCIES = ["CHF", "EUR", "USD", "GBP", "AED"] as const;
+export const CURRENCIES = ["CHF", "EUR", "USD", "GBP", "AED", "INR"] as const;
 export type CurrencyCode = (typeof CURRENCIES)[number];
 
 export interface LngLat {
@@ -98,6 +98,10 @@ export interface DestinationCosts {
   lodgingPerNight: PriceInfo;
   /** Per person per day, casual + one sit-down meal. */
   foodPerDay: PriceInfo;
+  /** Typical daily local transport per person. Absent means use the country baseline. */
+  localTransportPerDay?: PriceInfo;
+  /** Typical daily sightseeing spend per person. Absent means use the country baseline. */
+  sightseeingPerDay?: PriceInfo;
 }
 
 /** One part of a multi-part attraction and how it is entered. */
@@ -154,6 +158,11 @@ export interface Place {
   indoorOutdoor?: "indoor" | "outdoor" | "mixed";
   /** When the experience is at its best, e.g. evening-only shows. Absent means any time. */
   bestTime?: "evening";
+  /**
+   * Usually done as an overnight trip that includes the night's accommodation (an overnight cruise, a desert
+   * camp). It spans the afternoon of one day and the morning of the next, from its parent base.
+   */
+  overnightExperience?: boolean;
   costCategory?: "free" | "paid" | "unknown";
   nearbySlugs?: string[];
   /**
@@ -169,6 +178,8 @@ export interface Place {
   sameAs?: string;
   /** Entry needs a timed reservation booked in advance. */
   timedEntry?: boolean;
+  /** How a recorded admission is charged. Absent means per person. */
+  admissionUnit?: "person" | "vehicle" | "booking";
   /** Parts with their own entry rules, e.g. a cathedral's dome, bell tower and baptistery. */
   components?: PlaceComponent[];
   /** ISO date before which the place should not be auto-scheduled. */

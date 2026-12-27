@@ -152,7 +152,7 @@ test.describe("first delivery acceptance flow", () => {
     // Budget keeps estimates separate from verified prices
     await page.getByRole("radio", { name: "Budget" }).click();
     await expect(page.getByText("Estimated trip cost")).toBeVisible();
-    await expect(page.getByText("Verified", { exact: true })).toBeVisible();
+    await expect(page.getByText("Known", { exact: true })).toBeVisible();
     await expect(page.getByText("Estimated", { exact: true })).toBeVisible();
 
     // Three travellers sharing one room: lodging is priced for the rooms booked

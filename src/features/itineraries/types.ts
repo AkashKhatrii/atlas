@@ -46,6 +46,31 @@ export interface AiPlanMeta {
     estimatedCostUsd?: number;
   };
   rationale?: PlanRationale;
+  /** Other-model rating recorded when the AI plan was generated. */
+  rating?: {
+    score?: number;
+    reason?: string;
+    weakPart?: "route" | "days";
+    engine?: string;
+    model?: string;
+    attempts: number;
+    skipped: boolean;
+    missing?: string[];
+    feedback?: string;
+    log?: {
+      attempt: number;
+      checklistScore: number;
+      checklistStatus: string;
+      ratingScore?: number;
+      ratingSkipped: boolean;
+      reason?: string;
+      missing: string[];
+      feedback?: string;
+      weakPart?: "route" | "days";
+      retry?: "route" | "days";
+      kept: boolean;
+    }[];
+  };
 }
 
 export const VALIDATION_STATUSES = ["ready", "ready-with-warnings", "needs-attention", "incomplete"] as const;
@@ -164,6 +189,25 @@ export interface Expense {
   date?: string;
 }
 
+export type BudgetTier = "budget" | "comfortable" | "premium";
+
+/** Per-trip budget choices. Unset fields fall back to the trip itself (rooms, travel mode) or the comfortable tier. */
+export interface TripBudgetPrefs {
+  tier?: BudgetTier;
+  /** Hotel tier when it differs from the overall budget tier. */
+  hotelTier?: BudgetTier;
+  foodTier?: BudgetTier;
+  transportTier?: BudgetTier;
+  /** Stop ids the traveller marked optional. They are priced separately and left out of the mandatory total. */
+  optionalStopIds?: string[];
+  /** User-chosen contingency, as a percent of the known-plus-estimated mandatory total. Unset means no contingency is added. */
+  contingencyPercent?: number;
+  /** Hotel breakfast is included. Recorded, but the daily food figure is not reduced without a published breakfast price. */
+  breakfastIncluded?: boolean;
+  /** Traveller-entered nightly room prices, keyed by night index. These replace reference and live quotes. */
+  hotelNightly?: Record<string, { amount: number; currency: CurrencyCode; hotelName?: string }>;
+}
+
 export interface Trip {
   id: string;
   name: string;
@@ -172,9 +216,14 @@ export interface Trip {
   travelers: number;
   /** Hotel rooms to book each night; unset means one room per two travellers. */
   rooms?: number;
+  budget?: TripBudgetPrefs;
   defaultMode: TravelMode;
   /** Per-leg overrides keyed by `legKey(from, to)`. */
   legModes: Record<string, TravelMode>;
+  /** Where the traveller arrives; shown as an untimed arrival transfer when Day 1 starts in a different town. */
+  arrivalSlug?: string;
+  /** Where the traveller leaves from; the last day ends with the journey there. Unset means no departure leg. */
+  departureSlug?: string;
   days: TripDay[];
   expenses: Expense[];
   notes?: string;
@@ -201,7 +250,7 @@ export interface Trip {
  * `stop`: between two stops. `from-stay`: the morning leg from the night's stay to the day's first stop.
  * `to-stay`: the evening leg from the day's last stop to where the night is spent.
  */
-export type LegKind = "stop" | "from-stay" | "to-stay";
+export type LegKind = "stop" | "from-stay" | "to-stay" | "from-arrival" | "to-departure";
 
 export interface TripLeg {
   key: string;

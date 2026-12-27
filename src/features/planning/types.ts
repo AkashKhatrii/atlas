@@ -26,6 +26,7 @@ export interface TripRequest {
   firstVisit?: boolean;
   party?: "solo" | "couple" | "family" | "friends";
   name?: string;
+  originPlace?: string | null;
   arrivalPlace?: string | null;
   departurePlace?: string | null;
   arrivalTime?: string | null;

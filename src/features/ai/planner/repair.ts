@@ -1,7 +1,7 @@
 import type { PlanIssue } from "@/features/planning/assessment";
 import { collapseNested, groupRelated, relationBetween, requestedRepeats } from "@/features/planning/experiences";
 import { MOVE_DAY_MIN_TRAVEL, visitBudget } from "@/features/planning/days";
-import { isMajorExcursion, visitHours } from "@/features/planning/metadata";
+import { isMajorExcursion, isWeatherSensitive, visitHours } from "@/features/planning/metadata";
 import { dayDate, orderStops, scheduleDay } from "@/features/planning/schedule";
 import { maxSharedTravelMin } from "@/features/planning/travel";
 import type { InterpretedRequest, TravelLookup } from "@/features/planning/types";
@@ -27,6 +27,29 @@ export function matchesExclusion(place: Place, exclusions: readonly string[]): b
   return lower.some((ex) => ex.length >= 4 && (slug.includes(ex) || name.includes(ex)));
 }
 
+/**
+ * When the arrival time is unknown, the first night stays in the arrival city.
+ * A known arrival time, or a one-day trip, leaves the route unchanged.
+ */
+export function keepArrivalNight(
+  route: ProposedRoute,
+  request: { days: number; arrivalHour: number | null; arrivalSlug?: string | null },
+): ProposedRoute {
+  if (request.days <= 1 || request.arrivalHour !== null || !request.arrivalSlug) return route;
+  const bases = route.bases.map((base) => ({ ...base }));
+  if (bases[0]?.baseSlug === request.arrivalSlug && bases[0].nights >= 1) return route;
+  const donor = bases.reduce((best, base, index) => (base.nights > bases[best].nights ? index : best), 0);
+  if (!bases[donor] || bases[donor].nights < 1) return route;
+  bases[donor].nights -= 1;
+  return {
+    ...route,
+    bases: [
+      { baseSlug: request.arrivalSlug, nights: 1, regionName: request.arrivalSlug, why: "First night in the arrival city." },
+      ...bases.filter((base) => base.nights > 0),
+    ],
+  };
+}
+
 /** Where each night is spent, expanded from the route's bases. Null when the route can't be used. */
 export function nightsFromRoute(route: ProposedRoute, days: number, bySlug: ReadonlyMap<string, Place>): string[] | null {
   const nights = days - 1;
@@ -50,7 +73,7 @@ export interface SkeletonDay {
   role: "arrival" | "transfer" | "full" | "departure" | "single";
   wakeIn: string | null;
   sleepIn: string | null;
-  /** The intercity journey on a transfer day, from ATLAS's transport model. */
+  /** The intercity journey on a transfer, arrival or departure day, from ATLAS's transport model. */
   journey?: { from: string; to: string; mode: TransportMode; modeLabel: string; doorToDoorMin: number; onboardMin: number; basis: string };
 }
 
@@ -65,7 +88,9 @@ export function planSkeleton(route: ProposedRoute, request: InterpretedRequest, 
     const role: SkeletonDay["role"] =
       request.days === 1 ? "single" : i === 0 ? "arrival" : i === request.days - 1 ? "departure" : wakeIn && sleepIn && wakeIn !== sleepIn ? "transfer" : "full";
     const day: SkeletonDay = { dayIndex: i, date, weekday: date ? weekdayName(date) : null, role, wakeIn, sleepIn };
-    const [from, to] = [wakeIn && bySlug.get(wakeIn), sleepIn && bySlug.get(sleepIn)];
+    // Arrival and departure days carry their journey too, so the AI plans around it.
+    const from = i === 0 ? request.arrival : wakeIn && bySlug.get(wakeIn);
+    const to = i === request.days - 1 ? request.departure : sleepIn && bySlug.get(sleepIn);
     if (from && to && from.slug !== to.slug) {
       const estimate = travel(from, to, request.mode);
       const journey = estimate.journey;
@@ -127,7 +152,8 @@ export function repairProposedDays(args: {
   }
   const baseOf = (i: number) => bySlug.get(i < n - 1 ? nights[i] : (nights.at(-1) ?? proposedFor(i)?.baseSlug ?? fallback.slug)) ?? fallback;
   const stayOf = (i: number) => (i < n - 1 ? bySlug.get(nights[i])! : null);
-  const startOf = (i: number) => (i > 0 ? bySlug.get(nights[i - 1])! : baseOf(i));
+  const startOf = (i: number) => (i > 0 ? bySlug.get(nights[i - 1])! : (request.arrival ?? baseOf(i)));
+  const returnOf = (i: number) => stayOf(i) ?? (i === n - 1 ? request.departure : null);
   const inboundOf = (i: number) => (startOf(i).slug !== baseOf(i).slug ? travel(startOf(i), baseOf(i), request.mode).durationMin : 0);
   const isTransfer = (i: number) => inboundOf(i) > maxSharedTravelMin(request.pace);
 
@@ -183,7 +209,7 @@ export function repairProposedDays(args: {
 
   // 4. Days that must stay light, and days that must fit.
   const feasible = (i: number, day: Slot[]) =>
-    scheduleDay(order(i, day).map((s) => s.place), baseOf(i), stayOf(i), request, travel, i, inboundOf(i));
+    scheduleDay(order(i, day).map((s) => s.place), baseOf(i), returnOf(i), request, travel, i, inboundOf(i));
   const order = (i: number, day: Slot[]) => {
     const ordered = orderStops(day.map((s) => s.place), baseOf(i), travel, request.mode, dayDate(request, i));
     const grouped = groupRelated(ordered, (p) => p);
@@ -194,10 +220,13 @@ export function repairProposedDays(args: {
 
   // Attractions usually visited together (one site, one ticket) move as a group when they can.
   const partnersOf = (day: Slot[], slot: Slot) => day.filter((s) => s !== slot && ["complex", "combined"].includes(relationBetween(s.place, slot.place) ?? ""));
+  const unknownArrival = (j: number) => j === 0 && n > 1 && request.arrivalHour === null;
+  // A major excursion owns its day: it never joins another one, or an arrival day without a landing time.
+  const takesMajor = (j: number) => !unknownArrival(j) && !slots[j].some((s) => isMajorExcursion(s.place));
   const relocate = (from: number, slot: Slot, reason: string): boolean => {
     const candidates = slots
       .map((_, j) => j)
-      .filter((j) => j !== from && baseOf(j).slug === baseOf(from).slug && !lightDay(j))
+      .filter((j) => j !== from && baseOf(j).slug === baseOf(from).slug && !lightDay(j) && (!isMajorExcursion(slot.place) || takesMajor(j)))
       .sort((a, b) => slots[a].length - slots[b].length || Math.abs(a - from) - Math.abs(b - from));
     const partners = partnersOf(slots[from], slot);
     for (const group of partners.length ? [[slot, ...partners], [slot]] : [[slot]]) {
@@ -229,6 +258,19 @@ export function repairProposedDays(args: {
   }
 
   for (let i = 0; i < n; i++) {
+    const majors = slots[i].filter((s) => isMajorExcursion(s.place));
+    const surplus = unknownArrival(i)
+      ? majors
+      : majors.sort((a, b) => Number(named(b)) - Number(named(a)) || a.place.editorialPriority - b.place.editorialPriority).slice(1);
+    const reason = unknownArrival(i) ? "your arrival time is unknown, so the arrival day stays light" : "a major excursion needs a day of its own";
+    for (const slot of surplus) {
+      if (relocate(i, slot, reason) || named(slot)) continue;
+      slots[i] = slots[i].filter((s) => s !== slot);
+      changes.push(`${label(i)}: removed ${slot.place.name}; ${reason}, and no other day at ${baseOf(i).name} has room.`);
+    }
+  }
+
+  for (let i = 0; i < n; i++) {
     const inbound = inboundOf(i);
     const budget = visitBudget(request, i, inbound) ?? Infinity;
     for (let guard = 0; guard < 8; guard++) {
@@ -256,7 +298,31 @@ export function repairProposedDays(args: {
     }
   }
 
-  // 5. Final ordering and the repaired days.
+  // 5. Weather backups, final ordering and the repaired days.
+  const planned = new Set(slots.flat().map((s) => s.place.slug));
+  const weatherBound = (s: Slot) => isMajorExcursion(s.place) && isWeatherSensitive(s.place);
+  const weatherTip = (i: number, slot: Slot): string | undefined => {
+    if (!weatherBound(slot)) return undefined;
+    const swap = slots
+      .map((_, j) => j)
+      .find((j) => j !== i && baseOf(j).slug === baseOf(i).slug && !lightDay(j) && !unknownArrival(j) && !slots[j].some(weatherBound));
+    const indoor = places
+      .filter((p) => p.kind === "attraction" && p.parentSlug === baseOf(i).slug && !isWeatherSensitive(p) && !planned.has(p.slug) && !matchesExclusion(p, exclusions))
+      .sort((a, b) => a.editorialPriority - b.editorialPriority || (b.popularity ?? 0) - (a.popularity ?? 0))[0];
+    const parts = [
+      swap !== undefined
+        ? `Weather-dependent: check the forecast and webcams the evening before; if ${label(swap)} looks clearer, swap the two days.`
+        : "Weather-dependent: check the forecast and webcams the evening before; views can be lost in cloud.",
+      indoor ? `Bad-weather alternative: ${indoor.name}.` : "",
+    ];
+    return parts.filter(Boolean).join(" ");
+  };
+  const withWeather = (i: number, slot: Slot): ProposedDayStop => {
+    const tip = weatherTip(i, slot);
+    if (!tip || slot.stop.tip?.includes("Weather-dependent")) return slot.stop;
+    return { ...slot.stop, tip: [slot.stop.tip, tip].filter(Boolean).join(" ") };
+  };
+
   const days: ProposedDay[] = slots.map((day, i) => {
     const proposed = proposedFor(i);
     const ordered = order(i, day);
@@ -270,7 +336,7 @@ export function repairProposedDays(args: {
       // An AI summary that names places no longer on the day would mislead.
       summary: touched || !proposed?.summary ? `${baseOf(i).name}: ${ordered.map((s) => s.place.name).join(", ") || "free day"}.` : proposed.summary,
       diningNote: proposed?.diningNote,
-      stops: ordered.map((s) => s.stop),
+      stops: ordered.map((s) => withWeather(i, s)),
     };
   });
   return { days, changes, issues };

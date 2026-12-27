@@ -115,7 +115,7 @@ describe("route-first itinerary planning", () => {
     expect(plan.trip.days.at(-1)!.stops.length).toBeLessThanOrEqual(2);
   });
 
-  it("can place Lucerne, the Bernese Oberland and Zermatt on an eight-day public-transport trip", () => {
+  it("can place Lucerne and the Bernese Oberland on an eight-day public-transport trip that returns to Zurich", () => {
     const plan = planTrip(
       {
         countries: ["CH"],
@@ -137,10 +137,9 @@ describe("route-first itinerary planning", () => {
     expect(stays[0]).toBe("zurich");
     expect(stays).toContain("lucerne");
     expect(stays.some((slug) => ["interlaken", "lauterbrunnen", "grindelwald", "wengen", "murren"].includes(slug))).toBe(true);
-    expect(stays).toContain("zermatt");
+    expect(stays.at(-1)).toBe("zurich");
     expect(stays.indexOf("lucerne")).toBeLessThan(stays.findIndex((slug) => ["interlaken", "lauterbrunnen", "grindelwald"].includes(slug)));
     expect(visited).toContain("jungfraujoch");
-    expect(visited).toContain("gornergrat");
     expect(plan.quality.backtracking).toBe(0);
     expect(plan.quality.rushedDays).toBe(0);
     expect(plan.quality.transportConfidence).toBe("estimate");

@@ -78,8 +78,9 @@ const STAY_EVENT = {
 
 export function StayEventRow({ item }: { item: Extract<TimelineItem, { type: "checkin" | "checkout" | "luggage" }> }) {
   const { icon: Icon, label, hint } = STAY_EVENT[item.type];
+  const untimed = "untimed" in item && item.untimed;
   return (
-    <Rail start={item.start}>
+    <Rail start={untimed ? undefined : item.start}>
       <div className="flex items-center gap-2 rounded-lg border border-dashed border-line px-2.5 py-1.5 text-[12px] text-muted">
         <Icon className="size-3.5 text-forest" />
         <span>

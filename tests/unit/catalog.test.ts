@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COUNTRY_COSTS } from "@/data/catalog/country-costs";
+import { CITY_COSTS, COUNTRY_COSTS } from "@/data/catalog/country-costs";
 import { catalogs } from "@/data/catalog";
 import generatedCountries from "@/data/generated/countries.generated.json";
 import generatedPlaces from "@/data/generated/places.generated.json";
@@ -46,8 +46,8 @@ describe("curated catalogue", () => {
     expect(priced).toEqual([]);
   });
 
-  it("cites a published source URL and date for every country cost baseline", () => {
-    for (const [code, baseline] of Object.entries(COUNTRY_COSTS)) {
+  it("cites a published source URL and date for every country and city cost baseline", () => {
+    for (const [code, baseline] of [...Object.entries(COUNTRY_COSTS), ...Object.entries(CITY_COSTS)]) {
       expect(baseline.lodging, `${code} lodging`).toBeGreaterThan(0);
       expect(baseline.food, `${code} food`).toBeGreaterThan(0);
       expect(baseline.source.length, `${code} source`).toBeGreaterThan(0);

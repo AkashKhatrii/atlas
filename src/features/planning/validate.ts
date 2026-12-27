@@ -1,9 +1,10 @@
 import { hoursOn, weekdayName } from "@/lib/opening-hours";
 import { dedupeIssues, scoreWithIssues, sortIssues, validationStatus, type PlanIssue } from "./assessment";
 import { findExperienceIssues } from "./experiences";
-import { MOVE_DAY_MIN_TRAVEL, noSightseeingDay, visitBudget } from "./days";
+import { dayCapacity, MOVE_DAY_MIN_TRAVEL, noSightseeingDay, visitBudget } from "./days";
 import { deservesOvernight, isAlpine, isFullDay, isMajorExcursion, seasonBand } from "./metadata";
 import { isLocalHop, parentBase } from "./relationships";
+import { assessRoute } from "./route-quality";
 import { dayDate, scheduleDay } from "./schedule";
 import { maxSharedTravelMin, maxTransferDayMin, weakestVerification } from "./travel";
 import type { DayPlan, InterpretedRequest, QualityReport, TravelLookup } from "./types";
@@ -31,8 +32,11 @@ export function validatePlan(
   const totalTravelMin = days.reduce((sum, d) => sum + d.travelMin, 0);
   let backtracking = 0;
   const seenRegions: string[] = [];
+  // Ending where the trip began (a round trip to the departure city) is not backtracking.
+  const returnStart = days.length - [...days].reverse().findIndex((d) => d.base.slug !== request.departure?.slug);
   for (const day of days) {
-    if (seenRegions.includes(day.regionName) && seenRegions.at(-1) !== day.regionName) backtracking++;
+    const homeward = request.departure && day.dayIndex >= returnStart;
+    if (!homeward && seenRegions.includes(day.regionName) && seenRegions.at(-1) !== day.regionName) backtracking++;
     if (seenRegions.at(-1) !== day.regionName) seenRegions.push(day.regionName);
   }
   if (backtracking) issues.push({ severity: "medium", code: "backtracking", message: "The route returns to a region it already left." });
@@ -52,7 +56,8 @@ export function validatePlan(
 
   for (const day of days) {
     const label = `Day ${day.dayIndex + 1}`;
-    const inbound = day.dayIndex > 0 && day.start.slug !== day.base.slug ? travel(day.start, day.base, request.mode) : null;
+    const arrivingFrom = day.dayIndex === 0 ? request.arrival : day.start;
+    const inbound = arrivingFrom && arrivingFrom.slug !== day.base.slug ? travel(arrivingFrom, day.base, request.mode) : null;
     const transferDay = Boolean(inbound && inbound.durationMin > maxSharedTravelMin(request.pace));
     const transferOnly = day.travelMin > 150 && day.stops.every((stop) => stop.slug === day.base.slug || stop.kind === "destination");
     const practicalLastDay = day.dayIndex === lastIndex && day.stops.some((stop) => stop.slug === day.base.slug || stop.parentSlug === day.base.slug);
@@ -71,17 +76,30 @@ export function validatePlan(
       });
     }
     const heavyLimit = request.pace === "relaxed" ? 150 : 210;
+    const heavyStops = day.stops.filter((stop) => isMajorExcursion(stop) || (isFullDay(stop) && stop.kind === "attraction"));
+    // A mountain railway or similar day trip is mostly the journey up and back; that is the excursion itself.
+    const excursionDay = !transferDay && heavyStops.length === 1 && day.stops.length <= 2 && day.travelMin <= heavyLimit + 120;
     if (day.travelMin > heavyLimit) {
       warnings.push(`${label} contains a lot of estimated travel for a ${request.pace} itinerary.`);
       issues.push({
-        severity: transferDay && day.visitHours <= 3 ? "medium" : "high",
+        severity: excursionDay ? "low" : transferDay && day.visitHours <= 3 ? "medium" : "high",
         code: "heavy-travel",
         dayIndex: day.dayIndex,
-        message: `${label} has about ${day.travelMin} min of travel${transferDay ? " (a transfer day)" : ""}, a lot for a ${request.pace} itinerary.`,
+        message: excursionDay
+          ? `${label} is a full excursion day: about ${day.travelMin} min of the day is the journey to and from ${heavyStops[0].name}.`
+          : `${label} has about ${day.travelMin} min of travel${transferDay ? " (a transfer day)" : ""}, a lot for a ${request.pace} itinerary.`,
       });
     }
     if (day.travelMin > 360 && day.visitHours > 3) warnings.push(`${label} combines a long transfer with too much sightseeing.`);
-    const heavyStops = day.stops.filter((stop) => isMajorExcursion(stop) || (isFullDay(stop) && stop.kind === "attraction"));
+    if (day.dayIndex === 0 && days.length > 1 && heavyStops.length && request.arrivalHour === null) {
+      issues.push({
+        severity: "high",
+        code: "arrival-day-excursion",
+        dayIndex: 0,
+        slug: heavyStops[0].slug,
+        message: `${label} is the arrival day, but ${heavyStops[0].name} takes most of a day and no arrival time is set.`,
+      });
+    }
     if (transferDay && heavyStops.length) {
       issues.push({
         severity: "high",
@@ -114,6 +132,17 @@ export function validatePlan(
         code: "rushed-day",
         dayIndex: day.dayIndex,
         message: `${label} ${why}, but plans ${day.visitHours} h of sightseeing; about ${budget} h fits comfortably.`,
+      });
+    }
+    // Full days are limited by the pace, with time for meals and breaks, not just by what the clock allows.
+    const comfortable = dayCapacity(request, day.dayIndex) + 1;
+    if (budget === null && day.visitHours > comfortable) {
+      rushedDays++;
+      issues.push({
+        severity: "medium",
+        code: "overloaded-day",
+        dayIndex: day.dayIndex,
+        message: `${label} plans about ${day.visitHours} h of sightseeing; about ${Math.floor(comfortable)} h leaves room for meals and breaks at a ${request.pace} pace.`,
       });
     }
 
@@ -203,12 +232,18 @@ export function validatePlan(
     }
   }
 
+  const route = assessRoute(days.map((d) => d.stay ?? d.base), request, travel);
+  issues.push(...route.issues);
+  for (const issue of route.issues) warnings.push(issue.message);
+  const routeBurden = Math.max(0, route.totalMin - route.budgetMin) / 10;
+
   const uniqueWarnings = [...new Set(warnings)];
   const interestCoverage = request.interests.length ? interestsHit.size / request.interests.length : 1;
   const diversity = Math.min(1, categories.size / 4);
   const regionsVisited = new Set(days.map((day) => day.regionName)).size;
   const flagships = days.flatMap((day) => day.stops).filter((stop) => stop.editorialPriority === 1 && stop.kind === "attraction").length;
-  const coverage = Math.min(12, regionsVisited * 3 + Math.min(flagships, 3) * 2 + Math.round(diversity * 4));
+  // Coverage saturates quickly: more regions or more sights don't make a better trip on their own.
+  const coverage = Math.min(12, Math.min(regionsVisited, 3) * 2 + Math.min(flagships, 3) * 2 + Math.round(diversity * 4));
   const confidence = weakestVerification(hops);
   const transportConfidence = hops.some((hop) => hop.verification !== confidence) ? "mixed" : confidence;
   const planScore = Math.max(
@@ -227,6 +262,7 @@ export function validatePlan(
           seasonalWarnings * 3 -
           distantParentVisits * 7 -
           departurePenalty -
+          routeBurden -
           Math.max(0, totalTravelMin - days.length * 110) / 25 -
           (1 - interestCoverage) * 16,
       ),

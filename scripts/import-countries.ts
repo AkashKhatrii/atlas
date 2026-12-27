@@ -17,7 +17,7 @@ const SOURCE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/m
 // Natural Earth lists these outside "Europe" but they belong with it.
 const INCLUDE_EXTRA = new Set(["CY", "TR", "GE", "AM", "AZ"]);
 // Curated countries beyond Europe; all of their polygons are kept.
-const INCLUDE_WORLD = new Set(["TH", "AE", "SC", "LK", "MU", "MV"]);
+const INCLUDE_WORLD = new Set(["TH", "AE", "SC", "LK", "MU", "MV", "VN"]);
 // Natural Earth's 1:50m Maldives is a single small piece; the chain runs about 0.7°S to 7.1°N.
 const BBOX_OVERRIDE: Record<string, [number, number, number, number]> = {
   MV: [72.6, -0.7, 73.8, 7.1],
@@ -26,6 +26,8 @@ const BBOX_OVERRIDE: Record<string, [number, number, number, number]> = {
   MU: [57.2, -20.6, 63.6, -19.2],
   // Southern coast (Mirissa, 5.9°N) falls just outside the Natural Earth polygon's extent.
   LK: [79.6, 5.85, 81.95, 9.9],
+  // Natural Earth's northern edge stops short of the Lũng Cú flag tower, near Vietnam's northernmost point (23.39°N).
+  VN: [102.1, 8.5, 109.5, 23.4],
 };
 // Excluded: antimeridian-spanning extent makes it unsuitable for fit-to-country.
 const EXCLUDE = new Set(["RU"]);

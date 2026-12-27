@@ -74,6 +74,13 @@ export const PLACE_RELATIONS: Record<string, Relations> = {
   "dubai-museum": { complex: "al-fahidi" },
   // ── Switzerland ──
   jungfraujoch: { timedEntry: true },
+  // Peaks seen rather than visited: the classic way to experience them is the excursion they face.
+  matterhorn: { partOf: "gornergrat" },
+  eiger: { partOf: "jungfraujoch" },
   "chapel-bridge": { combinedWith: ["lion-monument"] },
   "lion-monument": { combinedWith: ["chapel-bridge"] },
+  // ── Vietnam ──
+  "golden-bridge-vietnam": { partOf: "ba-na-hills" },
+  "notre-dame-cathedral-saigon": { combinedWith: ["saigon-central-post-office"] },
+  "saigon-central-post-office": { combinedWith: ["notre-dame-cathedral-saigon"] },
 };

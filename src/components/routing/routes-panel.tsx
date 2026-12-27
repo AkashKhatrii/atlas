@@ -126,7 +126,7 @@ function LegRow({
           </span>
           <span className="text-[11.5px] text-muted">
             Day {leg.dayIndex + 1}
-            {leg.kind === "from-stay" ? " · from your stay" : leg.kind === "to-stay" ? " · to your stay" : ""} ·{" "}
+            {leg.kind === "from-stay" ? " · from your stay" : leg.kind === "to-stay" ? " · to your stay" : leg.kind === "from-arrival" ? " · from arrival" : leg.kind === "to-departure" ? " · to departure" : ""} ·{" "}
             {MODE_LABELS[route?.mode ?? leg.mode]}
             {route && ` · ${formatDuration(route.durationMin)} · ${formatDistance(route.distanceKm, unit)}`}
           </span>

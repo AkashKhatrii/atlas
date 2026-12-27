@@ -3,6 +3,7 @@ import type { TravelMode } from "@/features/itineraries/types";
 import { isAlpine, needsWaterTransfer } from "@/features/planning/metadata";
 import { haversineKm } from "@/lib/geo";
 import type { Place } from "@/types/domain";
+import { airportFor } from "./airports";
 import type { Journey, JourneySegment, TransportMode } from "./types";
 
 /**
@@ -33,10 +34,10 @@ const URBAN_KM = 5;
  */
 const TRANSIT_KMH: Record<string, number> = {
   CH: 65, AT: 70, NL: 75, BE: 75, DE: 75, FR: 75, IT: 75, ES: 75, GB: 75, PT: 65, CZ: 65,
-  AE: 75, GR: 45, TH: 45, LK: 30, MU: 35, SC: 30, MV: 30,
+  AE: 75, GR: 45, TH: 45, VN: 45, LK: 30, MU: 35, SC: 30, MV: 30,
 };
 const DEFAULT_TRANSIT_KMH = 55;
-const DRIVING_KMH: Record<string, number> = { CH: 55, AT: 60, LK: 30, TH: 55, GR: 50, MU: 40, SC: 30, MV: 30 };
+const DRIVING_KMH: Record<string, number> = { CH: 55, AT: 60, LK: 30, TH: 55, VN: 50, GR: 50, MU: 40, SC: 30, MV: 30 };
 const DEFAULT_DRIVING_KMH = 70;
 /** Countries whose regional public transport between towns is mainly rail; elsewhere it is mainly bus. */
 const RAIL_COUNTRIES = new Set(["CH", "AT", "NL", "BE", "DE", "FR", "IT", "ES", "GB", "PT", "CZ"]);
@@ -366,29 +367,41 @@ function legacyJourney(
     notes.push("Includes extra time for the climb between valley and mountain towns.");
   }
 
-  if (ctx.islandHop) {
+  // Hundreds of kilometres overland or by sea at regional speeds is not a usable plan; fly between the nearest airports.
+  const leg = straight > 350 && mode === "transit" ? flightLeg(from, to) : null;
+  if (leg) {
+    segments.length = 0;
+    primary = "flight";
+    segments.push({ kind: "access", mode: "drive", minutes: leg.accessMin, label: `To ${leg.fromAirport.name} (${leg.fromAirport.iata})` });
+    segments.push({ kind: "wait", mode: "flight", minutes: 90, label: "Check-in, security and boarding" });
+    segments.push({ kind: "onboard", mode: "flight", minutes: leg.flightMin, label: `Flight ${leg.fromAirport.iata} → ${leg.toAirport.iata}`, distanceKm: leg.airKm });
+    segments.push({ kind: "egress", mode: "drive", minutes: leg.egressMin, label: `Baggage and transfer from ${leg.toAirport.iata} to ${to.name}` });
+    transfers = Math.max(transfers, 1);
+    confidence = "low";
+    notes.push(
+      `Assumes a flight from ${leg.fromAirport.name} (${leg.fromAirport.iata}, about ${Math.round(leg.fromKm)} km from ${from.name}) to ${leg.toAirport.name} (${leg.toAirport.iata}, about ${Math.round(leg.toKm)} km from ${to.name}). Airports are from OurAirports; whether this route is flown, and its times, are unverified.`,
+    );
+    if (ctx.islandHop && Math.max(leg.fromKm, leg.toKm) > ISLAND_AIRPORT_KM) {
+      segments.push({ kind: "transfer", mode: "ferry", minutes: 75, label: "Boat connection between the island and the airport" });
+      transfers += 1;
+    }
+  } else if (ctx.islandHop) {
     segments.push({ kind: "onboard", mode: "ferry", minutes: onboard, label: "Ferry, boat or island transfer", distanceKm });
     segments.push({ kind: "transfer", mode: "ferry", minutes: 75, label: "Pier, check-in and connection buffer" });
     transfers += 1;
     confidence = "low";
     notes.push("This hop likely needs a ferry, boat or island transfer. The connection is unverified.");
-  } else if (straight > 350 && mode === "transit") {
-    // A regional-speed extrapolation over hundreds of kilometres is not a usable plan.
-    segments.length = 0;
-    primary = "flight";
-    segments.push({ kind: "access", mode: "local-transit", minutes: 60, label: "To the airport or long-distance station" });
-    segments.push({ kind: "wait", mode: "flight", minutes: 90, label: "Check-in, security and boarding" });
-    segments.push({ kind: "onboard", mode: "flight", minutes: (straight / 750) * 60, label: "Flight or long-distance service", distanceKm });
-    transfers = Math.max(transfers, 1);
-    confidence = "low";
-    notes.push("This is a long-haul transfer. Flight or overnight times are unverified.");
   } else {
     segments.push({ kind: "onboard", mode: primary, minutes: onboard, label: TRANSPORT_LABEL[primary], distanceKm });
     if (straight > 350) {
       const total = segments.reduce((a, s) => a + s.minutes, 0);
       if (total < 240) segments.push({ kind: "wait", mode: primary, minutes: 240 - total, label: "Long-haul buffer" });
       confidence = "low";
-      notes.push("This is a long-haul transfer. Flight or overnight times are unverified.");
+      notes.push(
+        mode === "transit"
+          ? "This is a long-haul overland transfer (no practical flight between nearby airports with scheduled service). Times are unverified."
+          : "This is a long-haul transfer. Times are unverified.",
+      );
     }
   }
   if (ctx.crossBorder) {
@@ -396,7 +409,7 @@ function legacyJourney(
     transfers += 1;
     notes.push("Cross-border travel includes an estimated transfer and waiting buffer.");
   }
-  if (from.countryCode === "TH" && to.countryCode === "TH" && from.region !== to.region && (from.category === "beach" || to.category === "beach" || from.slug.startsWith("ko-") || to.slug.startsWith("ko-"))) {
+  if (!leg && from.countryCode === "TH" && to.countryCode === "TH" && from.region !== to.region && (from.category === "beach" || to.category === "beach" || from.slug.startsWith("ko-") || to.slug.startsWith("ko-"))) {
     segments.push({ kind: "transfer", mode: "mixed", minutes: 90, label: "Road, pier or boat connection" });
     transfers += 1;
     confidence = "low";
@@ -424,6 +437,38 @@ function legacyJourney(
     return assemble(journey.mode, [...journey.segments, { kind: "access", mode: "walk", minutes: 5 - journey.totalMin, label: "Getting going" }], { distanceKm, transfers, confidence, notes });
   }
   return journey;
+}
+
+/** Below this airport-to-airport distance a scheduled flight rarely beats the ground. */
+const MIN_FLIGHT_KM = 250;
+/** Taxi, take-off and landing on top of cruise time. */
+const FLIGHT_TAXI_MIN = 25;
+const AIRPORT_KERB_MIN = 15;
+/** An island whose airport is farther than this is assumed to be reached from a mainland or neighbouring airport by boat. */
+const ISLAND_AIRPORT_KM = 25;
+const BAGGAGE_MIN = 20;
+
+/**
+ * A flight between the airports a traveller would use at each end, or `null` when either end has no
+ * airport within reach, both share one airport, or the airports are too close for a flight to make sense.
+ */
+function flightLeg(from: TransportPlace, to: TransportPlace) {
+  const a = airportFor(from);
+  const b = airportFor(to);
+  if (!a || !b || a.airport.iata === b.airport.iata) return null;
+  const airKm = haversineKm(a.airport.coordinates, b.airport.coordinates);
+  if (airKm < MIN_FLIGHT_KM) return null;
+  const road = (km: number, place: TransportPlace) => movingMinutes(km, "driving", place, place);
+  return {
+    fromAirport: a.airport,
+    toAirport: b.airport,
+    fromKm: a.km,
+    toKm: b.km,
+    airKm,
+    accessMin: road(a.km, from) + AIRPORT_KERB_MIN,
+    flightMin: (airKm / 750) * 60 + FLIGHT_TAXI_MIN,
+    egressMin: BAGGAGE_MIN + road(b.km, to),
+  };
 }
 
 const TRANSPORT_LABEL: Record<TransportMode, string> = {

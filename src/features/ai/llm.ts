@@ -1,6 +1,7 @@
 import "server-only";
 import { serverEnv } from "@/config/server-env";
 import { assistantEngine } from "./engine";
+import { bestPlanningModel, planningModelsFor, type PlanningModel } from "./planning-models";
 
 export type LiveAiEngine = "anthropic" | "openai" | "deepseek";
 
@@ -31,20 +32,62 @@ export function estimateCostUsd(engine: LiveAiEngine, inputTokens: number, outpu
   return Number((((inputTokens * r.input + outputTokens * r.output) / 1_000_000)).toFixed(5));
 }
 
+function modelFor(engine: LiveAiEngine): string {
+  return engine === "anthropic" ? serverEnv.anthropicModel : engine === "openai" ? serverEnv.openaiModel : serverEnv.deepseekModel;
+}
+
+function keyFor(engine: LiveAiEngine): string {
+  return engine === "anthropic" ? serverEnv.anthropicKey : engine === "openai" ? serverEnv.openaiKey : serverEnv.deepseekKey;
+}
+
 export function activeLiveEngine(): { engine: LiveAiEngine; model: string } | null {
   const engine = assistantEngine();
   if (engine === "offline") return null;
-  const model =
-    engine === "anthropic" ? serverEnv.anthropicModel : engine === "openai" ? serverEnv.openaiModel : serverEnv.deepseekModel;
-  return { engine, model };
+  return { engine, model: modelFor(engine) };
+}
+
+/**
+ * Resolves the live AI engine for a request. When `preferred` is given, that provider must have an API key
+ * configured (returns `null` if not); otherwise falls back to the server's default active engine.
+ */
+export function resolveLiveEngine(preferred?: LiveAiEngine): { engine: LiveAiEngine; model: string } | null {
+  if (preferred) return keyFor(preferred) ? { engine: preferred, model: modelFor(preferred) } : null;
+  return activeLiveEngine();
+}
+
+/** Providers surfaced in the "Plan with AI" model picker, with configuration status (never keys). */
+export function availableLiveEngines(): {
+  engine: "deepseek" | "anthropic";
+  label: string;
+  model: string;
+  models: PlanningModel[];
+  configured: boolean;
+}[] {
+  return [
+    {
+      engine: "deepseek",
+      label: "DeepSeek",
+      model: bestPlanningModel("deepseek"),
+      models: planningModelsFor("deepseek"),
+      configured: Boolean(serverEnv.deepseekKey),
+    },
+    {
+      engine: "anthropic",
+      label: "Claude",
+      model: bestPlanningModel("anthropic"),
+      models: planningModelsFor("anthropic"),
+      configured: Boolean(serverEnv.anthropicKey),
+    },
+  ];
 }
 
 /**
  * Optional model override for one planner stage. Only DeepSeek has per-stage overrides
  * (DEEPSEEK_ROUTE_MODEL, DEEPSEEK_DAYS_MODEL); other providers always use their single configured model.
  */
-export function deepseekStageModel(stage: "route" | "days"): string | undefined {
-  if (assistantEngine() !== "deepseek") return undefined;
+export function deepseekStageModel(stage: "route" | "days", engine?: LiveAiEngine): string | undefined {
+  const effective = engine ?? assistantEngine();
+  if (effective !== "deepseek") return undefined;
   const model = stage === "route" ? serverEnv.deepseekRouteModel : serverEnv.deepseekDaysModel;
   return model || undefined;
 }
@@ -64,7 +107,11 @@ function extractJsonObject(raw: string): unknown {
     const start = candidate.indexOf("{");
     const end = candidate.lastIndexOf("}");
     if (start !== -1 && end > start) {
-      return JSON.parse(candidate.slice(start, end + 1));
+      try {
+        return JSON.parse(candidate.slice(start, end + 1));
+      } catch {
+        // Fall through to the shared parse error so the caller can retry.
+      }
     }
     throw new AiPlannerError("parse", "The AI model returned a response that could not be parsed as JSON.");
   }
@@ -76,14 +123,21 @@ export interface JsonCompletionRequest {
   maxTokens?: number;
   timeoutMs?: number;
   signal?: AbortSignal;
+  /** Overrides the server's default provider for this call (e.g. "anthropic" or "deepseek"). */
+  engine?: LiveAiEngine;
   /** Overrides the provider's configured model for this call (see `deepseekStageModel`). */
   model?: string;
+  /** Earlier turns of this planning call. The current `user` message is sent after these. */
+  history?: { role: "user" | "assistant"; content: string }[];
+  /** Anthropic Sonnet 5.6 adaptive thinking effort ("low" saves tokens on simple stages; "medium" for route/days). */
+  effort?: "low" | "medium" | "high";
 }
 
 export interface JsonCompletionResult<T> {
   data: T;
   engine: LiveAiEngine;
   model: string;
+  reply: string;
   usage: LlmUsage;
 }
 
@@ -109,18 +163,29 @@ async function callProvider(
         body: JSON.stringify({
           model,
           max_tokens: req.maxTokens ?? 2048,
-          system: req.system,
-          messages: [{ role: "user", content: req.user }],
+          // Ephemeral prompt caching on the system prompt cuts repeat/refinement input costs.
+          system: [{ type: "text", text: req.system, cache_control: { type: "ephemeral" } }],
+          ...(req.effort ? { output_config: { effort: req.effort } } : {}),
+          messages: [...(req.history ?? []), { role: "user", content: req.user }],
         }),
         signal,
       });
       if (!res.ok) throw new AiPlannerError("provider", `Anthropic returned HTTP ${res.status}.`);
       const json = (await res.json()) as {
         content?: { type: string; text?: string }[];
-        usage?: { input_tokens?: number; output_tokens?: number };
+        usage?: {
+          input_tokens?: number;
+          output_tokens?: number;
+          cache_creation_input_tokens?: number;
+          cache_read_input_tokens?: number;
+        };
       };
       const text = (json.content ?? []).filter((b) => b.type === "text" && b.text).map((b) => b.text).join("\n");
-      return { text, inputTokens: json.usage?.input_tokens ?? 0, outputTokens: json.usage?.output_tokens ?? 0 };
+      const u = json.usage;
+      // Weight cached tokens at their Anthropic billing multipliers (0.1x read, 1.25x write) for cost tracking.
+      const effectiveInput =
+        (u?.input_tokens ?? 0) + Math.round((u?.cache_creation_input_tokens ?? 0) * 1.25 + (u?.cache_read_input_tokens ?? 0) * 0.1);
+      return { text, inputTokens: effectiveInput, outputTokens: u?.output_tokens ?? 0 };
     }
 
     const url = engine === "deepseek" ? `${serverEnv.deepseekBaseUrl}/chat/completions` : "https://api.openai.com/v1/chat/completions";
@@ -134,10 +199,7 @@ async function callProvider(
         // The reasoner ignores sampling controls, so only send temperature to chat models.
         ...(reasoner ? {} : { temperature: 0.2 }),
         response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: req.system },
-          { role: "user", content: req.user },
-        ],
+        messages: [{ role: "system", content: req.system }, ...(req.history ?? []), { role: "user", content: req.user }],
       }),
       signal,
     });
@@ -159,21 +221,24 @@ async function callProvider(
 }
 
 /**
- * Runs a structured JSON completion against the configured AI provider with a single retry on transient failure.
+ * Runs a structured JSON completion against the configured AI provider, retrying a blank or unreadable reply.
  */
 export async function completeJson<T>(
   req: JsonCompletionRequest,
   validate: (raw: unknown) => T,
 ): Promise<JsonCompletionResult<T>> {
-  const active = activeLiveEngine();
+  const active = resolveLiveEngine(req.engine);
   if (!active) {
-    throw new AiPlannerError(
-      "unavailable",
-      "No AI provider key is configured on this server. Set ANTHROPIC_API_KEY, OPENAI_API_KEY or DEEPSEEK_API_KEY, or use Standard Planning.",
-    );
+    const envHint =
+      req.engine === "anthropic"
+        ? "Set ANTHROPIC_API_KEY on this server to use Claude."
+        : req.engine === "deepseek"
+          ? "Set DEEPSEEK_API_KEY on this server to use DeepSeek."
+          : "Set ANTHROPIC_API_KEY, OPENAI_API_KEY or DEEPSEEK_API_KEY, or use Standard Planning.";
+    throw new AiPlannerError("unavailable", `The selected AI provider is not configured. ${envHint}`);
   }
   let lastError: unknown;
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const model = req.model ?? active.model;
       const { text, inputTokens, outputTokens } = await callProvider(active.engine, model, req);
@@ -183,6 +248,7 @@ export async function completeJson<T>(
         data,
         engine: active.engine,
         model,
+        reply: text,
         usage: {
           inputTokens,
           outputTokens,
@@ -192,7 +258,7 @@ export async function completeJson<T>(
     } catch (error) {
       lastError = error;
       if (error instanceof AiPlannerError && (error.code === "aborted" || error.code === "unavailable")) throw error;
-      if (attempt === 0) await new Promise((r) => setTimeout(r, 600));
+      if (attempt < 2) await new Promise((r) => setTimeout(r, 600));
     }
   }
   throw lastError instanceof AiPlannerError

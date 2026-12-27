@@ -378,3 +378,19 @@ html[data-atlas-map="globe"] .atlas-map-boot .eyebrow {
     animation: atlas-shimmer 1.5s ease-in-out infinite;
   }
 }
+
+/* The app shell locks the body to the viewport; printed documents flow across pages instead. */
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

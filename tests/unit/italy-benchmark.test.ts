@@ -74,7 +74,7 @@ describe("Italy 9-day benchmark", () => {
   it("transfer days use realistic train journeys and sightseeing comes after arrival", async () => {
     const { profile, travel } = await setup();
     const skeleton = planSkeleton(ROUTE, profile.request, places, travel);
-    const transfers = skeleton.filter((d) => d.journey);
+    const transfers = skeleton.filter((d) => d.journey && d.role === "transfer");
     expect(transfers.map((d) => [d.dayIndex, d.journey!.from, d.journey!.to])).toEqual([
       [3, "Rome", "Florence"],
       [6, "Florence", "Venice"],

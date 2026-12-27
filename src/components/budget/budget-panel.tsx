@@ -6,9 +6,9 @@ import { ConfidenceBadge } from "@/components/budget/confidence-badge";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select } from "@/components/ui/input";
 import { Segmented } from "@/components/ui/segmented";
-import type { BudgetStyle, BudgetSummary } from "@/features/budget/compute";
-import { addExpense, removeExpense } from "@/features/itineraries/operations";
-import { BUDGET_CATEGORIES, type BudgetCategory, type Trip } from "@/features/itineraries/types";
+import type { BudgetSummary } from "@/features/budget/compute";
+import { addExpense, removeExpense, roomsFor, setRooms } from "@/features/itineraries/operations";
+import { BUDGET_CATEGORIES, type BudgetCategory, type BudgetTier, type Trip } from "@/features/itineraries/types";
 import { formatMoney } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { usePreferences } from "@/stores/preferences";
@@ -43,11 +43,14 @@ export function BudgetPanel({
   isLoading: boolean;
   edit: (op: (t: Trip) => Trip) => void;
 }) {
-  const { budgetStyle, set } = usePreferences();
+  const { set } = usePreferences();
   const [open, setOpen] = useState<BudgetCategory | null>(null);
+  const [showLines, setShowLines] = useState(false);
 
   if (!budget) return null;
   const c = budget.currency;
+  const tier = trip.budget?.tier ?? budget.tier;
+  const patchBudget = (patch: NonNullable<Trip["budget"]>) => edit((t) => ({ ...t, budget: { ...t.budget, ...patch }, updatedAt: new Date().toISOString() }));
   const max = Math.max(1, ...BUDGET_CATEGORIES.map((k) => budget.categories[k].planned));
   const empty = trip.days.every((d) => d.stops.length === 0) && trip.expenses.length === 0;
 
@@ -65,41 +68,54 @@ export function BudgetPanel({
             <p className="mt-1.5 text-[12.5px] text-paper/75">
               {budget.incomplete && budget.total === 0
                 ? "Known costs are missing, so ATLAS is not showing zero."
-                : `${formatMoney(budget.perPerson, c, { approx: budget.estimatedTotal > 0 })} per person`}
+                : `${formatMoney(budget.perPerson, c, { approx: budget.estimatedTotal > 0 })} per person · ${formatMoney(budget.perDay, c, { approx: budget.estimatedTotal > 0 })} per day`}
               {" · "}
               {budget.travelers} traveller
-              {budget.travelers > 1 ? "s" : ""} · {budget.nights} night{budget.nights === 1 ? "" : "s"}
-              {budget.incomplete && budget.total > 0 ? " · some costs unknown" : ""}
+              {budget.travelers > 1 ? "s" : ""} · {budget.rooms} room{budget.rooms === 1 ? "" : "s"} · {budget.nights} night{budget.nights === 1 ? "" : "s"}
+            </p>
+            <p className="mt-1 text-[12px] text-paper/70">
+              {budget.completeness}% of mandatory items priced
+              {budget.fullyVerified ? "" : " · not fully verified"}
+              {budget.optionalTotal > 0 ? ` · optional ${formatMoney(budget.optionalTotal, c, { approx: true })}` : ""}
+              {budget.contingency > 0 ? ` · contingency ${formatMoney(budget.contingency, c)}` : ""}
             </p>
           </div>
           {isLoading && <LoaderCircle className="size-4 animate-spin text-sage" aria-label="Loading cost data" />}
         </div>
         <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-paper/15 pt-3 text-[11.5px]">
           <div>
-            <dt className="text-paper/60">Verified</dt>
-            <dd className="font-bold tabular-nums">{formatMoney(budget.verifiedTotal, c)}</dd>
+            <dt className="text-paper/60">Known</dt>
+            <dd className="font-bold tabular-nums">{formatMoney(budget.knownSubtotal, c)}</dd>
           </div>
           <div>
             <dt className="text-paper/60">Estimated</dt>
-            <dd className="font-bold tabular-nums">{formatMoney(budget.estimatedTotal, c, { approx: true })}</dd>
+            <dd className="font-bold tabular-nums">{formatMoney(budget.estimatedSubtotal, c, { approx: true })}</dd>
           </div>
           <div>
-            <dt className="text-paper/60">Your entries</dt>
-            <dd className="font-bold tabular-nums">{formatMoney(budget.userTotal, c)}</dd>
+            <dt className="text-paper/60">Unpriced</dt>
+            <dd className="font-bold tabular-nums">{budget.unknownCosts.length}</dd>
           </div>
         </dl>
+        <p className="mt-2 text-[11.5px] text-paper/70">
+          Prices checked {budget.priceDate ?? "not dated"} · {budget.rateSource} {budget.rateDate}
+          {budget.verifiedTotal > 0 ? ` · verified ${formatMoney(budget.verifiedTotal, c)}` : ""}
+          {budget.userTotal > 0 ? ` · your entries ${formatMoney(budget.userTotal, c)}` : ""}
+        </p>
         {budget.paidTotal > 0 && <p className="mt-2 text-[11.5px] text-paper/70">{formatMoney(budget.paidTotal, c)} already paid</p>}
       </section>
 
       <div className="flex flex-wrap items-center gap-2">
-        <Segmented<BudgetStyle>
-          label="Travel style"
+        <Segmented<BudgetTier>
+          label="Budget tier"
           size="sm"
-          value={budgetStyle}
-          onChange={(v) => set({ budgetStyle: v })}
+          value={tier}
+          onChange={(v) => {
+            patchBudget({ tier: v, hotelTier: v, foodTier: v, transportTier: v });
+            set({ budgetStyle: v === "comfortable" ? "mid" : v });
+          }}
           options={[
             { value: "budget", label: "Budget" },
-            { value: "mid", label: "Mid-range" },
+            { value: "comfortable", label: "Comfortable" },
             { value: "premium", label: "Premium" },
           ]}
         />
@@ -170,6 +186,129 @@ export function BudgetPanel({
         </ul>
       )}
 
+      <div className="grid grid-cols-2 gap-2 text-[12.5px]">
+        <TierSelect label="Hotels" value={trip.budget?.hotelTier ?? tier} onChange={(hotelTier) => patchBudget({ hotelTier })} />
+        <TierSelect label="Food" value={trip.budget?.foodTier ?? tier} onChange={(foodTier) => patchBudget({ foodTier })} />
+        <TierSelect label="Transport" value={trip.budget?.transportTier ?? tier} onChange={(transportTier) => patchBudget({ transportTier })} />
+        <label className="col-span-2 flex items-center gap-2 rounded-xl border border-line px-3 py-2 text-[12.5px]">
+          <input
+            type="checkbox"
+            checked={Boolean(trip.budget?.breakfastIncluded)}
+            onChange={(e) => patchBudget({ breakfastIncluded: e.target.checked })}
+          />
+          Hotel breakfast included
+        </label>
+        <label className="rounded-xl border border-line px-3 py-2">
+          <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-faint">Contingency %</span>
+          <Input
+            aria-label="Contingency percent"
+            className="mt-1 h-8"
+            type="number"
+            min={0}
+            max={50}
+            value={trip.budget?.contingencyPercent ?? ""}
+            onChange={(e) => {
+              const n = Number(e.target.value);
+              patchBudget({ contingencyPercent: e.target.value === "" || !Number.isFinite(n) ? undefined : Math.min(50, Math.max(0, n)) });
+            }}
+          />
+        </label>
+        {budget.nights > 0 && (
+          <label className="col-span-2 rounded-xl border border-line px-3 py-2">
+            <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-faint">Your hotel price / room / night</span>
+            <span className="mt-1 flex gap-2">
+              <Input
+                aria-label="Hotel price per room per night"
+                className="h-8"
+                type="number"
+                min={0}
+                step="0.01"
+                placeholder="Optional"
+                defaultValue={trip.budget?.hotelNightly?.["0"]?.amount ?? ""}
+                onBlur={(e) => {
+                  const amount = Number(e.target.value);
+                  const hotelNightly = { ...trip.budget?.hotelNightly };
+                  if (!e.target.value || !Number.isFinite(amount) || amount <= 0) {
+                    for (let i = 0; i < budget.nights; i++) delete hotelNightly[String(i)];
+                  } else {
+                    for (let i = 0; i < budget.nights; i++) hotelNightly[String(i)] = { amount, currency: c };
+                  }
+                  patchBudget({ hotelNightly });
+                }}
+              />
+            </span>
+          </label>
+        )}
+        <label className="rounded-xl border border-line px-3 py-2">
+          <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-faint">Rooms</span>
+          <span className="mt-1 flex items-center gap-2">
+            <button type="button" className="font-bold" disabled={roomsFor(trip) <= 1} onClick={() => edit((t) => setRooms(t, roomsFor(t) - 1))}>−</button>
+            <span className="tabular-nums">{roomsFor(trip)}</span>
+            <button type="button" className="font-bold" disabled={roomsFor(trip) >= trip.travelers} onClick={() => edit((t) => setRooms(t, roomsFor(t) + 1))}>+</button>
+          </span>
+        </label>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2 text-[12px]">
+        {budget.scenarios.map((s) => (
+          <button
+            key={s.tier}
+            type="button"
+            onClick={() => patchBudget({ tier: s.tier, hotelTier: s.tier, foodTier: s.tier, transportTier: s.tier })}
+            className={cn("rounded-xl border px-2 py-2 text-left", s.tier === tier ? "border-forest bg-sage-50" : "border-line")}
+          >
+            <span className="block text-[10.5px] font-bold uppercase tracking-[0.12em] text-faint">{s.tier}</span>
+            <span className="font-bold tabular-nums">{s.total === null ? "Unpriced" : formatMoney(s.total, c, { approx: true })}</span>
+          </button>
+        ))}
+      </div>
+
+      <button type="button" className="text-left text-[12.5px] font-semibold text-forest" onClick={() => setShowLines((v) => !v)}>
+        {showLines ? "Hide" : "Show"} every expense
+      </button>
+      {showLines && (
+        <ul className="grid gap-1">
+          {budget.expenses.map((e) => (
+            <li key={e.id} className="rounded-lg border border-line px-3 py-2 text-[12px]">
+              <span className="flex justify-between gap-2">
+                <span className="font-semibold text-ink">{e.label}{e.optional ? " · optional" : ""}</span>
+                <span className="tabular-nums">{e.amount === null ? "Unpriced" : formatMoney(e.amount, c, { approx: e.reliability !== "verified-live" })}</span>
+              </span>
+              <span className="mt-0.5 block text-faint">
+                {e.reliability.replace("-", " ")}
+                {e.originalCurrency ? ` · ${e.originalAmount} ${e.originalCurrency}` : ""}
+                {e.exchangeRate && e.originalCurrency !== c ? ` · rate ${e.exchangeRate} on ${e.rateDate}` : ""}
+                {e.sourceUrl ? " · sourced" : ""}
+              </span>
+              {e.subcategory === "admission" && (
+                <label className="mt-1 flex items-center gap-1.5 text-muted">
+                  <input
+                    type="checkbox"
+                    checked={e.optional}
+                    onChange={(ev) => {
+                      const stop = trip.days.flatMap((d) => d.stops).find((s) => e.id === `admission-${s.placeSlug}`);
+                      if (!stop) return;
+                      const current = new Set(trip.budget?.optionalStopIds ?? []);
+                      if (ev.target.checked) current.add(stop.id);
+                      else current.delete(stop.id);
+                      patchBudget({ optionalStopIds: [...current] });
+                    }}
+                  />
+                  Optional
+                </label>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {budget.unknownCosts.length > 0 && (
+        <p className="rounded-xl bg-sand-50 px-3 py-2 text-[12px] text-ink/80">
+          Unpriced, not counted as free: {budget.unknownCosts.slice(0, 8).join(", ")}
+          {budget.unknownCosts.length > 8 ? "…" : ""}.
+        </p>
+      )}
+
       {budget.pendingRoutes > 0 && (
         <p className="flex items-center gap-1.5 text-[12px] text-muted">
           <LoaderCircle className="size-3 animate-spin" /> Waiting for {budget.pendingRoutes} route{budget.pendingRoutes > 1 ? "s" : ""} to
@@ -183,8 +322,8 @@ export function BudgetPanel({
         <Info className="mt-0.5 size-3.5 shrink-0 text-[var(--tint-note)]" />
         <div className="space-y-1">
           <p>
-            Estimates use curated price ranges (as of mid-2025) for lodging, food and admissions, and distance-based transport heuristics.
-            They are planning guidance, not quotes — check operators before booking.
+            Estimates use published lodging, food and admission prices, and distance-based transport only where ATLAS has a fare rule.
+            They are planning guidance, not quotes. Unknown prices are left unpriced.
           </p>
           {budget.notes.map((n) => (
             <p key={n}>{n}</p>
@@ -192,6 +331,19 @@ export function BudgetPanel({
         </div>
       </div>
     </div>
+  );
+}
+
+function TierSelect({ label, value, onChange }: { label: string; value: BudgetTier; onChange: (tier: BudgetTier) => void }) {
+  return (
+    <label className="rounded-xl border border-line px-3 py-2">
+      <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-faint">{label}</span>
+      <Select aria-label={label} className="mt-1 h-8 text-[12.5px]" value={value} onChange={(e) => onChange(e.target.value as BudgetTier)}>
+        <option value="budget">Budget</option>
+        <option value="comfortable">Comfortable</option>
+        <option value="premium">Premium</option>
+      </Select>
+    </label>
   );
 }
 

@@ -48,6 +48,7 @@ import { cn } from "@/lib/utils";
 import { useExploreStore, type MapFocus } from "@/stores/explore";
 import { usePreferences } from "@/stores/preferences";
 import { ItineraryBoard } from "./itinerary-board";
+import { MissingPlaces } from "./missing-places";
 import { PlanStatusBanner } from "./plan-status";
 import { TripPlayback } from "./trip-playback";
 
@@ -176,7 +177,7 @@ export function TripPlanner({ tripId }: { tripId: string }) {
                 budget
                   ? budget.incomplete && budget.total === 0
                     ? "Unknown"
-                    : formatMoney(budget.perPerson, budget.currency, { approx: budget.estimatedTotal > 0 })
+                    : formatMoney(budget.total, budget.currency, { approx: budget.estimatedTotal > 0 })
                   : "—"
               }
               hint={
@@ -184,12 +185,15 @@ export function TripPlanner({ tripId }: { tripId: string }) {
                   ? "excl. hotels & food"
                   : budget?.incomplete
                     ? "partial"
-                    : "per person"
+                    : budget && budget.travelers > 1
+                      ? `${formatMoney(budget.perPerson, budget.currency)} pp`
+                      : "whole trip"
               }
             />
           </div>
 
           {(trip.planningMode === "ai" || trip.aiPlan || trip.validation) && <PlanStatusBanner trip={trip} />}
+          <MissingPlaces trip={trip} placesBySlug={places} onApply={(next) => edit(() => next)} onSelectPlace={focusPlace} />
           {trip.notes && <TripNotes text={trip.notes} />}
           <TripInstructions value={trip.instructions} onChange={(text) => edit((t) => updateTripInstructions(t, text))} />
 

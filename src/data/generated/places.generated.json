@@ -2880,6 +2880,64 @@
     ],
     "importedAt": "2026-12-20"
   },
+  "ba-na-hills": {
+    "facts": {
+      "wikidataId": "Q5004763",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/B%C3%A0_N%C3%A0_Hills",
+      "wikipediaExtract": "Bà Nà Hill Station, Bà Nà Hills or Sun World Ba Na Hills is a hill station and resort located in the Trường Sơn Mountains, Hòa Vang district, west of the city of Da Nang, in South Central Coast of Vietnam.",
+      "coordinates": {
+        "lat": 15.99556,
+        "lng": 107.99417
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Beer_Plaza_Bestival_food_beer_festival_Sun_World_Ba_Na_Hills_Da_Nang_Vietnam.jpg/1280px-Beer_Plaza_Bestival_food_beer_festival_Sun_World_Ba_Na_Hills_Da_Nang_Vietnam.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Beer_Plaza_Bestival_food_beer_festival_Sun_World_Ba_Na_Hills_Da_Nang_Vietnam.jpg/500px-Beer_Plaza_Bestival_food_beer_festival_Sun_World_Ba_Na_Hills_Da_Nang_Vietnam.jpg",
+        "width": 1280,
+        "height": 854,
+        "title": "Beer Plaza Bestival food beer festival Sun World Ba Na Hills Da Nang Vietnam",
+        "author": "Vivu Vietnam",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beer_Plaza_Bestival_food_beer_festival_Sun_World_Ba_Na_Hills_Da_Nang_Vietnam.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Sun_World_Ba_Na_Hills_aerial_overview_sunset_Da_Nang_Vietnam.jpg/1280px-Sun_World_Ba_Na_Hills_aerial_overview_sunset_Da_Nang_Vietnam.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Sun_World_Ba_Na_Hills_aerial_overview_sunset_Da_Nang_Vietnam.jpg/500px-Sun_World_Ba_Na_Hills_aerial_overview_sunset_Da_Nang_Vietnam.jpg",
+        "width": 1280,
+        "height": 958,
+        "title": "Sun World Ba Na Hills aerial overview sunset Da Nang Vietnam",
+        "author": "Vivu Vietnam",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sun_World_Ba_Na_Hills_aerial_overview_sunset_Da_Nang_Vietnam.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Golden_Bridge_Da_Nang.jpg/1280px-Golden_Bridge_Da_Nang.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Golden_Bridge_Da_Nang.jpg/500px-Golden_Bridge_Da_Nang.jpg",
+        "width": 1280,
+        "height": 1262,
+        "title": "Golden Bridge Da Nang",
+        "author": "Vivu Vietnam",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_Bridge_Da_Nang.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Ba_Na_Hills_during_the_festive_summer.jpg/1280px-Ba_Na_Hills_during_the_festive_summer.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Ba_Na_Hills_during_the_festive_summer.jpg/500px-Ba_Na_Hills_during_the_festive_summer.jpg",
+        "width": 1280,
+        "height": 854,
+        "title": "Ba Na Hills during the festive summer",
+        "author": "Vivu Vietnam",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ba_Na_Hills_during_the_festive_summer.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "baan-dam-museum": {
     "facts": {
       "wikidataId": "Q109941651",
@@ -3026,6 +3084,42 @@
       }
     ],
     "importedAt": "2026-12-18"
+  },
+  "bai-dinh-temple": {
+    "facts": {
+      "wikidataId": "Q3360468",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/B%C3%A1i_%C4%90%C3%ADnh_Pagoda",
+      "wikipediaExtract": "Bái Đính Pagoda (Vietnamese: Chùa Bái Đính, Chữ Hán: 沛嵿寺) or Bái Đính Pagoda Spiritual and Cultural Complex is a complex of Buddhist temples on Bái Đính Mountain in Gia Viễn District, Ninh Bình Province, Vietnam. The compound consists of the original old temple and a newly created larger temple. It is considered one of the largest Buddhist temples in Vietnam (along with Tam Chuc Pagoda) and has become a popular site for Buddhist pilgrimages from across Vietnam.",
+      "coordinates": {
+        "lat": 20.27694,
+        "lng": 105.86278
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/M%E1%BB%98T_G%C3%93C_CH%C3%99A_B%C3%81I_%C4%90%C3%8DNH_-_panoramio.jpg/1280px-M%E1%BB%98T_G%C3%93C_CH%C3%99A_B%C3%81I_%C4%90%C3%8DNH_-_panoramio.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/M%E1%BB%98T_G%C3%93C_CH%C3%99A_B%C3%81I_%C4%90%C3%8DNH_-_panoramio.jpg/500px-M%E1%BB%98T_G%C3%93C_CH%C3%99A_B%C3%81I_%C4%90%C3%8DNH_-_panoramio.jpg",
+        "width": 1280,
+        "height": 667,
+        "title": "MỘT GÓC CHÙA BÁI ĐÍNH - panoramio",
+        "author": "VŨ HÙNG",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%E1%BB%98T_G%C3%93C_CH%C3%99A_B%C3%81I_%C4%90%C3%8DNH_-_panoramio.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/B%C3%A1i_%C4%90%C3%ADnh_Temple_Pagodas.png/1280px-B%C3%A1i_%C4%90%C3%ADnh_Temple_Pagodas.png",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/B%C3%A1i_%C4%90%C3%ADnh_Temple_Pagodas.png/500px-B%C3%A1i_%C4%90%C3%ADnh_Temple_Pagodas.png",
+        "width": 1280,
+        "height": 1707,
+        "title": "Bái Đính Temple Pagodas",
+        "author": "Cosinus01",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A1i_%C4%90%C3%ADnh_Temple_Pagodas.png"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "baie-sainte-anne": {
     "facts": {
@@ -3788,6 +3882,64 @@
       }
     ],
     "importedAt": "2026-12-17"
+  },
+  "ben-thanh-market": {
+    "facts": {
+      "wikidataId": "Q3232879",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/B%E1%BA%BFn_Th%C3%A0nh_Market",
+      "wikipediaExtract": "Bến Thành Market (Vietnamese: Chợ Bến Thành) is located in the center of Ho Chi Minh City (Saigon), Vietnam in District 1. The market is one of the earliest surviving structures in the city and an important symbol of the city. Ben Thanh Market is a famous destination for many local and foreign tourists from all around the world.",
+      "coordinates": {
+        "lat": 10.77252,
+        "lng": 106.69802
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Ben_Thanh%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_01.JPG/1280px-Ben_Thanh%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_01.JPG",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Ben_Thanh%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_01.JPG/500px-Ben_Thanh%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_01.JPG",
+        "width": 1280,
+        "height": 923,
+        "title": "Ben Thanh, Ciudad Ho Chi Minh, Vietnam, 2013-08-14, DD 01",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ben_Thanh,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_01.JPG"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Ben_Thanh_market_in_Vietnam_%28340932410%29.jpg/1280px-Ben_Thanh_market_in_Vietnam_%28340932410%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Ben_Thanh_market_in_Vietnam_%28340932410%29.jpg/500px-Ben_Thanh_market_in_Vietnam_%28340932410%29.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Ben Thanh market in Vietnam (340932410)",
+        "author": "MrTMan from Jyväskylä, Finland",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ben_Thanh_market_in_Vietnam_(340932410).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Ben_Thanh_Market_%2837214722264%29.jpg/1280px-Ben_Thanh_Market_%2837214722264%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Ben_Thanh_Market_%2837214722264%29.jpg/500px-Ben_Thanh_Market_%2837214722264%29.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Ben Thanh Market (37214722264)",
+        "author": "Jim 陳",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ben_Thanh_Market_(37214722264).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Ben_Thanh_Market_%2836350099003%29.jpg/1280px-Ben_Thanh_Market_%2836350099003%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Ben_Thanh_Market_%2836350099003%29.jpg/500px-Ben_Thanh_Market_%2836350099003%29.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Ben Thanh Market (36350099003)",
+        "author": "Terrazzo from Vernon Hills, IL, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ben_Thanh_Market_(36350099003).jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "bentota": {
     "facts": {
@@ -5262,6 +5414,31 @@
     ],
     "importedAt": "2026-12-17"
   },
+  "cai-rang-floating-market": {
+    "facts": {
+      "wikidataId": "Q10748803",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/C%C3%A1i_R%C4%83ng_Floating_Market",
+      "wikipediaExtract": "Cái Răng Floating Market (Vietnamese: Chợ nổi Cái Răng) is a wholesale floating market specializing in the trade of vegetables and fruits on the Cần Thơ River, a distributary of Hậu River, and is a unique tourist attraction in the districts of Cái Răng and Ninh Kiều (Cần Thơ River is the borderline of both districts) in Cần Thơ, Vietnam. With a history dating back to the early 20th century, the market emerged as a crucial trading hub. Before the development of roads and bridges, the myriad waterways of the delta region were the primary means of trade and transport, leading to the development of floating markets where channels converged.",
+      "coordinates": {
+        "lat": 10.005,
+        "lng": 105.746
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/M%E1%BB%99t_c%E1%BA%A3nh_%E1%BB%9F_ch%E1%BB%A3_n%E1%BB%95i_C%C3%A1i_R%C4%83ng.jpg/1280px-M%E1%BB%99t_c%E1%BA%A3nh_%E1%BB%9F_ch%E1%BB%A3_n%E1%BB%95i_C%C3%A1i_R%C4%83ng.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/M%E1%BB%99t_c%E1%BA%A3nh_%E1%BB%9F_ch%E1%BB%A3_n%E1%BB%95i_C%C3%A1i_R%C4%83ng.jpg/500px-M%E1%BB%99t_c%E1%BA%A3nh_%E1%BB%9F_ch%E1%BB%A3_n%E1%BB%95i_C%C3%A1i_R%C4%83ng.jpg",
+        "width": 1280,
+        "height": 859,
+        "title": "Một cảnh ở chợ nổi Cái Răng",
+        "author": "Bùi Thụy Đào Nguyên",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%E1%BB%99t_c%E1%BA%A3nh_%E1%BB%9F_ch%E1%BB%A3_n%E1%BB%95i_C%C3%A1i_R%C4%83ng.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "calanques-national-park": {
     "facts": {
       "wikidataId": "Q2600427",
@@ -5380,6 +5557,67 @@
       }
     ],
     "importedAt": "2026-12-17"
+  },
+  "can-tho": {
+    "facts": {
+      "wikidataId": "Q216075",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/C%E1%BA%A7n_Th%C6%A1",
+      "wikipediaExtract": "Cần Thơ is the third largest centrally-governed city in Vietnam and is in the Mekong Delta region. It is noted for its floating markets, Bánh tráng-making village, and rural canals. Cần Thơ has a population of around 4,199,824 as of 2024.",
+      "elevationM": 0,
+      "population": 3207000,
+      "populationYear": 2024,
+      "coordinates": {
+        "lat": 10.15473,
+        "lng": 105.50054
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Can-tho-tuonglamphotos.jpg/1280px-Can-tho-tuonglamphotos.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Can-tho-tuonglamphotos.jpg/500px-Can-tho-tuonglamphotos.jpg",
+        "width": 1280,
+        "height": 720,
+        "title": "Can-tho-tuonglamphotos",
+        "author": "[//commons.wikimedia.org/wiki/User:Trantuonglam Trantuonglam]",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Can-tho-tuonglamphotos.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Can_Tho_City_-_Stadt_aus_Sicht_vom_Boot.jpg/1280px-Can_Tho_City_-_Stadt_aus_Sicht_vom_Boot.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Can_Tho_City_-_Stadt_aus_Sicht_vom_Boot.jpg/500px-Can_Tho_City_-_Stadt_aus_Sicht_vom_Boot.jpg",
+        "width": 1280,
+        "height": 651,
+        "title": "Can Tho City - Stadt aus Sicht vom Boot",
+        "author": "Franzfoto",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Can_Tho_City_-_Stadt_aus_Sicht_vom_Boot.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/QL1_C%E1%BA%A7n_Th%C6%A1.jpg/1280px-QL1_C%E1%BA%A7n_Th%C6%A1.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/QL1_C%E1%BA%A7n_Th%C6%A1.jpg/500px-QL1_C%E1%BA%A7n_Th%C6%A1.jpg",
+        "width": 1280,
+        "height": 576,
+        "title": "QL1 Cần Thơ",
+        "author": "Giangphan15052004",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:QL1_C%E1%BA%A7n_Th%C6%A1.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/VN_-_statue.jpg/1280px-VN_-_statue.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/VN_-_statue.jpg/500px-VN_-_statue.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "VN - statue",
+        "author": "PA",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:VN_-_statue.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "canals-of-amsterdam": {
     "facts": {
@@ -5831,6 +6069,66 @@
       }
     ],
     "importedAt": "2026-12-17"
+  },
+  "cat-ba-island": {
+    "facts": {
+      "wikidataId": "Q993402",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/C%C3%A1t_B%C3%A0_Island",
+      "wikipediaExtract": "Cát Bà Island (Vietnamese: Đảo Cát Bà, IPA: [ɗǎw kát ɓàː]) is the largest of the 367 islands spanning 262.41 km2 (101.32 mi2) that comprise the Cat Ba Archipelago, which makes up the southeastern edge of Lan Ha Bay in Northern Vietnam and maintains the dramatic and rugged features of Ha Long Bay. The archipelago has been a UNESCO Biosphere Reserve since 2004 and a part of Ha Long Bay – Cat Ba Archipelago World Heritage Site since 2023.",
+      "elevationM": 77,
+      "population": 18934,
+      "populationYear": 2021,
+      "coordinates": {
+        "lat": 20.8,
+        "lng": 106.99972
+      }
+    },
+    "media": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Cat_Ba_town.JPG",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Cat_Ba_town.JPG/500px-Cat_Ba_town.JPG",
+        "width": 1280,
+        "height": 960,
+        "title": "Cat Ba town",
+        "author": "Binh Giang",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cat_Ba_town.JPG"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Cat_Ba_Island%2C_Vietnam%2C_20240131_1431_4699.jpg/1280px-Cat_Ba_Island%2C_Vietnam%2C_20240131_1431_4699.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Cat_Ba_Island%2C_Vietnam%2C_20240131_1431_4699.jpg/500px-Cat_Ba_Island%2C_Vietnam%2C_20240131_1431_4699.jpg",
+        "width": 1280,
+        "height": 854,
+        "title": "Cat Ba Island, Vietnam, 20240131 1431 4699",
+        "author": "Jakub Hałun",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cat_Ba_Island,_Vietnam,_20240131_1431_4699.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/View_of_the_sea_from_Cannon_Fort_Park_on_Cat_Ba_Island%2C_Vietnam%2C_20240130_1601_4441.jpg/1280px-View_of_the_sea_from_Cannon_Fort_Park_on_Cat_Ba_Island%2C_Vietnam%2C_20240130_1601_4441.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/View_of_the_sea_from_Cannon_Fort_Park_on_Cat_Ba_Island%2C_Vietnam%2C_20240130_1601_4441.jpg/500px-View_of_the_sea_from_Cannon_Fort_Park_on_Cat_Ba_Island%2C_Vietnam%2C_20240130_1601_4441.jpg",
+        "width": 1280,
+        "height": 854,
+        "title": "View of the sea from Cannon Fort Park on Cat Ba Island, Vietnam, 20240130 1601 4441",
+        "author": "Jakub Hałun",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_the_sea_from_Cannon_Fort_Park_on_Cat_Ba_Island,_Vietnam,_20240130_1601_4441.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Cat_Ba_Island%2C_Vietnam%2C_20240131_1439_4714.jpg/1280px-Cat_Ba_Island%2C_Vietnam%2C_20240131_1439_4714.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Cat_Ba_Island%2C_Vietnam%2C_20240131_1439_4714.jpg/500px-Cat_Ba_Island%2C_Vietnam%2C_20240131_1439_4714.jpg",
+        "width": 1280,
+        "height": 855,
+        "title": "Cat Ba Island, Vietnam, 20240131 1439 4714",
+        "author": "Jakub Hałun",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cat_Ba_Island,_Vietnam,_20240131_1439_4714.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "caudan-waterfront": {
     "facts": {
@@ -7308,6 +7606,123 @@
     ],
     "importedAt": "2026-12-18"
   },
+  "con-dao": {
+    "facts": {
+      "wikidataId": "Q370746",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/C%C3%B4n_%C4%90%E1%BA%A3o",
+      "wikipediaExtract": "Côn Đảo (lit. 'Côn Island'), officially the Côn Đảo Special Zone (Vietnamese: Đặc khu Côn Đảo) is an archipelago in the East Sea (South China Sea), and Ho Chi Minh City's only special zone.",
+      "coordinates": {
+        "lat": 8.68327,
+        "lng": 106.60626
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/ConDao_park_dam.jpg/1280px-ConDao_park_dam.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/ConDao_park_dam.jpg/500px-ConDao_park_dam.jpg",
+        "width": 1280,
+        "height": 520,
+        "title": "ConDao park dam",
+        "author": "[Tycho] talk , http://shansov.net",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ConDao_park_dam.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/C%C3%B4n_%C4%90%E1%BA%A3o%2C_B%C3%A0_R%E1%BB%8Ba_-_V%C5%A9ng_T%C3%A0u%2C_Vietnam_-_panoramio_%2810%29.jpg/1280px-C%C3%B4n_%C4%90%E1%BA%A3o%2C_B%C3%A0_R%E1%BB%8Ba_-_V%C5%A9ng_T%C3%A0u%2C_Vietnam_-_panoramio_%2810%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/C%C3%B4n_%C4%90%E1%BA%A3o%2C_B%C3%A0_R%E1%BB%8Ba_-_V%C5%A9ng_T%C3%A0u%2C_Vietnam_-_panoramio_%2810%29.jpg/500px-C%C3%B4n_%C4%90%E1%BA%A3o%2C_B%C3%A0_R%E1%BB%8Ba_-_V%C5%A9ng_T%C3%A0u%2C_Vietnam_-_panoramio_%2810%29.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Côn Đảo, Bà Rịa - Vũng Tàu, Vietnam - panoramio (10)",
+        "author": "Lam Tr Th",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:C%C3%B4n_%C4%90%E1%BA%A3o,_B%C3%A0_R%E1%BB%8Ba_-_V%C5%A9ng_T%C3%A0u,_Vietnam_-_panoramio_(10).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Con_Dao_National_Park_in_Vietnam_%28Copernicus_2024-01-25%29.jpg/1280px-Con_Dao_National_Park_in_Vietnam_%28Copernicus_2024-01-25%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Con_Dao_National_Park_in_Vietnam_%28Copernicus_2024-01-25%29.jpg/500px-Con_Dao_National_Park_in_Vietnam_%28Copernicus_2024-01-25%29.jpg",
+        "width": 1280,
+        "height": 823,
+        "title": "Con Dao National Park in Vietnam (Copernicus 2024-01-25)",
+        "author": "European Union, Copernicus Sentinel-2 imagery",
+        "license": "Attribution",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Con_Dao_National_Park_in_Vietnam_(Copernicus_2024-01-25).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Carte_d%27une_partie_de_la_c%C3%B4te_de_Cochinchine._Plan_de_l%27Isle_Condor_-_Apr%C3%A8s_De_Mannevillette%2C_Le_Floch_de_la_Carri%C3%A8re.jpg/1280px-Carte_d%27une_partie_de_la_c%C3%B4te_de_Cochinchine._Plan_de_l%27Isle_Condor_-_Apr%C3%A8s_De_Mannevillette%2C_Le_Floch_de_la_Carri%C3%A8re.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Carte_d%27une_partie_de_la_c%C3%B4te_de_Cochinchine._Plan_de_l%27Isle_Condor_-_Apr%C3%A8s_De_Mannevillette%2C_Le_Floch_de_la_Carri%C3%A8re.jpg/500px-Carte_d%27une_partie_de_la_c%C3%B4te_de_Cochinchine._Plan_de_l%27Isle_Condor_-_Apr%C3%A8s_De_Mannevillette%2C_Le_Floch_de_la_Carri%C3%A8re.jpg",
+        "width": 1280,
+        "height": 1815,
+        "title": "Carte d'une partie de la côte de Cochinchine. Plan de l'Isle Condor - Après De Mannevillette, Le Floch de la Carrière",
+        "author": "Jean-Baptiste-Nicolas-Denis d'Après de Mannevillette (1707-1780), René-Julien Le Floch de la Carrière (1730-1792)",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carte_d%27une_partie_de_la_c%C3%B4te_de_Cochinchine._Plan_de_l%27Isle_Condor_-_Apr%C3%A8s_De_Mannevillette,_Le_Floch_de_la_Carri%C3%A8re.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
+  "con-dao-national-park": {
+    "facts": {
+      "wikidataId": "Q1258339",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/C%C3%B4n_%C4%90%E1%BA%A3o_National_Park",
+      "wikipediaExtract": "Côn Đảo National Park (Vietnamese: Vườn quốc gia Côn Đảo) is a natural reserve area on Côn Đảo Island, in Ho Chi Minh City in coastal southeastern Vietnam. The park includes a part of the island and the surrounding sea. The national park is characterized by a diverse ecosystem.",
+      "coordinates": {
+        "lat": 8.69167,
+        "lng": 106.63333
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/C%C3%B4n_%C4%90%E1%BA%A3o_National_Park.jpg/1280px-C%C3%B4n_%C4%90%E1%BA%A3o_National_Park.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/C%C3%B4n_%C4%90%E1%BA%A3o_National_Park.jpg/500px-C%C3%B4n_%C4%90%E1%BA%A3o_National_Park.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Côn Đảo National Park",
+        "author": "[Tycho] talk , http://shansov.net",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:C%C3%B4n_%C4%90%E1%BA%A3o_National_Park.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
+  "con-son-prison": {
+    "facts": {
+      "wikidataId": "Q2879088",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/C%C3%B4n_%C4%90%E1%BA%A3o_Prison",
+      "wikipediaExtract": "Côn Đảo Prison (Vietnamese: Nhà tù Côn Đảo), also Côn Sơn Prison, is a prison on Côn Sơn Island (also known as Côn Lôn), the largest island of the Côn Đảo archipelago in southern Vietnam. Administratively it is located in Ho Chi Minh City. The prison was built in 1861 by the French colonists to jail those considered especially dangerous to the colonial government.",
+      "coordinates": {
+        "lat": 8.6889,
+        "lng": 106.6148
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Nh%C3%A0_t%C3%B9_C%C3%B4n_%C4%90%E1%BA%A3o.JPG/1280px-Nh%C3%A0_t%C3%B9_C%C3%B4n_%C4%90%E1%BA%A3o.JPG",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Nh%C3%A0_t%C3%B9_C%C3%B4n_%C4%90%E1%BA%A3o.JPG/500px-Nh%C3%A0_t%C3%B9_C%C3%B4n_%C4%90%E1%BA%A3o.JPG",
+        "width": 1280,
+        "height": 867,
+        "title": "Nhà tù Côn Đảo",
+        "author": "[Tycho] talk , http://shansov.net",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_t%C3%B9_C%C3%B4n_%C4%90%E1%BA%A3o.JPG"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/C%C3%B4n_%C4%90%E1%BA%A3o_Prison.jpg/1280px-C%C3%B4n_%C4%90%E1%BA%A3o_Prison.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/C%C3%B4n_%C4%90%E1%BA%A3o_Prison.jpg/500px-C%C3%B4n_%C4%90%E1%BA%A3o_Prison.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Côn Đảo Prison",
+        "author": "[Tycho] talk , http://shansov.net",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:C%C3%B4n_%C4%90%E1%BA%A3o_Prison.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "cordoba-spain": {
     "facts": {
       "wikidataId": "Q5818",
@@ -7489,6 +7904,100 @@
     ],
     "importedAt": "2026-12-17"
   },
+  "crazy-house-da-lat": {
+    "facts": {
+      "wikidataId": "Q1171693",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/H%E1%BA%B1ng_Nga_Guesthouse",
+      "wikipediaExtract": "Hằng Nga guesthouse (Vietnamese: Biệt thự Hằng Nga), popularly known as the “Crazy House” (Vietnamese: Ngôi nhà quái dị), is an unconventional building designed and constructed by Vietnamese architect Đặng Việt Nga in Đà Lạt, Vietnam. Described as a “fairy tale house” (Hằng Nga, chữ Hán: 姮娥, is the Chinese goddess of the Moon), the building's overall design resembles a giant tree, incorporating sculptured design elements representing natural forms such as animals, mushrooms, spider webs and caves. Its architecture, comprising complex, organic, non-rectilinear shapes, has been described as expressionist.",
+      "coordinates": {
+        "lat": 11.93472,
+        "lng": 108.43064
+      }
+    },
+    "media": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/HangNgaCrazyHouse3.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/HangNgaCrazyHouse3.jpg/500px-HangNgaCrazyHouse3.jpg",
+        "width": 1280,
+        "height": 1707,
+        "title": "HangNgaCrazyHouse3",
+        "author": "Kelisi",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HangNgaCrazyHouse3.jpg"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/HangNgaCrazyHouse2.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/HangNgaCrazyHouse2.jpg/500px-HangNgaCrazyHouse2.jpg",
+        "width": 1280,
+        "height": 1707,
+        "title": "HangNgaCrazyHouse2",
+        "author": "Kelisi",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HangNgaCrazyHouse2.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
+  "cu-chi-tunnels": {
+    "facts": {
+      "wikidataId": "Q192721",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/C%E1%BB%A7_Chi_tunnels",
+      "wikipediaExtract": "The tunnels of Củ Chi (Vietnamese: Địa đạo Củ Chi) are an immense network of connecting tunnels located in the Củ Chi District of Ho Chi Minh City (Saigon), Vietnam, and are part of a much larger network of tunnels that underlie much of the country. The Củ Chi tunnels were the location of several military campaigns during the Vietnam War, and were the Viet Cong's base of operations for the Tết Offensive in 1968. The tunnels were used by Viet Cong soldiers as hiding spots during combat, as well as serving as communication and supply routes, hospitals, food and weapon caches and living quarters for numerous North Vietnamese fighters.",
+      "coordinates": {
+        "lat": 11.061,
+        "lng": 106.526
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/C%E1%BB%A7_Chi_tunnels_entrance.JPG/1280px-C%E1%BB%A7_Chi_tunnels_entrance.JPG",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/C%E1%BB%A7_Chi_tunnels_entrance.JPG/500px-C%E1%BB%A7_Chi_tunnels_entrance.JPG",
+        "width": 1280,
+        "height": 853,
+        "title": "Củ Chi tunnels entrance",
+        "author": "Lars Curfs (Grashoofd)",
+        "license": "CC BY-SA 3.0 nl",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:C%E1%BB%A7_Chi_tunnels_entrance.JPG"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Cu_Chi_Tunnels_Vietnam_war_4.jpg/1280px-Cu_Chi_Tunnels_Vietnam_war_4.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Cu_Chi_Tunnels_Vietnam_war_4.jpg/500px-Cu_Chi_Tunnels_Vietnam_war_4.jpg",
+        "width": 1280,
+        "height": 720,
+        "title": "Cu Chi Tunnels Vietnam war 4",
+        "author": "Andre Hospers",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cu_Chi_Tunnels_Vietnam_war_4.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Chu_Chi_Tun_tunnels_Vietnam_3.jpg/1280px-Chu_Chi_Tun_tunnels_Vietnam_3.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Chu_Chi_Tun_tunnels_Vietnam_3.jpg/500px-Chu_Chi_Tun_tunnels_Vietnam_3.jpg",
+        "width": 1280,
+        "height": 2633,
+        "title": "Chu Chi Tun tunnels Vietnam 3",
+        "author": "JakobHosp",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chu_Chi_Tun_tunnels_Vietnam_3.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Cu_Chi_Tunnels_Vietnam_war_3.jpg/1280px-Cu_Chi_Tunnels_Vietnam_war_3.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Cu_Chi_Tunnels_Vietnam_war_3.jpg/500px-Cu_Chi_Tunnels_Vietnam_war_3.jpg",
+        "width": 1280,
+        "height": 2276,
+        "title": "Cu Chi Tunnels Vietnam war 3",
+        "author": "Andre Hospers",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cu_Chi_Tunnels_Vietnam_war_3.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "curepipe": {
     "facts": {
       "wikidataId": "Q1002525",
@@ -7587,6 +8096,125 @@
       }
     ],
     "importedAt": "2026-12-20"
+  },
+  "da-lat": {
+    "facts": {
+      "wikidataId": "Q25281",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Da_Lat",
+      "wikipediaExtract": "Da Lat, or Dalat, is a former city in Vietnam and the former capital of Lâm Đồng Province. It is the largest city of the Central Highlands region in Vietnam but ceased to exist as a municipal city on 1 July 2025, following the elimination of district-level units in Vietnam. The city is located 1,500 m (4,900 ft) above sea level on the Langbiang Plateau.",
+      "elevationM": 1500,
+      "population": 406105,
+      "coordinates": {
+        "lat": 11.94,
+        "lng": 108.4375
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Xuan_Huong_Lake_11.jpg/1280px-Xuan_Huong_Lake_11.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Xuan_Huong_Lake_11.jpg/500px-Xuan_Huong_Lake_11.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Xuan Huong Lake 11",
+        "author": "Diane Selwyn",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xuan_Huong_Lake_11.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Dalat_market%2C_Vietnam.jpg/1280px-Dalat_market%2C_Vietnam.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Dalat_market%2C_Vietnam.jpg/500px-Dalat_market%2C_Vietnam.jpg",
+        "width": 1280,
+        "height": 865,
+        "title": "Dalat market, Vietnam",
+        "author": "Roy Kim",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dalat_market,_Vietnam.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Cathedral_of_Da_Lat_05.jpg/1280px-Cathedral_of_Da_Lat_05.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Cathedral_of_Da_Lat_05.jpg/500px-Cathedral_of_Da_Lat_05.jpg",
+        "width": 1280,
+        "height": 1520,
+        "title": "Cathedral of Da Lat 05",
+        "author": "Diane Selwyn (talk)",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Da_Lat_05.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Da_Lat_-_Silkworms_eating_mulberry_leaves.jpg/1280px-Da_Lat_-_Silkworms_eating_mulberry_leaves.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Da_Lat_-_Silkworms_eating_mulberry_leaves.jpg/500px-Da_Lat_-_Silkworms_eating_mulberry_leaves.jpg",
+        "width": 1280,
+        "height": 1052,
+        "title": "Da Lat - Silkworms eating mulberry leaves",
+        "author": "P. Hughes",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Da_Lat_-_Silkworms_eating_mulberry_leaves.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
+  "da-nang": {
+    "facts": {
+      "wikidataId": "Q25282",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Da_Nang",
+      "wikipediaExtract": "Da Nang (Vietnamese: Đà Nẵng, pronounced [ɗa˨˩ naŋ˨˩˦ˀ]), also written unspaced as Danang, is the fourth largest city in Vietnam by population and the second largest by geographical area and located in the South Central Coast and Central Highlands. As one of the country's nine centrally-governed cities, it falls under the administration of the central government. Da Nang's port and its location on National Route 1 and the North–South Railway makes it a transport hub.",
+      "elevationM": 19,
+      "population": 2819900,
+      "populationYear": 2024,
+      "coordinates": {
+        "lat": 16.06944,
+        "lng": 108.20972
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Dragon_Bridge%2C_Da_Nang_during_day_-_20230819_%28cropped%29.jpg/1280px-Dragon_Bridge%2C_Da_Nang_during_day_-_20230819_%28cropped%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Dragon_Bridge%2C_Da_Nang_during_day_-_20230819_%28cropped%29.jpg/500px-Dragon_Bridge%2C_Da_Nang_during_day_-_20230819_%28cropped%29.jpg",
+        "width": 1280,
+        "height": 670,
+        "title": "Dragon Bridge, Da Nang during day - 20230819 (cropped)",
+        "author": "Somerset999",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dragon_Bridge,_Da_Nang_during_day_-_20230819_(cropped).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Dragon_bridge_from_above.png/1280px-Dragon_bridge_from_above.png",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Dragon_bridge_from_above.png/500px-Dragon_bridge_from_above.png",
+        "width": 1280,
+        "height": 853,
+        "title": "Dragon bridge from above",
+        "author": "Cuong Tran",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dragon_bridge_from_above.png"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Stone_sculpture%2C_Ngu_Hanh_Son%2C_Da_Nang_%2849373943711%29.jpg/1280px-Stone_sculpture%2C_Ngu_Hanh_Son%2C_Da_Nang_%2849373943711%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Stone_sculpture%2C_Ngu_Hanh_Son%2C_Da_Nang_%2849373943711%29.jpg/500px-Stone_sculpture%2C_Ngu_Hanh_Son%2C_Da_Nang_%2849373943711%29.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Stone sculpture, Ngu Hanh Son, Da Nang (49373943711)",
+        "author": "Martin Lewison from Forest Hills, NY, U.S.A.",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stone_sculpture,_Ngu_Hanh_Son,_Da_Nang_(49373943711).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Y_Pha_Nho_Cemetery_tombs.jpg/1280px-Y_Pha_Nho_Cemetery_tombs.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Y_Pha_Nho_Cemetery_tombs.jpg/500px-Y_Pha_Nho_Cemetery_tombs.jpg",
+        "width": 1280,
+        "height": 2276,
+        "title": "Y Pha Nho Cemetery tombs",
+        "author": "Bánhmỳchảo",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Y_Pha_Nho_Cemetery_tombs.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "dachstein": {
     "facts": {
@@ -8402,6 +9030,30 @@
       }
     ],
     "importedAt": "2026-12-17"
+  },
+  "dong-van-karst-plateau": {
+    "facts": {
+      "wikidataId": "Q10744325",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Dong_Van_Karst_Plateau_Geopark",
+      "wikipediaExtract": "Dong Van Karst Plateau Geopark (Vietnamese: Cao nguyên đá Đồng Văn) is a geopark in northern Vietnam. It shares border with China in the north. It is a member of the UNESCO Global Geoparks Network and Asia Pacific Geoparks Network, officially since October 3, 2010.",
+      "coordinates": {
+        "lat": 23.19222,
+        "lng": 105.19694
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/SaPhin_HaGiang_Vietnam.JPG/1280px-SaPhin_HaGiang_Vietnam.JPG",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/SaPhin_HaGiang_Vietnam.JPG/500px-SaPhin_HaGiang_Vietnam.JPG",
+        "width": 1280,
+        "height": 799,
+        "title": "SaPhin HaGiang Vietnam",
+        "author": "BacLuong at Vietnamese Wikipedia",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:SaPhin_HaGiang_Vietnam.JPG"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "dresden": {
     "facts": {
@@ -10069,6 +10721,65 @@
     "media": [],
     "importedAt": "2026-12-20"
   },
+  "fansipan": {
+    "facts": {
+      "wikidataId": "Q123782",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Fansipan",
+      "wikipediaExtract": "Fansipan (Vietnamese: Phan Xi Păng IPA: [fān.ʂī.pɐ̄ŋ], ) is a mountain in Vietnam. Its height was originally measured at 3,143 metres (10,312 ft) in 1909, but this value was later adjusted to 3,147.3 metres (10,326 ft). It is the highest mountain on the Indochinese peninsula (comprising Vietnam, Laos, and Cambodia), hence its nickname, \"the Roof of Indochina\".",
+      "elevationM": 3143,
+      "coordinates": {
+        "lat": 22.30333,
+        "lng": 103.77531
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Forests_in_the_Ho%C3%A0ng_Li%C3%AAn_S%C6%A1n_mountains_1.jpg/1280px-Forests_in_the_Ho%C3%A0ng_Li%C3%AAn_S%C6%A1n_mountains_1.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Forests_in_the_Ho%C3%A0ng_Li%C3%AAn_S%C6%A1n_mountains_1.jpg/500px-Forests_in_the_Ho%C3%A0ng_Li%C3%AAn_S%C6%A1n_mountains_1.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Forests in the Hoàng Liên Sơn mountains 1",
+        "author": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Forests_in_the_Ho%C3%A0ng_Li%C3%AAn_S%C6%A1n_mountains_1.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Fansipan_Summit.jpg/1280px-Fansipan_Summit.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Fansipan_Summit.jpg/500px-Fansipan_Summit.jpg",
+        "width": 1280,
+        "height": 1158,
+        "title": "Fansipan Summit",
+        "author": "Isderion (talk)",
+        "license": "CC BY-SA 3.0 de",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fansipan_Summit.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Fansipan_Cable_Car_in_the_fog.jpg/1280px-Fansipan_Cable_Car_in_the_fog.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Fansipan_Cable_Car_in_the_fog.jpg/500px-Fansipan_Cable_Car_in_the_fog.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Fansipan Cable Car in the fog",
+        "author": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fansipan_Cable_Car_in_the_fog.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Fansipan_Cable_Car_Flowers_Field.png/1280px-Fansipan_Cable_Car_Flowers_Field.png",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Fansipan_Cable_Car_Flowers_Field.png/500px-Fansipan_Cable_Car_Flowers_Field.png",
+        "width": 1280,
+        "height": 799,
+        "title": "Fansipan Cable Car Flowers Field",
+        "author": "Vivu Vietnam",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fansipan_Cable_Car_Flowers_Field.png"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "ferrari-world": {
     "facts": {
       "wikidataId": "Q673656",
@@ -11476,6 +12187,64 @@
     ],
     "importedAt": "2026-12-18"
   },
+  "golden-bridge-vietnam": {
+    "facts": {
+      "wikidataId": "Q55954790",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Golden_Bridge_(Vietnam)",
+      "wikipediaExtract": "The Golden Bridge (Vietnamese: Cầu Vàng) is a 150-metre-long (490 ft) pedestrian bridge in the Bà Nà Hills resort, in the Hòa Vang district of Da Nang, Vietnam. It is designed to connect the cable car station with the gardens (avoiding a steep incline) and to provide a scenic overlook and tourist attraction. The bridge loops nearly back around to itself and has two giant hands, constructed of fibreglass and wire mesh, designed to appear like stone hands that support the structure.",
+      "coordinates": {
+        "lat": 15.99486,
+        "lng": 107.99625
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Golden_Bridge_Vietnam.jpg/1280px-Golden_Bridge_Vietnam.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Golden_Bridge_Vietnam.jpg/500px-Golden_Bridge_Vietnam.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Golden Bridge Vietnam",
+        "author": "Deerpeter / Stadsfotos.nl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_Bridge_Vietnam.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/The_Golden_Bridge%2C_Ba_Na_Hills%2C_Vietnam.jpg/1280px-The_Golden_Bridge%2C_Ba_Na_Hills%2C_Vietnam.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/The_Golden_Bridge%2C_Ba_Na_Hills%2C_Vietnam.jpg/500px-The_Golden_Bridge%2C_Ba_Na_Hills%2C_Vietnam.jpg",
+        "width": 1280,
+        "height": 912,
+        "title": "The Golden Bridge, Ba Na Hills, Vietnam",
+        "author": ". Ray in Manila",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Golden_Bridge,_Ba_Na_Hills,_Vietnam.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Golden_Bridge_Da_Nang.jpg/1280px-Golden_Bridge_Da_Nang.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Golden_Bridge_Da_Nang.jpg/500px-Golden_Bridge_Da_Nang.jpg",
+        "width": 1280,
+        "height": 1262,
+        "title": "Golden Bridge Da Nang",
+        "author": "Vivu Vietnam",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_Bridge_Da_Nang.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Golden_Bridge_Ba_Na_Hills_aerial_sunset_Da_Nang_Vietnam.jpg/1280px-Golden_Bridge_Ba_Na_Hills_aerial_sunset_Da_Nang_Vietnam.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Golden_Bridge_Ba_Na_Hills_aerial_sunset_Da_Nang_Vietnam.jpg/500px-Golden_Bridge_Ba_Na_Hills_aerial_sunset_Da_Nang_Vietnam.jpg",
+        "width": 1280,
+        "height": 1792,
+        "title": "Golden Bridge Ba Na Hills aerial sunset Da Nang Vietnam",
+        "author": "Vivu Vietnam",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_Bridge_Ba_Na_Hills_aerial_sunset_Da_Nang_Vietnam.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "golden-triangle": {
     "facts": {
       "wikidataId": "Q815470",
@@ -12336,6 +13105,148 @@
     ],
     "importedAt": "2026-12-17"
   },
+  "ha-giang": {
+    "facts": {
+      "wikidataId": "Q36685",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/H%C3%A0_Giang_province",
+      "wikipediaExtract": "Hà Giang was a province in the Northeast region of Vietnam. It was located in the far north of the country, and contains Vietnam's northernmost point. It shared a 270 km long border with Yunnan province of southern China, and thus was known as Vietnam's final frontier.",
+      "elevationM": 93,
+      "population": 892720,
+      "populationYear": 2022,
+      "coordinates": {
+        "lat": 22.75,
+        "lng": 105
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Ha_Giang_Vietnam.JPG/1280px-Ha_Giang_Vietnam.JPG",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Ha_Giang_Vietnam.JPG/500px-Ha_Giang_Vietnam.JPG",
+        "width": 1280,
+        "height": 960,
+        "title": "Ha Giang Vietnam",
+        "author": "Nguyễn Vũ Hiệp",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ha_Giang_Vietnam.JPG"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Ha_Giang_rizieres_bis.jpg/1280px-Ha_Giang_rizieres_bis.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Ha_Giang_rizieres_bis.jpg/500px-Ha_Giang_rizieres_bis.jpg",
+        "width": 1280,
+        "height": 631,
+        "title": "Ha Giang rizieres bis",
+        "author": "Velvet",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ha_Giang_rizieres_bis.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Marshal_Foch_at_Mt._Vernon%2C_%28Virginia%29_LCCN2016823855.jpg/1280px-Marshal_Foch_at_Mt._Vernon%2C_%28Virginia%29_LCCN2016823855.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Marshal_Foch_at_Mt._Vernon%2C_%28Virginia%29_LCCN2016823855.jpg/500px-Marshal_Foch_at_Mt._Vernon%2C_%28Virginia%29_LCCN2016823855.jpg",
+        "width": 1280,
+        "height": 970,
+        "title": "Marshal Foch at Mt. Vernon, (Virginia) LCCN2016823855",
+        "author": "National Photo Company Collection",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marshal_Foch_at_Mt._Vernon,_(Virginia)_LCCN2016823855.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Misty_mountains_and_hills_in_the_Ha_Giang_province_in_2014_38.jpg/1280px-Misty_mountains_and_hills_in_the_Ha_Giang_province_in_2014_38.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Misty_mountains_and_hills_in_the_Ha_Giang_province_in_2014_38.jpg/500px-Misty_mountains_and_hills_in_the_Ha_Giang_province_in_2014_38.jpg",
+        "width": 1280,
+        "height": 721,
+        "title": "Misty mountains and hills in the Ha Giang province in 2014 38",
+        "author": "Vuong Tri Binh",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Misty_mountains_and_hills_in_the_Ha_Giang_province_in_2014_38.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
+  "ha-long": {
+    "facts": {
+      "wikidataId": "Q141238874",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/H%E1%BA%A1_Long",
+      "wikipediaExtract": "Hạ Long is a ward serving as the administrative center of Quảng Ninh, Vietnam. The ward inherited its name from the former city of Hạ Long, which was formerly the provincial capital of Quảng Ninh Province.",
+      "coordinates": {
+        "lat": 20.94156,
+        "lng": 107.11454
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Quang_Ninh_Museum_facade_2.jpg/1280px-Quang_Ninh_Museum_facade_2.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Quang_Ninh_Museum_facade_2.jpg/500px-Quang_Ninh_Museum_facade_2.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Quang Ninh Museum facade 2",
+        "author": "Hoangkid",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quang_Ninh_Museum_facade_2.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
+  "ha-long-bay": {
+    "facts": {
+      "wikidataId": "Q190128",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/H%E1%BA%A1_Long_Bay",
+      "wikipediaExtract": "Hạ Long Bay or Halong Bay (Vietnamese: Vịnh Hạ Long, pronounced [vînˀ hâːˀ lawŋm] ) is a bay located in Northeastern Vietnam, administered by the city of Quảng Ninh. The name Hạ Long means \"descending dragon\". It features thousands of limestone karsts and islets in various shapes and sizes, for which it is listed as a UNESCO World Heritage Site and a popular travel destination.",
+      "coordinates": {
+        "lat": 20.9,
+        "lng": 107.2
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ha_Long_Bay_in_2019.jpg/1280px-Ha_Long_Bay_in_2019.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ha_Long_Bay_in_2019.jpg/500px-Ha_Long_Bay_in_2019.jpg",
+        "width": 1280,
+        "height": 898,
+        "title": "Ha Long Bay in 2019",
+        "author": "Taewangkorea",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_in_2019.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Halong_Bay_in_Vietnam.jpg/1280px-Halong_Bay_in_Vietnam.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Halong_Bay_in_Vietnam.jpg/500px-Halong_Bay_in_Vietnam.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Halong Bay in Vietnam",
+        "author": "Thomas Hirsch / User:Ravn",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Halong_Bay_in_Vietnam.jpg"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Halong_ensemble_%28colour_corrected%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Halong_ensemble_%28colour_corrected%29.jpg/500px-Halong_ensemble_%28colour_corrected%29.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Halong ensemble (colour corrected)",
+        "author": "Thierry Boriecolour adjusted by Lycaon",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Halong_ensemble_(colour_corrected).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Bai_Chay_beach%2C_Ha_Long%2C_Vietnam%2C_20240129_0915_3958.jpg/1280px-Bai_Chay_beach%2C_Ha_Long%2C_Vietnam%2C_20240129_0915_3958.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Bai_Chay_beach%2C_Ha_Long%2C_Vietnam%2C_20240129_0915_3958.jpg/500px-Bai_Chay_beach%2C_Ha_Long%2C_Vietnam%2C_20240129_0915_3958.jpg",
+        "width": 1280,
+        "height": 855,
+        "title": "Bai Chay beach, Ha Long, Vietnam, 20240129 0915 3958",
+        "author": "Jakub Hałun",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bai_Chay_beach,_Ha_Long,_Vietnam,_20240129_0915_3958.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "haarlem": {
     "facts": {
       "wikidataId": "Q9920",
@@ -12453,6 +13364,65 @@
       }
     ],
     "importedAt": "2026-12-18"
+  },
+  "hai-van-pass": {
+    "facts": {
+      "wikidataId": "Q1477078",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/H%E1%BA%A3i_V%C3%A2n_Pass",
+      "wikipediaExtract": "The Hải Vân Pass (Vietnamese: Đèo Hải Vân, IPA: [ɗɛ̂w ha᷉ːj vən], 'ocean cloud pass'), is an approximately 21-kilometre (13 mi) long mountain pass on National Route 1 in Vietnam. It traverses a spur of the larger Annamite Range that juts into the South China Sea on the border of Đà Nẵng and Huế, near Bạch Mã National Park. Its name refers to the mists that rise from the sea, reducing visibility.",
+      "elevationM": 496,
+      "coordinates": {
+        "lat": 16.1875,
+        "lng": 108.13083
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Hai_Van_Pass_under_fog%2C_Vietnam.jpg/1280px-Hai_Van_Pass_under_fog%2C_Vietnam.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Hai_Van_Pass_under_fog%2C_Vietnam.jpg/500px-Hai_Van_Pass_under_fog%2C_Vietnam.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Hai Van Pass under fog, Vietnam",
+        "author": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hai_Van_Pass_under_fog,_Vietnam.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Hai_Van_Pass.jpg/1280px-Hai_Van_Pass.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Hai_Van_Pass.jpg/500px-Hai_Van_Pass.jpg",
+        "width": 1280,
+        "height": 720,
+        "title": "Hai Van Pass",
+        "author": "Andre Hospers",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hai_Van_Pass.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Ecocide_by_Vingroup.jpg/1280px-Ecocide_by_Vingroup.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Ecocide_by_Vingroup.jpg/500px-Ecocide_by_Vingroup.jpg",
+        "width": 1280,
+        "height": 1707,
+        "title": "Ecocide by Vingroup",
+        "author": "Bánhmỳchảo",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ecocide_by_Vingroup.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Hai_Van_Pass%2C_Vietnam%2C_US_military_bunker.jpg/1280px-Hai_Van_Pass%2C_Vietnam%2C_US_military_bunker.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Hai_Van_Pass%2C_Vietnam%2C_US_military_bunker.jpg/500px-Hai_Van_Pass%2C_Vietnam%2C_US_military_bunker.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Hai Van Pass, Vietnam, US military bunker",
+        "author": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hai_Van_Pass,_Vietnam,_US_military_bunker.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "hakgala-botanical-garden": {
     "facts": {
@@ -12711,6 +13681,124 @@
       }
     ],
     "importedAt": "2026-12-20"
+  },
+  "hanoi": {
+    "facts": {
+      "wikidataId": "Q1858",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Hanoi",
+      "wikipediaExtract": "Hanoi ( ha-NOY; Vietnamese: Hà Nội, pronounced [haː˨˩ noj˧˨ʔ] ) is the capital and second-most populous centrally-governed city of Vietnam. It covers an area of 3,358.6 km2 (1,296.8 mi2), and as of 2026 has a population of 8.7 million. Hanoi had the second-highest gross regional domestic product of all Vietnamese provinces and centrally-governed cities at US$48 billion in 2023, behind Ho Chi Minh City.",
+      "elevationM": 16,
+      "population": 8717600,
+      "populationYear": 2024,
+      "coordinates": {
+        "lat": 21.0245,
+        "lng": 105.84117
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Hanoi_skyline_with_Ba_Vi_Mountain.jpg/1280px-Hanoi_skyline_with_Ba_Vi_Mountain.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Hanoi_skyline_with_Ba_Vi_Mountain.jpg/500px-Hanoi_skyline_with_Ba_Vi_Mountain.jpg",
+        "width": 1280,
+        "height": 683,
+        "title": "Hanoi skyline with Ba Vi Mountain",
+        "author": "Quangnlnhe182394",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanoi_skyline_with_Ba_Vi_Mountain.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Hanoi_Skyline_-_NKS.jpg/1280px-Hanoi_Skyline_-_NKS.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Hanoi_Skyline_-_NKS.jpg/500px-Hanoi_Skyline_-_NKS.jpg",
+        "width": 1280,
+        "height": 720,
+        "title": "Hanoi Skyline - NKS",
+        "author": "NKSTTSSHNVN",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanoi_Skyline_-_NKS.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Th%C3%A1p_R%C3%B9a_-_NKS.jpg/1280px-Th%C3%A1p_R%C3%B9a_-_NKS.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Th%C3%A1p_R%C3%B9a_-_NKS.jpg/500px-Th%C3%A1p_R%C3%B9a_-_NKS.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Tháp Rùa - NKS",
+        "author": "NKSTTSSHNVN",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A1p_R%C3%B9a_-_NKS.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Hanoi_Opera_House%2C_24_December_2016.jpg/1280px-Hanoi_Opera_House%2C_24_December_2016.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Hanoi_Opera_House%2C_24_December_2016.jpg/500px-Hanoi_Opera_House%2C_24_December_2016.jpg",
+        "width": 1280,
+        "height": 856,
+        "title": "Hanoi Opera House, 24 December 2016",
+        "author": "xiquinhosilva",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanoi_Opera_House,_24_December_2016.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
+  "hanoi-opera-house": {
+    "facts": {
+      "wikidataId": "Q1186043",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Hanoi_Opera_House",
+      "wikipediaExtract": "The Hanoi Opera House (French: Opéra de Hanoï), or the Grand Opera House (French: Grand Opéra, Vietnamese: Nhà hát Lớn Hà Nội) is an opera house in central Hanoi, Vietnam. It is located at August Revolution Square, anchoring the head of Tràng Tiền street. Originally built by the French colonial administration as the Hanoi Municipal Theater (French: Théâtre municipal de Hanoï, Vietnamese: Nhà hát Thành phố Hà Nội) between 1901 and 1911, it is one of three opera houses built during the colonial period in French Indochina, alongside the Haiphong Opera House and Saigon Opera House.",
+      "coordinates": {
+        "lat": 21.02417,
+        "lng": 105.85778
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Hanoi_Opera_House%2C_24_December_2016.jpg/1280px-Hanoi_Opera_House%2C_24_December_2016.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Hanoi_Opera_House%2C_24_December_2016.jpg/500px-Hanoi_Opera_House%2C_24_December_2016.jpg",
+        "width": 1280,
+        "height": 856,
+        "title": "Hanoi Opera House, 24 December 2016",
+        "author": "xiquinhosilva",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanoi_Opera_House,_24_December_2016.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Hano%C3%AF_-_Rue_Paul_Bert.jpg/1280px-Hano%C3%AF_-_Rue_Paul_Bert.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Hano%C3%AF_-_Rue_Paul_Bert.jpg/500px-Hano%C3%AF_-_Rue_Paul_Bert.jpg",
+        "width": 1280,
+        "height": 818,
+        "title": "Hanoï - Rue Paul Bert",
+        "author": "Pierre Dieulefils",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hano%C3%AF_-_Rue_Paul_Bert.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Hanoi_-_Opera_House_02.jpg/1280px-Hanoi_-_Opera_House_02.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Hanoi_-_Opera_House_02.jpg/500px-Hanoi_-_Opera_House_02.jpg",
+        "width": 1280,
+        "height": 927,
+        "title": "Hanoi - Opera House 02",
+        "author": "P. Hughes",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanoi_-_Opera_House_02.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Opera_House%2C_Hanoi_%284855950045%29.jpg/1280px-Opera_House%2C_Hanoi_%284855950045%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Opera_House%2C_Hanoi_%284855950045%29.jpg/500px-Opera_House%2C_Hanoi_%284855950045%29.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Opera House, Hanoi (4855950045)",
+        "author": "Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Opera_House,_Hanoi_(4855950045).jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "haputale": {
     "facts": {
@@ -13404,6 +14492,240 @@
     ],
     "importedAt": "2026-12-20"
   },
+  "ho-chi-minh-city": {
+    "facts": {
+      "wikidataId": "Q1854",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Ho_Chi_Minh_City",
+      "wikipediaExtract": "Ho Chi Minh City (HCMC; Vietnamese: Thành phố Hồ Chí Minh, [tʰaɲ˨˩ fow˦˥ ho˨˩ cɪj˦˥ mɨn˧˧] ), formerly officially known as Saigon (Sài Gòn, [ʂaj˨˩ ɣɔŋ˨˩]), and still commonly referred to by that name in everyday usage, is the most populous city of Vietnam, with a population of more than 14 million in 2025. Its geography is defined by rivers and canals, of which the largest is the Saigon River. As the biggest financial centre of Vietnam, Ho Chi Minh City has the largest gross regional domestic product out of all Vietnamese provinces and municipalities, contributing around a quarter of the country's total GDP. It is the busiest international transport hub in Vietnam, with Tân Sơn Nhất International Airport accounting for nearly half of all international arrivals to Vietnam, and the Port of Saigon among the busiest container ports in Southeast Asia.",
+      "elevationM": 13,
+      "population": 14002598,
+      "populationYear": 2024,
+      "coordinates": {
+        "lat": 10.77556,
+        "lng": 106.70194
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Ho_Chi_Minh_City%2C_City_Hall%2C_2020-01_CN-03.jpg/1280px-Ho_Chi_Minh_City%2C_City_Hall%2C_2020-01_CN-03.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Ho_Chi_Minh_City%2C_City_Hall%2C_2020-01_CN-03.jpg/500px-Ho_Chi_Minh_City%2C_City_Hall%2C_2020-01_CN-03.jpg",
+        "width": 1280,
+        "height": 982,
+        "title": "Ho Chi Minh City, City Hall, 2020-01 CN-03",
+        "author": "Steffen Schmitz (more photos)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City,_City_Hall,_2020-01_CN-03.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Independence_Palace_or_Reunification_Palace_%2812110625233%29.jpg/1280px-Independence_Palace_or_Reunification_Palace_%2812110625233%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Independence_Palace_or_Reunification_Palace_%2812110625233%29.jpg/500px-Independence_Palace_or_Reunification_Palace_%2812110625233%29.jpg",
+        "width": 1280,
+        "height": 720,
+        "title": "Independence Palace or Reunification Palace (12110625233)",
+        "author": "Clay Gilliland",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Independence_Palace_or_Reunification_Palace_(12110625233).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Ho_Chi_Minh_City_Skyline.jpg/1280px-Ho_Chi_Minh_City_Skyline.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Ho_Chi_Minh_City_Skyline.jpg/500px-Ho_Chi_Minh_City_Skyline.jpg",
+        "width": 1280,
+        "height": 573,
+        "title": "Ho Chi Minh City Skyline",
+        "author": "Pimnl",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City_Skyline.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Thay_Tieu_2_bridge%2C_Phu_My_Hung.JPG/1280px-Thay_Tieu_2_bridge%2C_Phu_My_Hung.JPG",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Thay_Tieu_2_bridge%2C_Phu_My_Hung.JPG/500px-Thay_Tieu_2_bridge%2C_Phu_My_Hung.JPG",
+        "width": 1280,
+        "height": 574,
+        "title": "Thay Tieu 2 bridge, Phu My Hung",
+        "author": "Prenn",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thay_Tieu_2_bridge,_Phu_My_Hung.JPG"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
+  "ho-chi-minh-mausoleum": {
+    "facts": {
+      "wikidataId": "Q874234",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Ho_Chi_Minh_Mausoleum",
+      "wikipediaExtract": "The President Ho Chi Minh Mausoleum (Vietnamese: Lăng Chủ tịch Hồ Chí Minh, Lăng Bác) is a mausoleum which serves as the resting place of Vietnamese revolutionary leader and President Ho Chi Minh in Hanoi, Vietnam. It is a large building located in the center of Ba Đình Square, where Ho, Chairman of the Workers' Party of Vietnam from 1951 until his death in 1969, read the Declaration of Independence on September 2, 1945, establishing the Democratic Republic of Vietnam. It is open to the public every morning except Monday and Friday.",
+      "coordinates": {
+        "lat": 21.03667,
+        "lng": 105.83472
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/L%C4%83ng_B%C3%A1c_-_NKS.jpg/1280px-L%C4%83ng_B%C3%A1c_-_NKS.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/L%C4%83ng_B%C3%A1c_-_NKS.jpg/500px-L%C4%83ng_B%C3%A1c_-_NKS.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Lăng Bác - NKS",
+        "author": "NKSTTSSHNVN",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%C4%83ng_B%C3%A1c_-_NKS.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Ho_chi_minh_mausoleum.jpg/1280px-Ho_chi_minh_mausoleum.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Ho_chi_minh_mausoleum.jpg/500px-Ho_chi_minh_mausoleum.jpg",
+        "width": 1280,
+        "height": 846,
+        "title": "Ho chi minh mausoleum",
+        "author": "Gregor Dodson",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ho_chi_minh_mausoleum.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Hanoi_Vietnam_Mausoleum-of-Ho-Chi-Minh-02.jpg/1280px-Hanoi_Vietnam_Mausoleum-of-Ho-Chi-Minh-02.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Hanoi_Vietnam_Mausoleum-of-Ho-Chi-Minh-02.jpg/500px-Hanoi_Vietnam_Mausoleum-of-Ho-Chi-Minh-02.jpg",
+        "width": 1280,
+        "height": 1920,
+        "title": "Hanoi Vietnam Mausoleum-of-Ho-Chi-Minh-02",
+        "author": "CEphoto, Uwe Aranas",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanoi_Vietnam_Mausoleum-of-Ho-Chi-Minh-02.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Hanoi_Vietnam_Mausoleum-of-Ho-Chi-Minh-01.jpg/1280px-Hanoi_Vietnam_Mausoleum-of-Ho-Chi-Minh-01.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Hanoi_Vietnam_Mausoleum-of-Ho-Chi-Minh-01.jpg/500px-Hanoi_Vietnam_Mausoleum-of-Ho-Chi-Minh-01.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Hanoi Vietnam Mausoleum-of-Ho-Chi-Minh-01",
+        "author": "CEphoto, Uwe Aranas",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanoi_Vietnam_Mausoleum-of-Ho-Chi-Minh-01.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
+  "hoa-lo-prison": {
+    "facts": {
+      "wikidataId": "Q1359941",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/H%E1%BB%8Fa_L%C3%B2_Prison",
+      "wikipediaExtract": "Hỏa Lò Prison (Vietnamese: [hwâː lɔ̀], Nhà tù Hỏa Lò; French: Prison Hỏa Lò) was a prison in Hanoi originally used by the French colonists in Indochina for political prisoners, and later by North Vietnam for U.S. prisoners of war during the Vietnam War. During this later period, it was known to American POWs as the \"Hanoi Hilton\". Following Operation Homecoming, the prison was used to incarcerate Vietnamese dissidents until its demolition between 1993 and 1994.",
+      "coordinates": {
+        "lat": 21.02528,
+        "lng": 105.84639
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/HanoiHilton.jpg/1280px-HanoiHilton.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/HanoiHilton.jpg/500px-HanoiHilton.jpg",
+        "width": 1280,
+        "height": 1015,
+        "title": "HanoiHilton",
+        "author": "Unknown author",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HanoiHilton.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Brief_von_Monika_Schwinn_an_die_Gef%C3%A4ngnisdirektion.jpg/1280px-Brief_von_Monika_Schwinn_an_die_Gef%C3%A4ngnisdirektion.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Brief_von_Monika_Schwinn_an_die_Gef%C3%A4ngnisdirektion.jpg/500px-Brief_von_Monika_Schwinn_an_die_Gef%C3%A4ngnisdirektion.jpg",
+        "width": 1280,
+        "height": 1707,
+        "title": "Brief von Monika Schwinn an die Gefängnisdirektion",
+        "author": "Götzge",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brief_von_Monika_Schwinn_an_die_Gef%C3%A4ngnisdirektion.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Maison-centrale.jpeg/1280px-Maison-centrale.jpeg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Maison-centrale.jpeg/500px-Maison-centrale.jpeg",
+        "width": 1280,
+        "height": 960,
+        "title": "Maison-centrale",
+        "author": "Unknown author",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maison-centrale.jpeg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Hoa_Lo_Prison_%28Maison_Centrale%29%2C_Hanoi_%286923115824%29.jpg/1280px-Hoa_Lo_Prison_%28Maison_Centrale%29%2C_Hanoi_%286923115824%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Hoa_Lo_Prison_%28Maison_Centrale%29%2C_Hanoi_%286923115824%29.jpg/500px-Hoa_Lo_Prison_%28Maison_Centrale%29%2C_Hanoi_%286923115824%29.jpg",
+        "width": 1280,
+        "height": 720,
+        "title": "Hoa Lo Prison (Maison Centrale), Hanoi (6923115824)",
+        "author": "David McKelvey from Brisbane, Australia",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hoa_Lo_Prison_(Maison_Centrale),_Hanoi_(6923115824).jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
+  "hoan-kiem-lake": {
+    "facts": {
+      "wikidataId": "Q1151254",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Ho%C3%A0n_Ki%E1%BA%BFm_Lake",
+      "wikipediaExtract": "Hoàn Kiếm Lake (Vietnamese: Hồ Hoàn Kiếm, chữ Hán: 湖還劍, meaning \"Lake of the Returned Sword\" or \"Lake of the Restored Sword\"), also known as Sword Lake (Hồ Gươm) or Tả Vọng Lake (Hồ Tả Vọng), is a fresh water lake, measuring some 12 ha in the historical center of Hanoi, the capital city of Vietnam. In the past, the lake was variously named \"Lục Thủy Lake\" (Vietnamese: Hồ Lục Thủy, meaning \"Green Water Lake\" - aptly named for the water's color) or \"Thủy Quân Lake\" (Vietnamese: Hồ Thủy Quân, meaning \"Mariner's Lake\"). The lake is one of the major scenic spots in the city and serves as a focal point for its public life.",
+      "coordinates": {
+        "lat": 21.02889,
+        "lng": 105.8525
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Ho_Hoan_Kiem_%2813574475044%29.jpg/1280px-Ho_Hoan_Kiem_%2813574475044%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Ho_Hoan_Kiem_%2813574475044%29.jpg/500px-Ho_Hoan_Kiem_%2813574475044%29.jpg",
+        "width": 1280,
+        "height": 720,
+        "title": "Ho Hoan Kiem (13574475044)",
+        "author": "Bem photography:",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ho_Hoan_Kiem_(13574475044).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Thap_Rua.jpg/1280px-Thap_Rua.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Thap_Rua.jpg/500px-Thap_Rua.jpg",
+        "width": 1280,
+        "height": 1100,
+        "title": "Thap Rua",
+        "author": "Cyril Doussin from London, United Kingdom",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thap_Rua.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Hanoi%2C_Vietnam%2C_Sunset_at_Hoan_Kiem_Lake.jpg/1280px-Hanoi%2C_Vietnam%2C_Sunset_at_Hoan_Kiem_Lake.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Hanoi%2C_Vietnam%2C_Sunset_at_Hoan_Kiem_Lake.jpg/500px-Hanoi%2C_Vietnam%2C_Sunset_at_Hoan_Kiem_Lake.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Hanoi, Vietnam, Sunset at Hoan Kiem Lake",
+        "author": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanoi,_Vietnam,_Sunset_at_Hoan_Kiem_Lake.jpg"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/August_2003_Hoan_Kiem_2.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/August_2003_Hoan_Kiem_2.jpg/500px-August_2003_Hoan_Kiem_2.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "August 2003 Hoan Kiem 2",
+        "author": "Syced",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:August_2003_Hoan_Kiem_2.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "hochosterwitz-castle": {
     "facts": {
       "wikidataId": "Q679248",
@@ -13812,6 +15134,64 @@
     ],
     "importedAt": "2026-12-18"
   },
+  "hoi-an": {
+    "facts": {
+      "wikidataId": "Q5965459",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/H%E1%BB%99i_An_Ancient_Town",
+      "wikipediaExtract": "Hoi An Ancient Town (Vietnamese: Phố cổ Hội An) is a heritage site and ancient trading post located in Hoi An, which served as an important trading post for foreign traders to Vietnam from the 15th until the 19th century, the status of which is still partly maintained by the newer city today. The ancient town contains a network of buildings and structures, consisting of 1360 ancient and unique monuments & heritage sites, including 1068 preserved houses and the Japanese Bridge. This ancient town is currently listed as a UNESCO World Heritage Site, having been listed as one starting from December 12, 1999.",
+      "coordinates": {
+        "lat": 15.87714,
+        "lng": 108.32863
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/10549-Hoi-An_%2837621348460%29.jpg/1280px-10549-Hoi-An_%2837621348460%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/10549-Hoi-An_%2837621348460%29.jpg/500px-10549-Hoi-An_%2837621348460%29.jpg",
+        "width": 1280,
+        "height": 848,
+        "title": "10549-Hoi-An (37621348460)",
+        "author": "xiquinhosilva",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:10549-Hoi-An_(37621348460).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Boat_by_the_water_-_Hoi_An_%2816922189291%29.jpg/1280px-Boat_by_the_water_-_Hoi_An_%2816922189291%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Boat_by_the_water_-_Hoi_An_%2816922189291%29.jpg/500px-Boat_by_the_water_-_Hoi_An_%2816922189291%29.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Boat by the water - Hoi An (16922189291)",
+        "author": "Ryan Milani",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boat_by_the_water_-_Hoi_An_(16922189291).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/H%E1%BB%99i_An%2C_Ch%C3%B9a_C%E1%BA%A7u%2C_2020-01_CN-02.jpg/1280px-H%E1%BB%99i_An%2C_Ch%C3%B9a_C%E1%BA%A7u%2C_2020-01_CN-02.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/H%E1%BB%99i_An%2C_Ch%C3%B9a_C%E1%BA%A7u%2C_2020-01_CN-02.jpg/500px-H%E1%BB%99i_An%2C_Ch%C3%B9a_C%E1%BA%A7u%2C_2020-01_CN-02.jpg",
+        "width": 1280,
+        "height": 910,
+        "title": "Hội An, Chùa Cầu, 2020-01 CN-02",
+        "author": "Steffen Schmitz (more photos)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ch%C3%B9a_C%E1%BA%A7u,_2020-01_CN-02.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/2024-11-20_A_restaurant_in_Hoi_An_Old_Town_at_night_2.jpg/1280px-2024-11-20_A_restaurant_in_Hoi_An_Old_Town_at_night_2.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/2024-11-20_A_restaurant_in_Hoi_An_Old_Town_at_night_2.jpg/500px-2024-11-20_A_restaurant_in_Hoi_An_Old_Town_at_night_2.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "2024-11-20 A restaurant in Hoi An Old Town at night 2",
+        "author": "Alexkom000",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024-11-20_A_restaurant_in_Hoi_An_Old_Town_at_night_2.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "holy-trinity-column-olomouc": {
     "facts": {
       "wikidataId": "Q742362",
@@ -13976,6 +15356,67 @@
     ],
     "importedAt": "2026-12-20"
   },
+  "hue": {
+    "facts": {
+      "wikidataId": "Q36399",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Hu%E1%BA%BF",
+      "wikipediaExtract": "Huế, formerly Thừa Thiên Huế province, is a centrally-governed city in central Vietnam, located approximately at the center of the country, and a cultural, educational, and medical hub. It borders Quảng Trị to the north, Đà Nẵng to the south, Salavan and Sekong of Laos to the west and the South China Sea to the east. As one of the country's nine centrally-governed cities, it falls under the administration of the central government.",
+      "elevationM": 85,
+      "population": 1178600,
+      "populationYear": 2024,
+      "coordinates": {
+        "lat": 16.46389,
+        "lng": 107.58667
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Th%C3%A0nh_ph%E1%BB%91_Hu%E1%BA%BF_nh%C3%ACn_t%E1%BB%AB_tr%C3%AAn_cao_%282%29.jpg/1280px-Th%C3%A0nh_ph%E1%BB%91_Hu%E1%BA%BF_nh%C3%ACn_t%E1%BB%AB_tr%C3%AAn_cao_%282%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Th%C3%A0nh_ph%E1%BB%91_Hu%E1%BA%BF_nh%C3%ACn_t%E1%BB%AB_tr%C3%AAn_cao_%282%29.jpg/500px-Th%C3%A0nh_ph%E1%BB%91_Hu%E1%BA%BF_nh%C3%ACn_t%E1%BB%AB_tr%C3%AAn_cao_%282%29.jpg",
+        "width": 1280,
+        "height": 781,
+        "title": "Thành phố Huế nhìn từ trên cao (2)",
+        "author": "Lê Huy Hoàng Hải",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%A0nh_ph%E1%BB%91_Hu%E1%BA%BF_nh%C3%ACn_t%E1%BB%AB_tr%C3%AAn_cao_(2).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Vietnam%2C_Hue%2C_Imperial_City_of_Hue%2C_Enclosure.jpg/1280px-Vietnam%2C_Hue%2C_Imperial_City_of_Hue%2C_Enclosure.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Vietnam%2C_Hue%2C_Imperial_City_of_Hue%2C_Enclosure.jpg/500px-Vietnam%2C_Hue%2C_Imperial_City_of_Hue%2C_Enclosure.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Vietnam, Hue, Imperial City of Hue, Enclosure",
+        "author": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vietnam,_Hue,_Imperial_City_of_Hue,_Enclosure.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Phong_c%E1%BA%A3nh_%E1%BB%9F_L%C4%83ng_C%C3%B4.jpg/1280px-Phong_c%E1%BA%A3nh_%E1%BB%9F_L%C4%83ng_C%C3%B4.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Phong_c%E1%BA%A3nh_%E1%BB%9F_L%C4%83ng_C%C3%B4.jpg/500px-Phong_c%E1%BA%A3nh_%E1%BB%9F_L%C4%83ng_C%C3%B4.jpg",
+        "width": 1280,
+        "height": 928,
+        "title": "Phong cảnh ở Lăng Cô",
+        "author": "Bùi Thụy Đào Nguyên",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phong_c%E1%BA%A3nh_%E1%BB%9F_L%C4%83ng_C%C3%B4.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/D11H-345_k%C3%A9o_t%C3%A0u_kh%C3%A1ch_di_s%E1%BA%A3n_H%C4%901_%28Hu%E1%BA%BF_-_%C4%90%C3%A0_N%E1%BA%B5ng%29_%C4%91%C3%B3n_kh%C3%A1ch_tr%C3%AAn_%C4%91%C6%B0%E1%BB%9Dng_s%E1%BA%AFt_s%E1%BB%91_2_ga_Hu%E1%BA%BF_l%C3%BAc_06h44_s%C3%A1ng_ng%C3%A0y_Qu%E1%BB%91c_kh%C3%A1nh_02.09.2026.jpg/1280px-thumbnail.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/D11H-345_k%C3%A9o_t%C3%A0u_kh%C3%A1ch_di_s%E1%BA%A3n_H%C4%901_%28Hu%E1%BA%BF_-_%C4%90%C3%A0_N%E1%BA%B5ng%29_%C4%91%C3%B3n_kh%C3%A1ch_tr%C3%AAn_%C4%91%C6%B0%E1%BB%9Dng_s%E1%BA%AFt_s%E1%BB%91_2_ga_Hu%E1%BA%BF_l%C3%BAc_06h44_s%C3%A1ng_ng%C3%A0y_Qu%E1%BB%91c_kh%C3%A1nh_02.09.2026.jpg/500px-thumbnail.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "D11H-345 kéo tàu khách di sản HĐ1 (Huế - Đà Nẵng) đón khách trên đường sắt số 2 ga Huế lúc 06h44 sáng ngày Quốc khánh 02.09.2026",
+        "author": "Nguyenbaotrung725",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:D11H-345_k%C3%A9o_t%C3%A0u_kh%C3%A1ch_di_s%E1%BA%A3n_H%C4%901_(Hu%E1%BA%BF_-_%C4%90%C3%A0_N%E1%BA%B5ng)_%C4%91%C3%B3n_kh%C3%A1ch_tr%C3%AAn_%C4%91%C6%B0%E1%BB%9Dng_s%E1%BA%AFt_s%E1%BB%91_2_ga_Hu%E1%BA%BF_l%C3%BAc_06h44_s%C3%A1ng_ng%C3%A0y_Qu%E1%BB%91c_kh%C3%A1nh_02.09.2026.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "hulhumale": {
     "facts": {
       "wikidataId": "Q1636296",
@@ -14137,6 +15578,178 @@
       }
     ],
     "importedAt": "2026-12-20"
+  },
+  "imperial-citadel-of-thang-long": {
+    "facts": {
+      "wikidataId": "Q206219",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Imperial_Citadel_of_Th%C4%83ng_Long",
+      "wikipediaExtract": "The Imperial Citadel of Thăng Long (Vietnamese: Hoàng thành Thăng Long; chữ Hán: 皇城昇龍) is a complex of historic buildings associated with the history of Vietnam located in the centre of Hanoi, Vietnam. Its construction began in 1010 and was completed in early 1011 under the reign of Emperor Lý Thái Tổ of the Lý dynasty. Most of the existing structure is dated to the extensive reconstruction of the old Imperial Citadel ordered by Gia Long in 1805, but the Citadel (except for the North Gate and the Flag Tower) was largely demolished by the French to allow more land for offices and barracks.",
+      "coordinates": {
+        "lat": 21.0325,
+        "lng": 105.83972
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Lichsuhanoimoi.png/1280px-Lichsuhanoimoi.png",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Lichsuhanoimoi.png/500px-Lichsuhanoimoi.png",
+        "width": 1280,
+        "height": 512,
+        "title": "Lichsuhanoimoi",
+        "author": "Lachy70",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lichsuhanoimoi.png"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Main_Gate_-_Citadel_of_Hanoi.jpg/1280px-Main_Gate_-_Citadel_of_Hanoi.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Main_Gate_-_Citadel_of_Hanoi.jpg/500px-Main_Gate_-_Citadel_of_Hanoi.jpg",
+        "width": 1280,
+        "height": 362,
+        "title": "Main Gate - Citadel of Hanoi",
+        "author": "Grenouille vert",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Main_Gate_-_Citadel_of_Hanoi.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%C4%90oan_M%C3%B4n_Gate%2C_Citadel_of_Hanoi%2C_20240123_1036_3178.jpg/1280px-%C4%90oan_M%C3%B4n_Gate%2C_Citadel_of_Hanoi%2C_20240123_1036_3178.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%C4%90oan_M%C3%B4n_Gate%2C_Citadel_of_Hanoi%2C_20240123_1036_3178.jpg/500px-%C4%90oan_M%C3%B4n_Gate%2C_Citadel_of_Hanoi%2C_20240123_1036_3178.jpg",
+        "width": 1280,
+        "height": 1918,
+        "title": "Đoan Môn Gate, Citadel of Hanoi, 20240123 1036 3178",
+        "author": "Jakub Hałun",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C4%90oan_M%C3%B4n_Gate,_Citadel_of_Hanoi,_20240123_1036_3178.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/K%C3%ADnh_Thi%C3%AAn_Palace%2C_Citadel_of_Hanoi%2C_20240123_1049_3202.jpg/1280px-K%C3%ADnh_Thi%C3%AAn_Palace%2C_Citadel_of_Hanoi%2C_20240123_1049_3202.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/K%C3%ADnh_Thi%C3%AAn_Palace%2C_Citadel_of_Hanoi%2C_20240123_1049_3202.jpg/500px-K%C3%ADnh_Thi%C3%AAn_Palace%2C_Citadel_of_Hanoi%2C_20240123_1049_3202.jpg",
+        "width": 1280,
+        "height": 1931,
+        "title": "Kính Thiên Palace, Citadel of Hanoi, 20240123 1049 3202",
+        "author": "Jakub Hałun",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:K%C3%ADnh_Thi%C3%AAn_Palace,_Citadel_of_Hanoi,_20240123_1049_3202.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
+  "imperial-city-hue": {
+    "facts": {
+      "wikidataId": "Q10769129",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Imperial_City_of_Hu%E1%BA%BF",
+      "wikipediaExtract": "The Imperial City or Imperial Palace (Vietnamese: Hoàng thành; chữ Hán: 皇城) also known as Đại Nội (大內), is a royal enclosure within the walled city (Vietnamese: Kinh thành; chữ Hán: 京城) of Huế, the former imperial capital of Vietnam during the Nguyễn dynasty. It contains the palaces that housed the imperial family, as well as shrines, gardens, and offices for mandarins. Constructed in 1804 under Emperor Gia Long as a new capital and later re-modelled and enlarged to its current scale in 1833, it mostly served as a ceremonial function and imperial residence during the French colonial period.",
+      "coordinates": {
+        "lat": 16.46944,
+        "lng": 107.57778
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Hu%E1%BA%BF_%282024%29_-_Meridian_Gate_-_Ng%E1%BB%8D_M%C3%B4n_%28Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF%29_-_img_02.jpg/1280px-Hu%E1%BA%BF_%282024%29_-_Meridian_Gate_-_Ng%E1%BB%8D_M%C3%B4n_%28Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF%29_-_img_02.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Hu%E1%BA%BF_%282024%29_-_Meridian_Gate_-_Ng%E1%BB%8D_M%C3%B4n_%28Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF%29_-_img_02.jpg/500px-Hu%E1%BA%BF_%282024%29_-_Meridian_Gate_-_Ng%E1%BB%8D_M%C3%B4n_%28Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF%29_-_img_02.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Huế (2024) - Meridian Gate - Ngọ Môn (Hoàng thành Huế) - img 02",
+        "author": "Chainwit.",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu%E1%BA%BF_(2024)_-_Meridian_Gate_-_Ng%E1%BB%8D_M%C3%B4n_(Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF)_-_img_02.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Citadel_Hue.jpg/1280px-Citadel_Hue.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Citadel_Hue.jpg/500px-Citadel_Hue.jpg",
+        "width": 1280,
+        "height": 440,
+        "title": "Citadel Hue",
+        "author": "https://www.flickr.com/photos/sixty4coupe/",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citadel_Hue.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Hu%C3%A9%2C_1932_%E2%80%93_La_Ville_Imp%C3%A9riale_%E2%80%93_Vue_a%C3%A9rienne.jpg/1280px-Hu%C3%A9%2C_1932_%E2%80%93_La_Ville_Imp%C3%A9riale_%E2%80%93_Vue_a%C3%A9rienne.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Hu%C3%A9%2C_1932_%E2%80%93_La_Ville_Imp%C3%A9riale_%E2%80%93_Vue_a%C3%A9rienne.jpg/500px-Hu%C3%A9%2C_1932_%E2%80%93_La_Ville_Imp%C3%A9riale_%E2%80%93_Vue_a%C3%A9rienne.jpg",
+        "width": 1280,
+        "height": 938,
+        "title": "Hué, 1932 – La Ville Impériale – Vue aérienne",
+        "author": "Unknown authorUnknown author",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu%C3%A9,_1932_%E2%80%93_La_Ville_Imp%C3%A9riale_%E2%80%93_Vue_a%C3%A9rienne.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Vietnam%2C_Hue%2C_Imperial_City_of_Hue%2C_Th%E1%BA%BF_Mi%E1%BA%BFu.jpg/1280px-Vietnam%2C_Hue%2C_Imperial_City_of_Hue%2C_Th%E1%BA%BF_Mi%E1%BA%BFu.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Vietnam%2C_Hue%2C_Imperial_City_of_Hue%2C_Th%E1%BA%BF_Mi%E1%BA%BFu.jpg/500px-Vietnam%2C_Hue%2C_Imperial_City_of_Hue%2C_Th%E1%BA%BF_Mi%E1%BA%BFu.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Vietnam, Hue, Imperial City of Hue, Thế Miếu",
+        "author": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vietnam,_Hue,_Imperial_City_of_Hue,_Th%E1%BA%BF_Mi%E1%BA%BFu.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
+  "independence-palace": {
+    "facts": {
+      "wikidataId": "Q933384",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Independence_Palace",
+      "wikipediaExtract": "The Independence Palace (Vietnamese: Dinh Độc Lập), also publicly and officially known as the Reunification Convention Hall or simply Reunification Hall (Vietnamese: Hội trường Thống Nhất), is a historic landmark and government-owned public hall in Ho Chi Minh City (formerly known as Saigon), Vietnam. It was designed by architect Ngô Viết Thụ and was the presidential palace, home and workplace of the president of the Republic of Vietnam (South Vietnam). It was also the site of the Fall of Saigon on 30 April 1975 that ended the Vietnam War, when a Liberation Army of South Vietnam tank crashed through its gates.",
+      "coordinates": {
+        "lat": 10.77705,
+        "lng": 106.69537
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/20190923_Independence_Palace-10.jpg/1280px-20190923_Independence_Palace-10.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/20190923_Independence_Palace-10.jpg/500px-20190923_Independence_Palace-10.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "20190923 Independence Palace-10",
+        "author": "Balon Greyjoy",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20190923_Independence_Palace-10.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Palacio_de_la_Reunificaci%C3%B3n%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_37.JPG/1280px-Palacio_de_la_Reunificaci%C3%B3n%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_37.JPG",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Palacio_de_la_Reunificaci%C3%B3n%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_37.JPG/500px-Palacio_de_la_Reunificaci%C3%B3n%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_37.JPG",
+        "width": 1280,
+        "height": 712,
+        "title": "Palacio de la Reunificación, Ciudad Ho Chi Minh, Vietnam, 2013-08-14, DD 37",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palacio_de_la_Reunificaci%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_37.JPG"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Palacio_de_la_Reunificaci%C3%B3n%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_03.JPG/1280px-Palacio_de_la_Reunificaci%C3%B3n%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_03.JPG",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Palacio_de_la_Reunificaci%C3%B3n%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_03.JPG/500px-Palacio_de_la_Reunificaci%C3%B3n%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_03.JPG",
+        "width": 1280,
+        "height": 545,
+        "title": "Palacio de la Reunificación, Ciudad Ho Chi Minh, Vietnam, 2013-08-14, DD 03",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palacio_de_la_Reunificaci%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_03.JPG"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Ho_Chi_Minh_City_-_Independence_Palace.jpg/1280px-Ho_Chi_Minh_City_-_Independence_Palace.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Ho_Chi_Minh_City_-_Independence_Palace.jpg/500px-Ho_Chi_Minh_City_-_Independence_Palace.jpg",
+        "width": 1280,
+        "height": 843,
+        "title": "Ho Chi Minh City - Independence Palace",
+        "author": "P. Hughes",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City_-_Independence_Palace.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "innsbruck": {
     "facts": {
@@ -14487,6 +16100,64 @@
       }
     ],
     "importedAt": "2026-12-20"
+  },
+  "japanese-covered-bridge": {
+    "facts": {
+      "wikidataId": "Q1091054",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Japanese_Bridge",
+      "wikipediaExtract": "The Japanese Bridge (Vietnamese: Chùa Cầu, lit. Buddhist Temple Bridge) is a footbridge with a temple atop, located in Hội An, Da Nang, Vietnam. It dates from the late 16th century by Japanese merchantmen but successive renovations and repairs on the bridge have occurred throughout the period to the modern day.",
+      "coordinates": {
+        "lat": 15.87719,
+        "lng": 108.32597
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_%28Ch%C3%B9a_C%E1%BA%A7u%29_after_renovation_-_img_11.jpg/1280px-2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_%28Ch%C3%B9a_C%E1%BA%A7u%29_after_renovation_-_img_11.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_%28Ch%C3%B9a_C%E1%BA%A7u%29_after_renovation_-_img_11.jpg/500px-2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_%28Ch%C3%B9a_C%E1%BA%A7u%29_after_renovation_-_img_11.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "2024 Hội An - Japanese Covered Bridge (Chùa Cầu) after renovation - img 11",
+        "author": "Chainwit.",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_(Ch%C3%B9a_C%E1%BA%A7u)_after_renovation_-_img_11.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_%28Ch%C3%B9a_C%E1%BA%A7u%29_after_renovation_-_interior_-_img_03.jpg/1280px-2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_%28Ch%C3%B9a_C%E1%BA%A7u%29_after_renovation_-_interior_-_img_03.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_%28Ch%C3%B9a_C%E1%BA%A7u%29_after_renovation_-_interior_-_img_03.jpg/500px-2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_%28Ch%C3%B9a_C%E1%BA%A7u%29_after_renovation_-_interior_-_img_03.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "2024 Hội An - Japanese Covered Bridge (Chùa Cầu) after renovation - interior - img 03",
+        "author": "Chainwit.",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_(Ch%C3%B9a_C%E1%BA%A7u)_after_renovation_-_interior_-_img_03.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/H%E1%BB%99i_An%2C_Ch%C3%B9a_C%E1%BA%A7u%2C_2020-01_CN-04.jpg/1280px-H%E1%BB%99i_An%2C_Ch%C3%B9a_C%E1%BA%A7u%2C_2020-01_CN-04.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/H%E1%BB%99i_An%2C_Ch%C3%B9a_C%E1%BA%A7u%2C_2020-01_CN-04.jpg/500px-H%E1%BB%99i_An%2C_Ch%C3%B9a_C%E1%BA%A7u%2C_2020-01_CN-04.jpg",
+        "width": 1280,
+        "height": 761,
+        "title": "Hội An, Chùa Cầu, 2020-01 CN-04",
+        "author": "Steffen Schmitz (more photos)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ch%C3%B9a_C%E1%BA%A7u,_2020-01_CN-04.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/H%E1%BB%99i_An%2C_Ch%C3%B9a_C%E1%BA%A7u%2C_2020-01_CN-02.jpg/1280px-H%E1%BB%99i_An%2C_Ch%C3%B9a_C%E1%BA%A7u%2C_2020-01_CN-02.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/H%E1%BB%99i_An%2C_Ch%C3%B9a_C%E1%BA%A7u%2C_2020-01_CN-02.jpg/500px-H%E1%BB%99i_An%2C_Ch%C3%B9a_C%E1%BA%A7u%2C_2020-01_CN-02.jpg",
+        "width": 1280,
+        "height": 910,
+        "title": "Hội An, Chùa Cầu, 2020-01 CN-02",
+        "author": "Steffen Schmitz (more photos)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ch%C3%B9a_C%E1%BA%A7u,_2020-01_CN-02.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "jebel-hafeet": {
     "facts": {
@@ -20260,6 +21931,31 @@
     ],
     "importedAt": "2026-12-20"
   },
+  "lung-cu-flag-tower": {
+    "facts": {
+      "wikidataId": "Q28197259",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Lung_Cu_Flag_Tower",
+      "wikipediaExtract": "Lũng Cú Flag Tower (Vietnamese: Cột cờ Lũng Cú) is a monument in northern Vietnam. It is located in Lũng Cú commune in Tuyên Quang province. The monument consists of a 30-metre tall (98 ft) tower on the summit of Lũng Cú Peak (over 1,400 metres (4,600 ft) above sea level).",
+      "coordinates": {
+        "lat": 23.3637,
+        "lng": 105.3162
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/To%C3%A0n_c%E1%BA%A3nh.jpg/1280px-To%C3%A0n_c%E1%BA%A3nh.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/To%C3%A0n_c%E1%BA%A3nh.jpg/500px-To%C3%A0n_c%E1%BA%A3nh.jpg",
+        "width": 1280,
+        "height": 720,
+        "title": "Toàn cảnh",
+        "author": "Khoitran1957",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:To%C3%A0n_c%E1%BA%A3nh.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "lyon": {
     "facts": {
       "wikidataId": "Q456",
@@ -20320,6 +22016,53 @@
       }
     ],
     "importedAt": "2026-12-18"
+  },
+  "ma-pi-leng-pass": {
+    "facts": {
+      "wikidataId": "Q6949928",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/M%C3%A3_P%C3%AD_L%C3%A8ng_Pass",
+      "wikipediaExtract": "Mã Pí Lèng Pass (Đèo Mã Pí Lèng) is a mountain pass on National Highway 4C in far northern Vietnam, on the route between Đồng Văn and Mèo Vạc in Tuyên Quang province (formerly Hà Giang province). The pass reaches about 1,500 meters above sea level and sits on the winding mountain road across the Đồng Văn Karst Plateau, a karst limestone landscape of ridges, sinkholes, and steep escarpments. Lookouts near the crest overlook the Nho Quế River valley and the Tú Sản canyon, where the river runs through a narrow gorge beneath near-vertical cliffs.",
+      "coordinates": {
+        "lat": 23.24,
+        "lng": 105.4
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg/1280px-Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg/500px-Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg",
+        "width": 1280,
+        "height": 677,
+        "title": "Ma Pi Leng Pass winding road Ha Giang Vietnam",
+        "author": "Khánh Hmoong",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Mountain_road_at_M%C3%A3_P%C3%AD_L%C3%A8ng_Pass%2C_H%C3%A0_Giang_Province%2C_Vietnam.jpg/1280px-Mountain_road_at_M%C3%A3_P%C3%AD_L%C3%A8ng_Pass%2C_H%C3%A0_Giang_Province%2C_Vietnam.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Mountain_road_at_M%C3%A3_P%C3%AD_L%C3%A8ng_Pass%2C_H%C3%A0_Giang_Province%2C_Vietnam.jpg/500px-Mountain_road_at_M%C3%A3_P%C3%AD_L%C3%A8ng_Pass%2C_H%C3%A0_Giang_Province%2C_Vietnam.jpg",
+        "width": 1280,
+        "height": 860,
+        "title": "Mountain road at Mã Pí Lèng Pass, Hà Giang Province, Vietnam",
+        "author": "Khánh Hmoong",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mountain_road_at_M%C3%A3_P%C3%AD_L%C3%A8ng_Pass,_H%C3%A0_Giang_Province,_Vietnam.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Flycam_view_of_road_at_Ma_Pi_Leng_pass.png/1280px-Flycam_view_of_road_at_Ma_Pi_Leng_pass.png",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Flycam_view_of_road_at_Ma_Pi_Leng_pass.png/500px-Flycam_view_of_road_at_Ma_Pi_Leng_pass.png",
+        "width": 1280,
+        "height": 589,
+        "title": "Flycam view of road at Ma Pi Leng pass",
+        "author": "Cat Studio",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flycam_view_of_road_at_Ma_Pi_Leng_pass.png"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "maafushi": {
     "facts": {
@@ -20931,6 +22674,63 @@
       }
     ],
     "importedAt": "2026-12-18"
+  },
+  "marble-mountains": {
+    "facts": {
+      "wikidataId": "Q6755207",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Ng%C5%A9_H%C3%A0nh_S%C6%A1n",
+      "wikipediaExtract": "The Ngũ Hành Sơn (Vietnamese: Ngũ Hành Sơn, Chữ Hán: 五行山; lit. \"five elements mountains\"), also known in English as the Marble Mountains, are a cluster of five marble and limestone hills located in Ngũ Hành Sơn District, south of Da Nang city in Vietnam. The five mountains are named after the five elements: Kim (metal), Thủy (water), Mộc (wood), Hỏa (fire) and Thổ (earth).",
+      "coordinates": {
+        "lat": 16,
+        "lng": 108.26
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Ngu_hanh_son_toan_canh.jpg/1280px-Ngu_hanh_son_toan_canh.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Ngu_hanh_son_toan_canh.jpg/500px-Ngu_hanh_son_toan_canh.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Ngu hanh son toan canh",
+        "author": "Viethavvh at vi.wikipedia",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ngu_hanh_son_toan_canh.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Marble_Mountains_View_3.JPG/1280px-Marble_Mountains_View_3.JPG",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Marble_Mountains_View_3.JPG/500px-Marble_Mountains_View_3.JPG",
+        "width": 1280,
+        "height": 960,
+        "title": "Marble Mountains View 3",
+        "author": "Dragfyre",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marble_Mountains_View_3.JPG"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Marble_Mountain_Danang_Hoi_An_%2827204%29.jpg/1280px-Marble_Mountain_Danang_Hoi_An_%2827204%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Marble_Mountain_Danang_Hoi_An_%2827204%29.jpg/500px-Marble_Mountain_Danang_Hoi_An_%2827204%29.jpg",
+        "width": 1280,
+        "height": 720,
+        "title": "Marble Mountain Danang Hoi An (27204)",
+        "author": "Andre Hospers",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marble_Mountain_Danang_Hoi_An_(27204).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Marble_Mountain_Danang_Hoi_An_%2839860%29.jpg/1280px-Marble_Mountain_Danang_Hoi_An_%2839860%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Marble_Mountain_Danang_Hoi_An_%2839860%29.jpg/500px-Marble_Mountain_Danang_Hoi_An_%2839860%29.jpg",
+        "width": 1280,
+        "height": 720,
+        "title": "Marble Mountain Danang Hoi An (39860)",
+        "author": "Andre Hospers",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marble_Mountain_Danang_Hoi_An_(39860).jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "marienplatz": {
     "facts": {
@@ -23066,6 +24866,65 @@
     ],
     "importedAt": "2026-12-20"
   },
+  "mui-ne": {
+    "facts": {
+      "wikidataId": "Q1317125",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/M%C5%A9i_N%C3%A9",
+      "wikipediaExtract": "Mũi Né is a coastal fishing ward in the Lâm Đồng Province of Vietnam. The ward has approximately 25,000 residents. Mui Ne and the other wards of Phan Thiet stretch along the coast for approximately 50 kilometers and have been transformed into a resort destination since the mid-1990s, when many visited the area to view the solar eclipse of October 24, 1995.",
+      "elevationM": 19,
+      "coordinates": {
+        "lat": 10.982,
+        "lng": 108.25118
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Vietnam%2C_Mui_Ne_beach%2C_Kitesurfing.jpg/1280px-Vietnam%2C_Mui_Ne_beach%2C_Kitesurfing.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Vietnam%2C_Mui_Ne_beach%2C_Kitesurfing.jpg/500px-Vietnam%2C_Mui_Ne_beach%2C_Kitesurfing.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Vietnam, Mui Ne beach, Kitesurfing",
+        "author": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vietnam,_Mui_Ne_beach,_Kitesurfing.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Vietnam%2C_Mui_Ne_sand_dunes%2C_trees_on_the_sand.jpg/1280px-Vietnam%2C_Mui_Ne_sand_dunes%2C_trees_on_the_sand.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Vietnam%2C_Mui_Ne_sand_dunes%2C_trees_on_the_sand.jpg/500px-Vietnam%2C_Mui_Ne_sand_dunes%2C_trees_on_the_sand.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Vietnam, Mui Ne sand dunes, trees on the sand",
+        "author": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vietnam,_Mui_Ne_sand_dunes,_trees_on_the_sand.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Vietnam%2C_Mui_Ne_harbor%2C_Vietnamese_woman.jpg/1280px-Vietnam%2C_Mui_Ne_harbor%2C_Vietnamese_woman.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Vietnam%2C_Mui_Ne_harbor%2C_Vietnamese_woman.jpg/500px-Vietnam%2C_Mui_Ne_harbor%2C_Vietnamese_woman.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Vietnam, Mui Ne harbor, Vietnamese woman",
+        "author": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vietnam,_Mui_Ne_harbor,_Vietnamese_woman.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Vietnam%2C_Mui_Ne%2C_Kitesurfing.jpg/1280px-Vietnam%2C_Mui_Ne%2C_Kitesurfing.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Vietnam%2C_Mui_Ne%2C_Kitesurfing.jpg/500px-Vietnam%2C_Mui_Ne%2C_Kitesurfing.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Vietnam, Mui Ne, Kitesurfing",
+        "author": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vietnam,_Mui_Ne,_Kitesurfing.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "munich": {
     "facts": {
       "wikidataId": "Q1726",
@@ -23535,6 +25394,64 @@
       }
     ],
     "importedAt": "2026-12-18"
+  },
+  "my-son": {
+    "facts": {
+      "wikidataId": "Q391406",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/M%E1%BB%B9_S%C6%A1n_Sanctuary",
+      "wikipediaExtract": "Mỹ Sơn is a cluster of abandoned and partially ruined Shaiva Hindu temples in central Vietnam, constructed between the 4th and the 13th century by the Kings of Champa, an Indianized kingdom of the Cham people. The temples are dedicated to the veneration of God in accordance with Shaivism, wherein God is named Shiva, or The Auspicious One. In this particular complex, he is venerated under various local names, the most important of which is Bhadreshvara ([ˈbʱaɖɽeɕʋaɽa]).",
+      "coordinates": {
+        "lat": 15.76324,
+        "lng": 108.12445
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/2024_-_M%E1%BB%B9_S%C6%A1n_Group_B%2C_C_and_D_-_img_23.jpg/1280px-2024_-_M%E1%BB%B9_S%C6%A1n_Group_B%2C_C_and_D_-_img_23.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/2024_-_M%E1%BB%B9_S%C6%A1n_Group_B%2C_C_and_D_-_img_23.jpg/500px-2024_-_M%E1%BB%B9_S%C6%A1n_Group_B%2C_C_and_D_-_img_23.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "2024 - Mỹ Sơn Group B, C and D - img 23",
+        "author": "Chainwit.",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_-_M%E1%BB%B9_S%C6%A1n_Group_B,_C_and_D_-_img_23.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/M%E1%BB%B9_S%C6%A1n_Vietnam_Temple.jpg/1280px-M%E1%BB%B9_S%C6%A1n_Vietnam_Temple.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/M%E1%BB%B9_S%C6%A1n_Vietnam_Temple.jpg/500px-M%E1%BB%B9_S%C6%A1n_Vietnam_Temple.jpg",
+        "width": 1280,
+        "height": 720,
+        "title": "Mỹ Sơn Vietnam Temple",
+        "author": "Andre Hospers",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%E1%BB%B9_S%C6%A1n_Vietnam_Temple.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/2024_-_M%E1%BB%B9_S%C6%A1n_Group_A_-_img_10.jpg/1280px-2024_-_M%E1%BB%B9_S%C6%A1n_Group_A_-_img_10.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/2024_-_M%E1%BB%B9_S%C6%A1n_Group_A_-_img_10.jpg/500px-2024_-_M%E1%BB%B9_S%C6%A1n_Group_A_-_img_10.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "2024 - Mỹ Sơn Group A - img 10",
+        "author": "Chainwit.",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_-_M%E1%BB%B9_S%C6%A1n_Group_A_-_img_10.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/2024-04-03-My_Son-3847167A3847.jpg/1280px-2024-04-03-My_Son-3847167A3847.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/2024-04-03-My_Son-3847167A3847.jpg/500px-2024-04-03-My_Son-3847167A3847.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "2024-04-03-My Son-3847167A3847",
+        "author": "Superbass",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024-04-03-My_Son-3847167A3847.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "mykonos": {
     "facts": {
@@ -24316,6 +26233,42 @@
     ],
     "importedAt": "2026-12-17"
   },
+  "nha-trang": {
+    "facts": {
+      "wikidataId": "Q138640987",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Nha_Trang",
+      "wikipediaExtract": "Nha Trang (Vietnamese: Phường Nha Trang) is a ward of Khánh Hòa province, Vietnam. It is one of the 65 new wards, communes and special zones of the province following the reorganization in 2025.",
+      "coordinates": {
+        "lat": 12.24111,
+        "lng": 109.19111
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Nha_Trang_%2C_Vietnam_-_panoramio_%2835%29.jpg/1280px-Nha_Trang_%2C_Vietnam_-_panoramio_%2835%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Nha_Trang_%2C_Vietnam_-_panoramio_%2835%29.jpg/500px-Nha_Trang_%2C_Vietnam_-_panoramio_%2835%29.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Nha Trang , Vietnam - panoramio (35)",
+        "author": "Kaz Ish",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nha_Trang_,_Vietnam_-_panoramio_(35).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Nha_Trang%2C_Kh%C3%A1nh_H%C3%B2a.png/1280px-Nha_Trang%2C_Kh%C3%A1nh_H%C3%B2a.png",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Nha_Trang%2C_Kh%C3%A1nh_H%C3%B2a.png/500px-Nha_Trang%2C_Kh%C3%A1nh_H%C3%B2a.png",
+        "width": 1280,
+        "height": 760,
+        "title": "Nha Trang, Khánh Hòa",
+        "author": "Chris Lewis",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nha_Trang,_Kh%C3%A1nh_H%C3%B2a.png"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "nice": {
     "facts": {
       "wikidataId": "Q33959",
@@ -24471,6 +26424,67 @@
     ],
     "importedAt": "2026-12-20"
   },
+  "ninh-binh": {
+    "facts": {
+      "wikidataId": "Q36900",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Ninh_B%C3%ACnh_province",
+      "wikipediaExtract": "Ninh Bình is a province of Vietnam in the Red River Delta region. The province is known for natural and cultural attractions, including reserved parks in Cúc Phương National Park and Vân Long, grotto caves and rivers in Tràng An, Tam Cốc – Bích Động and Múa Caves, historic monuments in the Hoa Lư ancient capital, Vietnam's largest Buddhist worshipping complex (Bái Đính Pagoda), and the Phát Diệm Cathedral with \"eclectic architectural style\". The current province was formed by merging the old Ninh Bình, Nam Định and Hà Nam provinces in 2025.",
+      "elevationM": 33,
+      "population": 3818700,
+      "populationYear": 2024,
+      "coordinates": {
+        "lat": 20.25,
+        "lng": 105.83333
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Tam_Coc_by_Tuan_Mai_%22007%22_%288888350545%29.jpg/1280px-Tam_Coc_by_Tuan_Mai_%22007%22_%288888350545%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Tam_Coc_by_Tuan_Mai_%22007%22_%288888350545%29.jpg/500px-Tam_Coc_by_Tuan_Mai_%22007%22_%288888350545%29.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Tam Coc by Tuan Mai \"007\" (8888350545)",
+        "author": "Tuan Mai",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tam_Coc_by_Tuan_Mai_%22007%22_(8888350545).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Ninh_H%E1%BA%A3i%2C_Hoa_L%C6%B0%2C_Ninh_B%C3%ACnh%2C_Vietnam%2C_20240203_1214_5668.jpg/1280px-Ninh_H%E1%BA%A3i%2C_Hoa_L%C6%B0%2C_Ninh_B%C3%ACnh%2C_Vietnam%2C_20240203_1214_5668.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Ninh_H%E1%BA%A3i%2C_Hoa_L%C6%B0%2C_Ninh_B%C3%ACnh%2C_Vietnam%2C_20240203_1214_5668.jpg/500px-Ninh_H%E1%BA%A3i%2C_Hoa_L%C6%B0%2C_Ninh_B%C3%ACnh%2C_Vietnam%2C_20240203_1214_5668.jpg",
+        "width": 1280,
+        "height": 854,
+        "title": "Ninh Hải, Hoa Lư, Ninh Bình, Vietnam, 20240203 1214 5668",
+        "author": "Jakub Hałun",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ninh_H%E1%BA%A3i,_Hoa_L%C6%B0,_Ninh_B%C3%ACnh,_Vietnam,_20240203_1214_5668.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Van_Long_Nature_Reserve_Riet_Grotten_Kalksteen_Ninh_Binh_%2894589%29.jpg/1280px-Van_Long_Nature_Reserve_Riet_Grotten_Kalksteen_Ninh_Binh_%2894589%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Van_Long_Nature_Reserve_Riet_Grotten_Kalksteen_Ninh_Binh_%2894589%29.jpg/500px-Van_Long_Nature_Reserve_Riet_Grotten_Kalksteen_Ninh_Binh_%2894589%29.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Van Long Nature Reserve Riet Grotten Kalksteen Ninh Binh (94589)",
+        "author": "Andre Hospers",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Van_Long_Nature_Reserve_Riet_Grotten_Kalksteen_Ninh_Binh_(94589).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Van_Long_Nature_Wetland_Reserve_Riet_Grotten_Kalksteen_Ninh_Binh_%2865231%29.jpg/1280px-Van_Long_Nature_Wetland_Reserve_Riet_Grotten_Kalksteen_Ninh_Binh_%2865231%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Van_Long_Nature_Wetland_Reserve_Riet_Grotten_Kalksteen_Ninh_Binh_%2865231%29.jpg/500px-Van_Long_Nature_Wetland_Reserve_Riet_Grotten_Kalksteen_Ninh_Binh_%2865231%29.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Van Long Nature Wetland Reserve Riet Grotten Kalksteen Ninh Binh (65231)",
+        "author": "Andre Hospers",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Van_Long_Nature_Wetland_Reserve_Riet_Grotten_Kalksteen_Ninh_Binh_(65231).jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "nong-khai": {
     "facts": {
       "wikidataId": "Q1026138",
@@ -24600,6 +26614,64 @@
       }
     ],
     "importedAt": "2026-12-18"
+  },
+  "notre-dame-cathedral-saigon": {
+    "facts": {
+      "wikidataId": "Q428129",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Notre-Dame_Cathedral_Basilica_of_Saigon",
+      "wikipediaExtract": "The Cathedral Basilica of Our Lady of the Immaculate Conception in Saigon (Vietnamese: Vương cung thánh đường Chính tòa Đức Mẹ Vô nhiễm Nguyên tội Bà Sài Gòn) is a Roman Catholic minor basilica and cathedral located in Saigon, Vietnam. The cathedral was originally established by French Catholic priests who originally named it the Church of Saigon (French: l'Église de Saïgon), was constructed between 1877 and 1880. The shrine is dedicated to the Blessed Virgin Mary of the Immaculate Conception.",
+      "coordinates": {
+        "lat": 10.77972,
+        "lng": 106.69917
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_03.JPG/1280px-Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_03.JPG",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_03.JPG/500px-Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_03.JPG",
+        "width": 1280,
+        "height": 1058,
+        "title": "Basílica de Nuestra Señora, Ciudad Ho Chi Minh, Vietnam, 2013-08-14, DD 03",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_03.JPG"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Notre_dame_saigon.jpg/1280px-Notre_dame_saigon.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Notre_dame_saigon.jpg/500px-Notre_dame_saigon.jpg",
+        "width": 1280,
+        "height": 2078,
+        "title": "Notre dame saigon",
+        "author": "Kevin1243",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Notre_dame_saigon.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_09.JPG/1280px-Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_09.JPG",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_09.JPG/500px-Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_09.JPG",
+        "width": 1280,
+        "height": 1816,
+        "title": "Basílica de Nuestra Señora, Ciudad Ho Chi Minh, Vietnam, 2013-08-14, DD 09",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_09.JPG"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Poster_depicting_details_of_the_last_letter_writer_at_the_Saigon_Post_Office.jpg/1280px-Poster_depicting_details_of_the_last_letter_writer_at_the_Saigon_Post_Office.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Poster_depicting_details_of_the_last_letter_writer_at_the_Saigon_Post_Office.jpg/500px-Poster_depicting_details_of_the_last_letter_writer_at_the_Saigon_Post_Office.jpg",
+        "width": 1280,
+        "height": 2276,
+        "title": "Poster depicting details of the last letter writer at the Saigon Post Office",
+        "author": "SerChevalerie",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poster_depicting_details_of_the_last_letter_writer_at_the_Saigon_Post_Office.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "notre-dame-de-paris": {
     "facts": {
@@ -26758,6 +28830,62 @@
     ],
     "importedAt": "2026-12-20"
   },
+  "phong-nha-ke-bang": {
+    "facts": {
+      "wikidataId": "Q23513",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Phong_Nha%E2%80%93K%E1%BA%BB_B%C3%A0ng_National_Park",
+      "wikipediaExtract": "Phong Nha–Kẻ Bàng is a national park and UNESCO World Heritage Site in the Bố Trạch and Minh Hóa Commune of central Quảng Trị Province in the North Central Coast region of Vietnam, about 500 km south of Hanoi. The park borders the Hin Namno National Park in Khammouane Province, Laos to the west and 42 km east of the East Sea from its borderline point. Phong Nha–Kẻ Bàng National Park is in a limestone zone of 2,000 km2 in Vietnamese territory and borders another limestone zone of 2,000 km2 of Hin Namno in Laotian territory.",
+      "coordinates": {
+        "lat": 17.53333,
+        "lng": 106.15
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Phongnhakebang6.jpg/1280px-Phongnhakebang6.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Phongnhakebang6.jpg/500px-Phongnhakebang6.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Phongnhakebang6",
+        "author": "Genghiskhanviet",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phongnhakebang6.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Phongnhatourism.jpg/1280px-Phongnhatourism.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Phongnhatourism.jpg/500px-Phongnhatourism.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Phongnhatourism",
+        "author": "Genghiskhanviet",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phongnhatourism.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Dong_Hoi_Phong_Nha_grotten_%2819075%29.jpg/1280px-Dong_Hoi_Phong_Nha_grotten_%2819075%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Dong_Hoi_Phong_Nha_grotten_%2819075%29.jpg/500px-Dong_Hoi_Phong_Nha_grotten_%2819075%29.jpg",
+        "width": 1280,
+        "height": 2276,
+        "title": "Dong Hoi Phong Nha grotten (19075)",
+        "author": "Andre Hospers",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dong_Hoi_Phong_Nha_grotten_(19075).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Dong_Hoi_Phong_Nha_grotten_%2825104%29.jpg/1280px-Dong_Hoi_Phong_Nha_grotten_%2825104%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Dong_Hoi_Phong_Nha_grotten_%2825104%29.jpg/500px-Dong_Hoi_Phong_Nha_grotten_%2825104%29.jpg",
+        "width": 1280,
+        "height": 720,
+        "title": "Dong Hoi Phong Nha grotten (25104)",
+        "author": "Andre Hospers",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dong_Hoi_Phong_Nha_grotten_(25104).jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "phra-nakhon-khiri": {
     "facts": {
       "wikidataId": "Q1517753",
@@ -26990,6 +29118,67 @@
       }
     ],
     "importedAt": "2026-12-20"
+  },
+  "phu-quoc": {
+    "facts": {
+      "wikidataId": "Q146695",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Ph%C3%BA_Qu%E1%BB%91c",
+      "wikipediaExtract": "Phú Quốc (Vietnamese: [fu˧˥ kuək̚˧˦]) is a special zone in An Giang province, Vietnam. It is the largest island in Vietnam. The island has a total area of 575 km2 (222 sq mi) and a permanent population of approximately 179,480 people in 2020.",
+      "elevationM": 68,
+      "population": 179480,
+      "populationYear": 2020,
+      "coordinates": {
+        "lat": 10.22889,
+        "lng": 103.95722
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Bai-sao-phu-quoc-tuonglamphotos.jpg/1280px-Bai-sao-phu-quoc-tuonglamphotos.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Bai-sao-phu-quoc-tuonglamphotos.jpg/500px-Bai-sao-phu-quoc-tuonglamphotos.jpg",
+        "width": 1280,
+        "height": 720,
+        "title": "Bai-sao-phu-quoc-tuonglamphotos",
+        "author": "[//commons.wikimedia.org/wiki/User:Trantuonglam Trantuonglam]",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bai-sao-phu-quoc-tuonglamphotos.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/EM1P0214_%2837500738816%29.jpg/1280px-EM1P0214_%2837500738816%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/EM1P0214_%2837500738816%29.jpg/500px-EM1P0214_%2837500738816%29.jpg",
+        "width": 1280,
+        "height": 791,
+        "title": "EM1P0214 (37500738816)",
+        "author": "Anh Khoa",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:EM1P0214_(37500738816).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/An_Thoi_fishing_harbour_Sunset_Town_Sun_World_Phu_Quoc_Vietnam.jpg/1280px-An_Thoi_fishing_harbour_Sunset_Town_Sun_World_Phu_Quoc_Vietnam.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/An_Thoi_fishing_harbour_Sunset_Town_Sun_World_Phu_Quoc_Vietnam.jpg/500px-An_Thoi_fishing_harbour_Sunset_Town_Sun_World_Phu_Quoc_Vietnam.jpg",
+        "width": 1280,
+        "height": 719,
+        "title": "An Thoi fishing harbour Sunset Town Sun World Phu Quoc Vietnam",
+        "author": "Vivu Vietnam",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_Thoi_fishing_harbour_Sunset_Town_Sun_World_Phu_Quoc_Vietnam.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/2_Phu_Quoc_aerial_view.jpg/1280px-2_Phu_Quoc_aerial_view.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/2_Phu_Quoc_aerial_view.jpg/500px-2_Phu_Quoc_aerial_view.jpg",
+        "width": 1280,
+        "height": 964,
+        "title": "2 Phu Quoc aerial view",
+        "author": "Elmschrat",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2_Phu_Quoc_aerial_view.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "phuket": {
     "facts": {
@@ -27826,6 +30015,64 @@
       }
     ],
     "importedAt": "2026-12-17"
+  },
+  "po-nagar-towers": {
+    "facts": {
+      "wikidataId": "Q600269",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Po_Nagar",
+      "wikipediaExtract": "Po Nagar is a Cham tower founded sometime before 781 in the medieval principality of Kauthara (near modern-day Nha Trang in Vietnam). It is dedicated to Yang Po Nagar, the goddess and legendary founder of the Cham people, who came to be identified with the Hindu goddesses Bhagavati and Hariti, and the Vietnamese goddess Thiên Y Thánh Mẫu.",
+      "coordinates": {
+        "lat": 12.26528,
+        "lng": 109.19556
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/04052023_Ponagar_Hindu_temples_complex%2C_Nha_Trang_Vietnam_-_240.jpg/1280px-04052023_Ponagar_Hindu_temples_complex%2C_Nha_Trang_Vietnam_-_240.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/04052023_Ponagar_Hindu_temples_complex%2C_Nha_Trang_Vietnam_-_240.jpg/500px-04052023_Ponagar_Hindu_temples_complex%2C_Nha_Trang_Vietnam_-_240.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "04052023 Ponagar Hindu temples complex, Nha Trang Vietnam - 240",
+        "author": "Ms Sarah Welch",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:04052023_Ponagar_Hindu_temples_complex,_Nha_Trang_Vietnam_-_240.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Ganesh_Tempel_Po_Nagar_Nha_Trang.jpg/1280px-Ganesh_Tempel_Po_Nagar_Nha_Trang.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Ganesh_Tempel_Po_Nagar_Nha_Trang.jpg/500px-Ganesh_Tempel_Po_Nagar_Nha_Trang.jpg",
+        "width": 1280,
+        "height": 1920,
+        "title": "Ganesh Tempel Po Nagar Nha Trang",
+        "author": "Tervlugt",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ganesh_Tempel_Po_Nagar_Nha_Trang.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Templo_Po_Nagar_14.jpg/1280px-Templo_Po_Nagar_14.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Templo_Po_Nagar_14.jpg/500px-Templo_Po_Nagar_14.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Templo Po Nagar 14",
+        "author": "RG72",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Templo_Po_Nagar_14.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Templo_Po_Nagar_18.jpg/1280px-Templo_Po_Nagar_18.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Templo_Po_Nagar_18.jpg/500px-Templo_Po_Nagar_18.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Templo Po Nagar 18",
+        "author": "RG72",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Templo_Po_Nagar_18.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "polonnaruwa": {
     "facts": {
@@ -29006,6 +31253,31 @@
       }
     ],
     "importedAt": "2026-12-17"
+  },
+  "quy-nhon": {
+    "facts": {
+      "wikidataId": "Q136374920",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Quy_Nh%C6%A1n",
+      "wikipediaExtract": "Quy Nhơn or Quy Nhon (Vietnamese: Quy Nhơn [kʷī ɲə̄ːŋ] ); is a ward in Gia Lai province, Vietnam. It was the capital of Gia Lai province. Quy Nhơn ward has an area of 21.78 km2 and population in 2025 is 129,326 people.",
+      "coordinates": {
+        "lat": 13.76986,
+        "lng": 109.23168
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Skyline_of_Quy_Nhon.jpg/1280px-Skyline_of_Quy_Nhon.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Skyline_of_Quy_Nhon.jpg/500px-Skyline_of_Quy_Nhon.jpg",
+        "width": 1280,
+        "height": 720,
+        "title": "Skyline of Quy Nhon",
+        "author": "Vũ Tuấn Quy Nhơn",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skyline_of_Quy_Nhon.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "railay": {
     "facts": {
@@ -30561,6 +32833,64 @@
     ],
     "importedAt": "2026-12-20"
   },
+  "sa-pa": {
+    "facts": {
+      "wikidataId": "Q1000140",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Sa_Pa",
+      "wikipediaExtract": "Sa Pa () or Sapa is a ward of Lào Cai Province in Northwest Vietnam. Prior to July 2025, it was a frontier township and capital of the former Sa Pa District. The Standing Committee of the National Assembly enacted Resolution No.",
+      "elevationM": 1500,
+      "coordinates": {
+        "lat": 22.33556,
+        "lng": 103.84194
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Sa_Pa.jpg/1280px-Sa_Pa.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Sa_Pa.jpg/500px-Sa_Pa.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Sa Pa",
+        "author": "Bùi Thụy Đào Nguyên",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sa_Pa.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Nh%C3%A0_th%E1%BB%9D_%C4%91%C3%A1_Sa_Pa.jpg/1280px-Nh%C3%A0_th%E1%BB%9D_%C4%91%C3%A1_Sa_Pa.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Nh%C3%A0_th%E1%BB%9D_%C4%91%C3%A1_Sa_Pa.jpg/500px-Nh%C3%A0_th%E1%BB%9D_%C4%91%C3%A1_Sa_Pa.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Nhà thờ đá Sa Pa",
+        "author": "Bùi Thụy Đào Nguyên",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_%C4%91%C3%A1_Sa_Pa.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Rode_Rivier_SaPa_Hanoi_Lao_Cai._%2818690%29.jpg/1280px-Rode_Rivier_SaPa_Hanoi_Lao_Cai._%2818690%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Rode_Rivier_SaPa_Hanoi_Lao_Cai._%2818690%29.jpg/500px-Rode_Rivier_SaPa_Hanoi_Lao_Cai._%2818690%29.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Rode Rivier SaPa Hanoi Lao Cai. (18690)",
+        "author": "Andre Hospers",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rode_Rivier_SaPa_Hanoi_Lao_Cai._(18690).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Border_Grens_China.Vietnam.Lao_Cai_%2885407%29.jpg/1280px-Border_Grens_China.Vietnam.Lao_Cai_%2885407%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Border_Grens_China.Vietnam.Lao_Cai_%2885407%29.jpg/500px-Border_Grens_China.Vietnam.Lao_Cai_%2885407%29.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Border Grens China.Vietnam.Lao Cai (85407)",
+        "author": "Andre Hospers",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Border_Grens_China.Vietnam.Lao_Cai_(85407).jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "saadiyat-island": {
     "facts": {
       "wikidataId": "Q1198382",
@@ -30702,6 +33032,53 @@
       }
     ],
     "importedAt": "2026-12-20"
+  },
+  "saigon-central-post-office": {
+    "facts": {
+      "wikidataId": "Q2227270",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Saigon_Central_Post_Office",
+      "wikipediaExtract": "The Saigon Central Post Office (Vietnamese: Bưu điện Trung tâm Sài Gòn, French: Poste centrale de Saïgon) is a post office in Paris Commune Square, Saigon ward, Ho Chi Minh City, next to the Saigon Notre-Dame Basilica, the city's cathedral.",
+      "coordinates": {
+        "lat": 10.78,
+        "lng": 106.7
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Saigon_Central_Post_Office_%2852681461470%29.jpg/1280px-Saigon_Central_Post_Office_%2852681461470%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Saigon_Central_Post_Office_%2852681461470%29.jpg/500px-Saigon_Central_Post_Office_%2852681461470%29.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Saigon Central Post Office (52681461470)",
+        "author": "Kevin Rutherford",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saigon_Central_Post_Office_(52681461470).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Ho_Chi_Minh_City%2C_Central_Post_Office%2C_2020-01_CN-01.jpg/1280px-Ho_Chi_Minh_City%2C_Central_Post_Office%2C_2020-01_CN-01.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Ho_Chi_Minh_City%2C_Central_Post_Office%2C_2020-01_CN-01.jpg/500px-Ho_Chi_Minh_City%2C_Central_Post_Office%2C_2020-01_CN-01.jpg",
+        "width": 1280,
+        "height": 1215,
+        "title": "Ho Chi Minh City, Central Post Office, 2020-01 CN-01",
+        "author": "Steffen Schmitz (more photos)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City,_Central_Post_Office,_2020-01_CN-01.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Poster_depicting_details_of_the_last_letter_writer_at_the_Saigon_Post_Office.jpg/1280px-Poster_depicting_details_of_the_last_letter_writer_at_the_Saigon_Post_Office.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Poster_depicting_details_of_the_last_letter_writer_at_the_Saigon_Post_Office.jpg/500px-Poster_depicting_details_of_the_last_letter_writer_at_the_Saigon_Post_Office.jpg",
+        "width": 1280,
+        "height": 2276,
+        "title": "Poster depicting details of the last letter writer at the Saigon Post Office",
+        "author": "SerChevalerie",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poster_depicting_details_of_the_last_letter_writer_at_the_Saigon_Post_Office.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "sainte-anne-marine-park": {
     "facts": {
@@ -34766,6 +37143,64 @@
     ],
     "importedAt": "2026-12-17"
   },
+  "tam-coc-bich-dong": {
+    "facts": {
+      "wikidataId": "Q1406000",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Tam_C%E1%BB%91c_%E2%80%93_B%C3%ADch_%C4%90%E1%BB%99ng",
+      "wikipediaExtract": "Tam Cốc – Bích Động is a popular tourist destination in north Vietnam and part of the Tràng An Scenic Landscape Complex UNESCO World Heritage site. It is located in Ninh Binh province, near the village of Tam Cốc. The closest city is Hoa Lư.",
+      "coordinates": {
+        "lat": 20.2185,
+        "lng": 105.916
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Tam_Coc_from_Summit_-_August_2023.jpg/1280px-Tam_Coc_from_Summit_-_August_2023.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Tam_Coc_from_Summit_-_August_2023.jpg/500px-Tam_Coc_from_Summit_-_August_2023.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Tam Coc from Summit - August 2023",
+        "author": "Anass Sedrati",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tam_Coc_from_Summit_-_August_2023.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Vietnam%2C_Ninh_Binh%2C_Trang_An_Cave.jpg/1280px-Vietnam%2C_Ninh_Binh%2C_Trang_An_Cave.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Vietnam%2C_Ninh_Binh%2C_Trang_An_Cave.jpg/500px-Vietnam%2C_Ninh_Binh%2C_Trang_An_Cave.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Vietnam, Ninh Binh, Trang An Cave",
+        "author": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vietnam,_Ninh_Binh,_Trang_An_Cave.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Tam_Coc_Ninh_Binh_%2829079%29.jpg/1280px-Tam_Coc_Ninh_Binh_%2829079%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Tam_Coc_Ninh_Binh_%2829079%29.jpg/500px-Tam_Coc_Ninh_Binh_%2829079%29.jpg",
+        "width": 1280,
+        "height": 622,
+        "title": "Tam Coc Ninh Binh (29079)",
+        "author": "Andre Hospers",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tam_Coc_Ninh_Binh_(29079).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Tam_Coc_Ninh_Binh_%2893161%29.jpg/1280px-Tam_Coc_Ninh_Binh_%2893161%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Tam_Coc_Ninh_Binh_%2893161%29.jpg/500px-Tam_Coc_Ninh_Binh_%2893161%29.jpg",
+        "width": 1280,
+        "height": 622,
+        "title": "Tam Coc Ninh Binh (93161)",
+        "author": "Andre Hospers",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tam_Coc_Ninh_Binh_(93161).jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "tangalle": {
     "facts": {
       "wikidataId": "Q598658",
@@ -34932,6 +37367,64 @@
       }
     ],
     "importedAt": "2026-12-20"
+  },
+  "temple-of-literature-hanoi": {
+    "facts": {
+      "wikidataId": "Q1202019",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Temple_of_Literature%2C_Hanoi",
+      "wikipediaExtract": "Văn Miếu (Vietnamese: Văn Miếu, [vɐn˧ miew˧˥], chữ Hán: 文廟), literally translated as Temple of Literature, is a temple dedicated to Confucius in Hanoi, northern Vietnam. The temple was founded and first built in 1070 at the time of Emperor Lý Thánh Tông, and it hosted the Imperial Academy (Quốc Tử Giám, 國子監), Vietnam's first national university, from 1076 to 1779. In 1803, The academy was moved to the new capital of Nguyen dynasty in Hue.",
+      "coordinates": {
+        "lat": 21.02861,
+        "lng": 105.83556
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Hanoi_Temple_of_Literature_%28cropped%29.jpg/1280px-Hanoi_Temple_of_Literature_%28cropped%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Hanoi_Temple_of_Literature_%28cropped%29.jpg/500px-Hanoi_Temple_of_Literature_%28cropped%29.jpg",
+        "width": 1280,
+        "height": 597,
+        "title": "Hanoi Temple of Literature (cropped)",
+        "author": "The original uploader was Chuoibk at English Wikipedia.",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanoi_Temple_of_Literature_(cropped).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Hanoi_Temple_of_Literature.jpg/1280px-Hanoi_Temple_of_Literature.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Hanoi_Temple_of_Literature.jpg/500px-Hanoi_Temple_of_Literature.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Hanoi Temple of Literature",
+        "author": "The original uploader was Chuoibk at English Wikipedia.",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanoi_Temple_of_Literature.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/%C5%9Awi%C4%85tynia_Literatury%2C_Hanoi%2C_Wietnam%2C_20240123_0952_3146.jpg/1280px-%C5%9Awi%C4%85tynia_Literatury%2C_Hanoi%2C_Wietnam%2C_20240123_0952_3146.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/%C5%9Awi%C4%85tynia_Literatury%2C_Hanoi%2C_Wietnam%2C_20240123_0952_3146.jpg/500px-%C5%9Awi%C4%85tynia_Literatury%2C_Hanoi%2C_Wietnam%2C_20240123_0952_3146.jpg",
+        "width": 1280,
+        "height": 1917,
+        "title": "Świątynia Literatury, Hanoi, Wietnam, 20240123 0952 3146",
+        "author": "Jakub Hałun",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C5%9Awi%C4%85tynia_Literatury,_Hanoi,_Wietnam,_20240123_0952_3146.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/%C5%9Awi%C4%85tynia_Literatury%2C_Hanoi%2C_Wietnam%2C_20240123_0937_3097.jpg/1280px-%C5%9Awi%C4%85tynia_Literatury%2C_Hanoi%2C_Wietnam%2C_20240123_0937_3097.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/%C5%9Awi%C4%85tynia_Literatury%2C_Hanoi%2C_Wietnam%2C_20240123_0937_3097.jpg/500px-%C5%9Awi%C4%85tynia_Literatury%2C_Hanoi%2C_Wietnam%2C_20240123_0937_3097.jpg",
+        "width": 1280,
+        "height": 855,
+        "title": "Świątynia Literatury, Hanoi, Wietnam, 20240123 0937 3097",
+        "author": "Jakub Hałun",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C5%9Awi%C4%85tynia_Literatury,_Hanoi,_Wietnam,_20240123_0937_3097.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "temple-of-the-tooth": {
     "facts": {
@@ -35113,6 +37606,63 @@
     ],
     "importedAt": "2026-12-17"
   },
+  "thien-mu-pagoda": {
+    "facts": {
+      "wikidataId": "Q975568",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Thi%C3%AAn_M%E1%BB%A5_Temple",
+      "wikipediaExtract": "The Thiên Mụ Temple (meaning Temple of the Celestial Lady, Vietnamese: Chùa Thiên Mụ; also called Linh Mụ Temple) is a historic temple in the city of Huế in Vietnam. Its iconic seven-story Phước Duyên pagoda is regarded as the unofficial symbol of the city, and the temple has often been the subject of folk rhymes and ca dao about Huế. The temple sits on the Hà Khê hill, in the ward of Hương Long in Huế.",
+      "coordinates": {
+        "lat": 16.4536,
+        "lng": 107.54481
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5_-_Hu%E1%BA%BF_%282024%29_-_img_28.jpg/1280px-Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5_-_Hu%E1%BA%BF_%282024%29_-_img_28.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5_-_Hu%E1%BA%BF_%282024%29_-_img_28.jpg/500px-Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5_-_Hu%E1%BA%BF_%282024%29_-_img_28.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Chùa Thiên Mụ - Huế (2024) - img 28",
+        "author": "Chainwit.",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5_-_Hu%E1%BA%BF_(2024)_-_img_28.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/ThienMuPagoda.jpg/1280px-ThienMuPagoda.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/ThienMuPagoda.jpg/500px-ThienMuPagoda.jpg",
+        "width": 1280,
+        "height": 1707,
+        "title": "ThienMuPagoda",
+        "author": "Lưu Ly",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ThienMuPagoda.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Exit_gate_of_Thi%C3%AAn_M%E1%BB%A5_Pagoda.jpg/1280px-Exit_gate_of_Thi%C3%AAn_M%E1%BB%A5_Pagoda.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Exit_gate_of_Thi%C3%AAn_M%E1%BB%A5_Pagoda.jpg/500px-Exit_gate_of_Thi%C3%AAn_M%E1%BB%A5_Pagoda.jpg",
+        "width": 1280,
+        "height": 2276,
+        "title": "Exit gate of Thiên Mụ Pagoda",
+        "author": "SerChevalerie",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Exit_gate_of_Thi%C3%AAn_M%E1%BB%A5_Pagoda.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5_-_Hu%E1%BA%BF_%282024%29_-_img_40.jpg/1280px-Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5_-_Hu%E1%BA%BF_%282024%29_-_img_40.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5_-_Hu%E1%BA%BF_%282024%29_-_img_40.jpg/500px-Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5_-_Hu%E1%BA%BF_%282024%29_-_img_40.jpg",
+        "width": 1280,
+        "height": 1707,
+        "title": "Chùa Thiên Mụ - Huế (2024) - img 40",
+        "author": "Chainwit.",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5_-_Hu%E1%BA%BF_(2024)_-_img_40.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "thoddoo": {
     "facts": {
       "wikidataId": "Q3040414",
@@ -35236,6 +37786,64 @@
     ],
     "importedAt": "2026-12-17"
   },
+  "tomb-of-khai-dinh": {
+    "facts": {
+      "wikidataId": "Q7818621",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Tomb_of_Kh%E1%BA%A3i_%C4%90%E1%BB%8Bnh",
+      "wikipediaExtract": "The Tomb of Khải Định (Vietnamese: Lăng Khải Định, chữ Hán: 陵啓定), officially Ứng Mausoleum (Ứng lăng, chữ Hán: 應陵) is a tomb built for Khải Định, the twelfth Emperor of the Nguyễn dynasty of Vietnam. It features a blend of Vietnamese architecture with Western styles. The tomb was completed in 1931 after 11 years of construction.",
+      "coordinates": {
+        "lat": 16.3986,
+        "lng": 107.588
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Emperor_Khai_Dinh_in_Hue_%2839543600561%29.jpg/1280px-Emperor_Khai_Dinh_in_Hue_%2839543600561%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Emperor_Khai_Dinh_in_Hue_%2839543600561%29.jpg/500px-Emperor_Khai_Dinh_in_Hue_%2839543600561%29.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "Emperor Khai Dinh in Hue (39543600561)",
+        "author": "dronepicr",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emperor_Khai_Dinh_in_Hue_(39543600561).jpg"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Tumba_de_Khai_Dinh.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Tumba_de_Khai_Dinh.jpg/500px-Tumba_de_Khai_Dinh.jpg",
+        "width": 1280,
+        "height": 854,
+        "title": "Tumba de Khai Dinh",
+        "author": "Kevin Concepción Chacón",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tumba_de_Khai_Dinh.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Stone_statues_at_the_tombs_of_emperor_Kh%E1%BA%A3i_%C4%90%E1%BB%8Bnh_02.jpg/1280px-Stone_statues_at_the_tombs_of_emperor_Kh%E1%BA%A3i_%C4%90%E1%BB%8Bnh_02.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Stone_statues_at_the_tombs_of_emperor_Kh%E1%BA%A3i_%C4%90%E1%BB%8Bnh_02.jpg/500px-Stone_statues_at_the_tombs_of_emperor_Kh%E1%BA%A3i_%C4%90%E1%BB%8Bnh_02.jpg",
+        "width": 1280,
+        "height": 1920,
+        "title": "Stone statues at the tombs of emperor Khải Định 02",
+        "author": "Jorge Cancela",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stone_statues_at_the_tombs_of_emperor_Kh%E1%BA%A3i_%C4%90%E1%BB%8Bnh_02.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Stone_statues_at_the_tombs_of_emperor_Kh%E1%BA%A3i_%C4%90%E1%BB%8Bnh_01.jpg/1280px-Stone_statues_at_the_tombs_of_emperor_Kh%E1%BA%A3i_%C4%90%E1%BB%8Bnh_01.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Stone_statues_at_the_tombs_of_emperor_Kh%E1%BA%A3i_%C4%90%E1%BB%8Bnh_01.jpg/500px-Stone_statues_at_the_tombs_of_emperor_Kh%E1%BA%A3i_%C4%90%E1%BB%8Bnh_01.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Stone statues at the tombs of emperor Khải Định 01",
+        "author": "Jorge Cancela",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stone_statues_at_the_tombs_of_emperor_Kh%E1%BA%A3i_%C4%90%E1%BB%8Bnh_01.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "tower-bridge": {
     "facts": {
       "wikidataId": "Q83125",
@@ -35351,6 +37959,89 @@
       }
     ],
     "importedAt": "2026-12-17"
+  },
+  "train-street-hanoi": {
+    "facts": {
+      "wikidataId": "Q85788921",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Hanoi_Train_Street",
+      "wikipediaExtract": "Train Street or Railway Street (Vietnamese: Phố Đường Tàu Hà Nội) is a narrow train bypass in Hanoi which several times daily sees a train pass close to buildings on either side of the tracks (the width of the train takes up nearly the entirety of the \"train street\"). It is situated specifically, along Điện Biên Phủ and Phùng Hưng streets, opposite Dropin Cafe and the main Hanoi Railway Station. The track was built by the French in 1902 and is still an active rail line as of 2026.",
+      "coordinates": {
+        "lat": 21.02948,
+        "lng": 105.84315
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Hanoi_Train_Street_%2820231225b%29_%2853489076293%29.jpg/1280px-Hanoi_Train_Street_%2820231225b%29_%2853489076293%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Hanoi_Train_Street_%2820231225b%29_%2853489076293%29.jpg/500px-Hanoi_Train_Street_%2820231225b%29_%2853489076293%29.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Hanoi Train Street (20231225b) (53489076293)",
+        "author": "Takeshi Aida from Hong Kong, Hong Kong",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanoi_Train_Street_(20231225b)_(53489076293).jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
+  "trang-an": {
+    "facts": {
+      "wikidataId": "Q10810559",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Tr%C3%A0ng_An_Scenic_Landscape_Complex",
+      "wikipediaExtract": "Tràng An is a scenic area located in Ninh Bình Province, near Hoa Lư, Vietnam renowned for its boat cave tours. On 23 June 2014, at the 38th session of the World Heritage Committee in Doha, the Trang An Scenic Landscape Complex was inscribed as a UNESCO World Heritage Site. The Trang An Scenic Landscape Complex includes Hoa Lư and Tam Cốc/Bích Động.",
+      "coordinates": {
+        "lat": 20.25667,
+        "lng": 105.89639
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Trang_An_Scenic_Landscape_Complex%2C_northern_Vietnam_%28354%29_%2838540830421%29.jpg/1280px-Trang_An_Scenic_Landscape_Complex%2C_northern_Vietnam_%28354%29_%2838540830421%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Trang_An_Scenic_Landscape_Complex%2C_northern_Vietnam_%28354%29_%2838540830421%29.jpg/500px-Trang_An_Scenic_Landscape_Complex%2C_northern_Vietnam_%28354%29_%2838540830421%29.jpg",
+        "width": 1280,
+        "height": 817,
+        "title": "Trang An Scenic Landscape Complex, northern Vietnam (354) (38540830421)",
+        "author": "Richard Mortel from Riyadh, Saudi Arabia",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trang_An_Scenic_Landscape_Complex,_northern_Vietnam_(354)_(38540830421).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Tam_C%E1%BB%91c.jpg/1280px-Tam_C%E1%BB%91c.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Tam_C%E1%BB%91c.jpg/500px-Tam_C%E1%BB%91c.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Tam Cốc",
+        "author": "[Tycho], http://shansov.net",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tam_C%E1%BB%91c.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1447_5310.jpg/1280px-Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1447_5310.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1447_5310.jpg/500px-Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1447_5310.jpg",
+        "width": 1280,
+        "height": 854,
+        "title": "Trang An Landscape Complex, Ninh Binh Province, Vietnam, 20240202 1447 5310",
+        "author": "Jakub Hałun",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trang_An_Landscape_Complex,_Ninh_Binh_Province,_Vietnam,_20240202_1447_5310.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1456_5313.jpg/1280px-Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1456_5313.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1456_5313.jpg/500px-Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1456_5313.jpg",
+        "width": 1280,
+        "height": 854,
+        "title": "Trang An Landscape Complex, Ninh Binh Province, Vietnam, 20240202 1456 5313",
+        "author": "Jakub Hałun",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trang_An_Landscape_Complex,_Ninh_Binh_Province,_Vietnam,_20240202_1456_5313.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "trastevere": {
     "facts": {
@@ -37275,6 +39966,41 @@
     ],
     "importedAt": "2026-12-18"
   },
+  "vietnam-national-museum-of-history": {
+    "facts": {
+      "wikidataId": "Q5370414",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Vietnam_National_Museum_of_History",
+      "wikipediaExtract": "The Vietnam National Museum of History (Vietnamese: Viện Bảo tàng Lịch sử Việt Nam; French: Musée National d'Histoire du Viêt Nam) is in the Hoan Kiem district of Hanoi, Vietnam. The museum building was originally a museum of the French School of the Far East during French colonial rule. It was acquired by the government of North Vietnam in 1958 and the collections were expanded to cover eastern arts and national history.",
+      "coordinates": {
+        "lat": 21.02472,
+        "lng": 105.85972
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Vietnam_National_Museum_of_History%2C_Hanoi%2C_Vietnam.jpg/1280px-Vietnam_National_Museum_of_History%2C_Hanoi%2C_Vietnam.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Vietnam_National_Museum_of_History%2C_Hanoi%2C_Vietnam.jpg/500px-Vietnam_National_Museum_of_History%2C_Hanoi%2C_Vietnam.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Vietnam National Museum of History, Hanoi, Vietnam",
+        "author": "Alistair Morrenger",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vietnam_National_Museum_of_History,_Hanoi,_Vietnam.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/National_Museum_Vietnamese_History_36.jpg/1280px-National_Museum_Vietnamese_History_36.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/National_Museum_Vietnamese_History_36.jpg/500px-National_Museum_Vietnamese_History_36.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "National Museum Vietnamese History 36",
+        "author": "Gryffindor",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Museum_Vietnamese_History_36.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
+  },
   "villa-carlotta": {
     "facts": {
       "wikidataId": "Q533156",
@@ -37620,6 +40346,64 @@
       }
     ],
     "importedAt": "2026-12-17"
+  },
+  "war-remnants-museum": {
+    "facts": {
+      "wikidataId": "Q703871",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/War_Remnants_Museum",
+      "wikipediaExtract": "The War Remnants Museum (Vietnamese: Bảo tàng chứng tích chiến tranh, IPA: [ɓâw tàŋ cɯ̌ŋ tǐʲc cǐən ʈ͡ʂāɲ]) is a war museum at 28 Võ Văn Tần Street, Xuân Hòa, Ho Chi Minh City, Vietnam. It contains exhibits relating to the First Indochina War and the Vietnam War.",
+      "coordinates": {
+        "lat": 10.7795,
+        "lng": 106.692
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/War_Remnants_Museum%2C_HCMC%2C_front.JPG/1280px-War_Remnants_Museum%2C_HCMC%2C_front.JPG",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/War_Remnants_Museum%2C_HCMC%2C_front.JPG/500px-War_Remnants_Museum%2C_HCMC%2C_front.JPG",
+        "width": 1280,
+        "height": 949,
+        "title": "War Remnants Museum, HCMC, front",
+        "author": "Prenn",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:War_Remnants_Museum,_HCMC,_front.JPG"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/War_Remnants_Museum.jpg/1280px-War_Remnants_Museum.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/War_Remnants_Museum.jpg/500px-War_Remnants_Museum.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "War Remnants Museum",
+        "author": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:War_Remnants_Museum.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/War_Remnants_Museum_01_%285539737320%29.jpg/1280px-War_Remnants_Museum_01_%285539737320%29.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/War_Remnants_Museum_01_%285539737320%29.jpg/500px-War_Remnants_Museum_01_%285539737320%29.jpg",
+        "width": 1280,
+        "height": 960,
+        "title": "War Remnants Museum 01 (5539737320)",
+        "author": "Sistak",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:War_Remnants_Museum_01_(5539737320).jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Ho_Chi_Minh_City%2C_Vietnam%2C_War_Remnants_Museum.jpg/1280px-Ho_Chi_Minh_City%2C_Vietnam%2C_War_Remnants_Museum.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Ho_Chi_Minh_City%2C_Vietnam%2C_War_Remnants_Museum.jpg/500px-Ho_Chi_Minh_City%2C_Vietnam%2C_War_Remnants_Museum.jpg",
+        "width": 1280,
+        "height": 853,
+        "title": "Ho Chi Minh City, Vietnam, War Remnants Museum",
+        "author": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City,_Vietnam,_War_Remnants_Museum.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "wat-arun": {
     "facts": {
@@ -39242,6 +42026,52 @@
       }
     ],
     "importedAt": "2026-12-18"
+  },
+  "xuan-huong-lake": {
+    "facts": {
+      "wikidataId": "Q10772055",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Xu%C3%A2n_H%C6%B0%C6%A1ng_Lake",
+      "wikipediaExtract": "Xuân Hương Lake (Vietnamese: Hồ Xuân Hương) is an artificial freshwater lake located in the centre of Đà Lạt city, the provincial capital of Lâm Đồng province, Vietnam.",
+      "coordinates": {
+        "lat": 11.94185,
+        "lng": 108.44684
+      }
+    },
+    "media": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Xuan_Huong_Lake_08.jpg/1280px-Xuan_Huong_Lake_08.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Xuan_Huong_Lake_08.jpg/500px-Xuan_Huong_Lake_08.jpg",
+        "width": 1280,
+        "height": 952,
+        "title": "Xuan Huong Lake 08",
+        "author": "Diane Selwyn",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xuan_Huong_Lake_08.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Ho_Xuan_Huong_-_Huy_Phuong_1.jpg/1280px-Ho_Xuan_Huong_-_Huy_Phuong_1.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Ho_Xuan_Huong_-_Huy_Phuong_1.jpg/500px-Ho_Xuan_Huong_-_Huy_Phuong_1.jpg",
+        "width": 1280,
+        "height": 366,
+        "title": "Ho Xuan Huong - Huy Phuong 1",
+        "author": "Trần Huy Phương",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ho_Xuan_Huong_-_Huy_Phuong_1.jpg"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Da_Lat_-_Xuan_Huong_Lake.jpg/1280px-Da_Lat_-_Xuan_Huong_Lake.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Da_Lat_-_Xuan_Huong_Lake.jpg/500px-Da_Lat_-_Xuan_Huong_Lake.jpg",
+        "width": 1280,
+        "height": 850,
+        "title": "Da Lat - Xuan Huong Lake",
+        "author": "P. Hughes",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Da_Lat_-_Xuan_Huong_Lake.jpg"
+      }
+    ],
+    "importedAt": "2026-12-25"
   },
   "yala-national-park": {
     "facts": {

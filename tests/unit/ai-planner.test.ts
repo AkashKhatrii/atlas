@@ -16,6 +16,8 @@ const savedEnv = { ...serverEnv };
 
 beforeEach(() => {
   clearResearchCache();
+  // Journey lookups use ATLAS's estimates here; live timetables are rate limited and out of scope.
+  serverEnv.transitProvider = "none";
 });
 
 afterEach(() => {
@@ -145,6 +147,7 @@ describe("AI trip planner — orchestrator, refinement loop & failure handling",
     serverEnv.aiProvider = "deepseek";
     serverEnv.deepseekKey = "test-key";
     serverEnv.deepseekModel = "deepseek-chat";
+    serverEnv.anthropicKey = "";
 
     const replies = [
       // Stage 1: intent
@@ -242,12 +245,18 @@ describe("AI trip planner — orchestrator, refinement loop & failure handling",
     });
 
     expect(call).toBe(5); // intent + route + days + 1 refinement + review
+    const bodies = vi.mocked(fetch).mock.calls.map(([, init]) => String((init as RequestInit | undefined)?.body ?? ""));
+    const routeCall = JSON.parse(bodies.find((b) => b.includes("Stage 3"))!) as { messages: { role: string; content: string }[] };
+    const routePayload = JSON.parse(routeCall.messages.find((m) => m.role === "user")!.content) as { journeyTimes?: { minutes: number }[] };
+    expect(routePayload.journeyTimes?.length).toBeGreaterThan(0);
     expect(stagesSeen).toContain("intent:done");
     expect(stagesSeen).toContain("research:done");
     expect(stagesSeen).toContain("route:done");
     expect(stagesSeen).toContain("days:done");
     expect(stagesSeen).toContain("validate:done");
+    expect(stagesSeen).toContain("rate:done");
     expect(stagesSeen).toContain("review:done");
+    expect(result.trip.aiPlan?.rating).toMatchObject({ skipped: true, attempts: 1 });
     expect(result.trip.planningMode).toBe("ai");
     expect(result.trip.aiPlan?.engine).toBe("deepseek");
     expect(result.trip.days[0].stops[0].placeSlug).toBe("zurich");

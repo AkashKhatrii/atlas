@@ -15,6 +15,8 @@
     "postinstall": "node scripts/copy-maplibre-worker.mjs",
     "data:import": "tsx --env-file-if-exists=.env.local scripts/import-attractions.ts",
     "data:countries": "tsx scripts/import-countries.ts",
+    "data:airports": "tsx scripts/import-airports.ts",
+    "data:flights": "tsx scripts/import-flight-routes.ts",
     "data:hours": "TZ=UTC tsx scripts/import-opening-hours.ts",
     "data:globe": "tsx scripts/import-globe-assets.ts",
     "data:seed": "tsx scripts/generate-seed.ts"

@@ -6,7 +6,7 @@ import type { Place } from "@/types/domain";
 import { meaningfulDaysPerCountry, tripArchetypes } from "./archetypes";
 import { allocateDays, candidateBases } from "./bases";
 import { buildDays } from "./days";
-import { interpretRequest } from "./interpret";
+import { interpretRequest, interpretRequestForCountries } from "./interpret";
 import { buildRegions, dropExtraLongHaul, feasibleRegions, mergeNearbyRegions, selectRegions, sequenceRegions } from "./regions";
 import { buildCoverageDiagnostic } from "./diagnostic";
 import { overnightRegions, regionAsCluster } from "./relationships";
@@ -43,6 +43,8 @@ function toTrip(plan: PlannedTrip, request: TripRequest, countryNames: Record<st
     defaultMode: request.mode,
     dayCount: plan.request.days,
   });
+  if (plan.request.arrival) trip = { ...trip, arrivalSlug: plan.request.arrival.slug };
+  if (plan.request.departure) trip = { ...trip, departureSlug: plan.request.departure.slug };
 
   plan.days.forEach((day, i) => {
     for (const stop of day.stops) trip = addStop(trip, stop.slug, trip.days[i].id);
@@ -326,7 +328,7 @@ export function planTrip(
 
   for (const countries of options) {
     const skipped = interpreted.countries.filter((code) => !countries.includes(code));
-    const scoped = { ...interpreted, countries };
+    const scoped = interpretRequestForCountries(request, interpreted, countries, places);
     const built = planForCountries(scoped, places, countryNames, travel, skipped);
     const enoughDays = interpreted.days >= interpreted.countries.length * 3;
     if (enoughDays && skipped.length) continue;
@@ -359,13 +361,13 @@ export function planTrip(
     days: chosen.built.days,
     quality,
     warnings: quality.warnings,
-    assumptions: interpreted.assumptions,
+    assumptions: chosen.request.assumptions,
     diagnostic,
   };
   return {
     trip: toTrip(plan, request, countryNames),
-    warnings: [...new Set([...quality.warnings, ...interpreted.assumptions])],
-    assumptions: interpreted.assumptions,
+    warnings: [...new Set([...quality.warnings, ...chosen.request.assumptions])],
+    assumptions: chosen.request.assumptions,
     quality,
     plan,
   };

@@ -16,6 +16,7 @@ import { switzerlandCatalog } from "./switzerland";
 import { thailandCatalog } from "./thailand";
 import type { EditorialEntry } from "./types";
 import { unitedKingdomCatalog } from "./united-kingdom";
+import { vietnamCatalog } from "./vietnam";
 
 /**
  * Curated regional catalogues keyed by ISO 3166-1 alpha-2 code. Adding a
@@ -40,4 +41,5 @@ export const catalogs: Record<string, { entries: EditorialEntry[] }> = {
   LK: { entries: sriLankaCatalog },
   SC: { entries: seychellesCatalog },
   MU: { entries: mauritiusCatalog },
+  VN: { entries: vietnamCatalog },
 };

@@ -25,6 +25,7 @@ import { dayColor } from "@/components/map/types";
 import { Textarea } from "@/components/ui/input";
 import { usePlaceDetails } from "@/features/destinations/hooks";
 import type { PlaceSummary } from "@/features/destinations/summary";
+import { shownDayText } from "@/features/itineraries/day-copy";
 import {
   addDay,
   addStop,
@@ -147,6 +148,7 @@ export function ItineraryBoard({
   const legLabel = (l: LegState, firstOfDay: boolean) => {
     const name = places.get(l.leg.fromSlug)?.name ?? "your stay";
     if (l.leg.kind === "from-stay") return `From ${name} (stay)`;
+    if (l.leg.kind === "from-arrival") return `From ${name} (arrival)`;
     return firstOfDay ? `From ${name}` : undefined;
   };
 
@@ -228,14 +230,20 @@ export function ItineraryBoard({
       case "travel": {
         const leg = legs.find((l) => l.leg.key === item.legKey);
         if (!leg) return null;
-        const first = item.kind === "from-stay" || day.stops[0]?.id === item.toStopId;
+        const first = item.kind === "from-stay" || item.kind === "from-arrival" || day.stops[0]?.id === item.toStopId;
         return (
           <li>
             <Rail>
               <LegConnector
                 state={leg}
                 unit={unit}
-                label={item.kind === "to-stay" ? `To ${places.get(leg.leg.toSlug)?.name ?? "your stay"}` : legLabel(leg, first)}
+                label={
+                  item.kind === "to-stay"
+                    ? `To ${places.get(leg.leg.toSlug)?.name ?? "your stay"}`
+                    : item.kind === "to-departure"
+                      ? `To ${places.get(leg.leg.toSlug)?.name ?? "your departure"} (departure)`
+                      : legLabel(leg, first)
+                }
                 onModeChange={(mode) => edit((t) => setLegMode(t, leg.leg.key, mode))}
                 onOpenDetails={() => onOpenLeg(leg.leg.key)}
               />
@@ -385,6 +393,8 @@ export function ItineraryBoard({
                   <DayColumn
                     day={day}
                     dayIndex={dayIndex}
+                    catalogue={allPlaces}
+                    nameOf={(slug) => places.get(slug)?.name ?? allPlaces.find((place) => place.slug === slug)?.name}
                     handleProps={handleProps}
                     dropDisabled={draggingDay}
                     canDrag={trip.days.length > 1}
@@ -489,6 +499,8 @@ export function ItineraryBoard({
 function DayColumn({
   day,
   dayIndex,
+  catalogue,
+  nameOf,
   handleProps,
   dropDisabled,
   canDrag,
@@ -505,6 +517,8 @@ function DayColumn({
 }: {
   day: TripDay;
   dayIndex: number;
+  catalogue: PlaceSummary[];
+  nameOf: (slug: string) => string | undefined;
   handleProps: DragHandleProps;
   dropDisabled: boolean;
   canDrag: boolean;
@@ -598,12 +612,14 @@ function DayColumn({
           </DM.Portal>
         </DM.Root>
       </header>
-      {day.summary && <p className="px-1 pb-1.5 text-[12.5px] leading-snug text-ink">{day.summary}</p>}
+      {shownDayText(day.summary, day, catalogue, nameOf) && (
+        <p className="px-1 pb-1.5 text-[12.5px] leading-snug text-ink">{shownDayText(day.summary, day, catalogue, nameOf)}</p>
+      )}
       {briefing}
       {(day.aiNote || day.diningNote || day.instructions || day.stops.length > 0) && (
         <details className="mx-1 mb-2 rounded-lg bg-sage-50/70 px-2.5 py-2 text-[12px] leading-snug text-muted">
           <summary className="cursor-pointer font-semibold text-forest">Day details</summary>
-          {day.aiNote && <p className="mt-1.5">{day.aiNote}</p>}
+          {shownDayText(day.aiNote, day, catalogue, nameOf) && <p className="mt-1.5">{shownDayText(day.aiNote, day, catalogue, nameOf)}</p>}
           {day.diningNote && <p className="mt-1.5">{day.diningNote}</p>}
           <label className="mt-2 block font-semibold text-ink">
             Your instructions

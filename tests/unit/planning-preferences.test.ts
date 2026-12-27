@@ -48,14 +48,15 @@ describe("preference handling and destination significance", () => {
     expect(plan.plan.diagnostic?.considered.some((item) => item.slug === "grindelwald")).toBe(true);
     expect(visited.some((s) => ["grindelwald", "wengen", "murren", "lauterbrunnen"].includes(s))).toBe(true);
     expect(visited).toContain("jungfraujoch");
-    expect(visited).toContain("gornergrat");
     expect(visited).not.toContain("matterhorn");
     expect(plan.plan.diagnostic?.overlaps).toEqual([]);
     const pilatusDay = plan.plan.days.find((day) => day.stops.some((stop) => stop.slug === "mount-pilatus"));
     expect(pilatusDay?.base.slug).toBe("lucerne");
     const bases = plan.plan.regions.map((region) => region.base.slug);
-    expect([bases[0], bases[1], bases[3]]).toEqual(["zurich", "lucerne", "zermatt"]);
+    expect(bases[0]).toBe("zurich");
+    expect(bases[1]).toBe("lucerne");
     expect(["interlaken", "lauterbrunnen"]).toContain(bases[2]);
+    expect(bases.at(-1)).toBe("zurich");
     expect(plan.plan.days.at(-1)!.stops.length).toBeGreaterThan(0);
     expect(plan.plan.days.every((day) => day.stops.length > 0)).toBe(true);
   });

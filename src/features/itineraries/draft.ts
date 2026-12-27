@@ -21,6 +21,7 @@ export interface DraftAnswers {
   firstVisit?: boolean;
   party?: TripRequest["party"];
   name?: string;
+  originPlace?: string | null;
   arrivalPlace?: string | null;
   departurePlace?: string | null;
   arrivalTime?: string | null;

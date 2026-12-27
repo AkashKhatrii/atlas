@@ -1,6 +1,7 @@
 import "server-only";
 import { visitHours } from "@/features/planning/metadata";
 import { cachedResearchLocation } from "@/features/research/cache";
+import { airportFor } from "@/features/transport/airports";
 import type { SourceRef } from "@/features/itineraries/types";
 import { weeklyClosures } from "@/lib/opening-hours";
 import type { Place } from "@/types/domain";
@@ -42,6 +43,7 @@ export async function researchTrip(profile: TripProfile, allPlaces: Place[]): Pr
   const selected = ranked.slice(0, MAX_CANDIDATES);
   const candidates: CatalogueCandidate[] = selected.map((p) => {
     const closures = weeklyClosures(p.openingHours);
+    const airport = p.kind === "destination" ? airportFor(p) : null;
     return {
       slug: p.slug,
       name: p.name,
@@ -58,6 +60,8 @@ export async function researchTrip(profile: TripProfile, allPlaces: Place[]): Pr
       openingHours: p.openingHours?.label,
       weeklyClosures: closures.length && closures.length < 7 ? closures : undefined,
       priority: p.editorialPriority,
+      airport: p.kind === "destination" ? (airport ? `${airport.airport.iata} ${airport.airport.name}, ${Math.round(airport.km)} km` : "none within reach") : undefined,
+      overnight: p.overnightExperience || undefined,
       summary: p.summary.slice(0, 140),
     };
   });

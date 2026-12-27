@@ -8,6 +8,7 @@ import type { NightStay, Trip } from "@/features/itineraries/types";
 import type { RouteResult } from "@/features/routing/types";
 import { usePreferences } from "@/stores/preferences";
 import type { Place } from "@/types/domain";
+import { useTripHotelQuotes } from "@/features/hotels/hooks";
 import { computeBudget, type BudgetSummary } from "./compute";
 
 async function fetchDetail(slug: string, signal: AbortSignal): Promise<PlaceDetail> {
@@ -73,11 +74,13 @@ export function useTripBudget(
   const { currency, budgetStyle } = usePreferences();
   const { places, isLoading, isError } = useTripPlaceDetails(trip);
   const all = useParentPlaces(places);
+  const hotels = useTripHotelQuotes(trip);
   const routeKey = [...routes.keys()].sort().join(",");
+  const quoteKey = hotels.quotes.map((quote) => `${quote.dayIndex}:${quote.nightly}:${quote.currency}`).join(",");
   const budget = useMemo(
-    () => (trip ? computeBudget({ trip, places: all, routes, currency, style: budgetStyle, stays }) : null),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- routes is rebuilt every render; routeKey captures its contents
-    [trip, all, routeKey, currency, budgetStyle, stays],
+    () => (trip ? computeBudget({ trip, places: all, routes, currency, style: trip.budget?.tier ?? budgetStyle, stays, hotelQuotes: hotels.quotes }) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- routes and quotes are rebuilt every render; the keys capture their contents
+    [trip, all, routeKey, quoteKey, currency, budgetStyle, stays],
   );
-  return { budget, isLoading, isError };
+  return { budget, isLoading: isLoading || hotels.isLoading, isError };
 }

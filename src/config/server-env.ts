@@ -3,13 +3,16 @@ import "server-only";
 /** Server-only secrets. Importing this module from client code fails the build. */
 export const serverEnv = {
   googleRoutesKey: process.env.GOOGLE_ROUTES_API_KEY || "",
+  amadeusClientId: process.env.AMADEUS_CLIENT_ID || "",
+  amadeusClientSecret: process.env.AMADEUS_CLIENT_SECRET || "",
+  amadeusBaseUrl: (process.env.AMADEUS_BASE_URL || "https://travel.api.amadeus.com").replace(/\/+$/, ""),
   /** Mapillary client token for Visit virtually fallback (server-only). */
   mapillaryToken: process.env.MAPILLARY_ACCESS_TOKEN || "",
   osrmBaseUrl: process.env.OSRM_BASE_URL || "",
   /** "swiss-opendata" (default, keyless) or "off". */
   transitProvider: process.env.TRANSIT_PROVIDER || "swiss-opendata",
   anthropicKey: process.env.ANTHROPIC_API_KEY || "",
-  anthropicModel: process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5",
+  anthropicModel: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-6",
   openaiKey: process.env.OPENAI_API_KEY || "",
   openaiModel: process.env.OPENAI_MODEL || "gpt-5-mini",
   deepseekKey: process.env.DEEPSEEK_API_KEY || "",

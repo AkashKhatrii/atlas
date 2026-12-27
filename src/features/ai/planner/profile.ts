@@ -3,7 +3,7 @@ import { z } from "zod";
 import { parseInstructions } from "@/features/itineraries/timeline";
 import { interpretRequest } from "@/features/planning/interpret";
 import type { Place } from "@/types/domain";
-import { completeJson, type LlmUsage } from "../llm";
+import { completeJson, type LiveAiEngine, type LlmUsage } from "../llm";
 import type { AiPlanInput, TripProfile } from "./types";
 
 const clip = (max: number) => (s: string) => s.slice(0, max);
@@ -31,6 +31,8 @@ export async function buildTripProfile(
   input: AiPlanInput,
   places: Place[],
   signal?: AbortSignal,
+  engine?: LiveAiEngine,
+  model?: string,
 ): Promise<{ profile: TripProfile; usage: LlmUsage }> {
   const instructions = (input.instructions ?? "").trim();
   const parsed = parseInstructions([instructions]);
@@ -63,6 +65,9 @@ export async function buildTripProfile(
         }),
         maxTokens: 1024,
         timeoutMs: 25_000,
+        engine,
+        model,
+        effort: "low",
         signal,
       },
       (raw) => intentSchema.parse(raw),
@@ -77,7 +82,7 @@ export async function buildTripProfile(
   }
 
   const mergedExclusions = [...new Set([...(input.exclusions ?? []), ...(avoidReligious ? (["religious"] as const) : [])])];
-  const request = interpretRequest(
+  const interpreted = interpretRequest(
     {
       ...input,
       pace,
@@ -89,7 +94,7 @@ export async function buildTripProfile(
 
   return {
     profile: {
-      request,
+      request: interpreted,
       instructions,
       extractedPreferences,
       explicitExclusions,

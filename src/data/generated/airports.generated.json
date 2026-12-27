@@ -1,0 +1,7533 @@
+{
+ "source": "OurAirports (public domain)",
+ "sourceUrl": "https://ourairports.com/data/",
+ "retrievedAt": "2026-12-25",
+ "airports": [
+  {
+   "iata": "AAN",
+   "name": "Al Ain International Airport",
+   "municipality": "Al Ain",
+   "countryCode": "AE",
+   "size": "large",
+   "coordinates": {
+    "lat": 24.2617,
+    "lng": 55.6092
+   }
+  },
+  {
+   "iata": "AUH",
+   "name": "Zayed International Airport",
+   "municipality": "Abu Dhabi",
+   "countryCode": "AE",
+   "size": "large",
+   "coordinates": {
+    "lat": 24.441,
+    "lng": 54.6492
+   }
+  },
+  {
+   "iata": "DWC",
+   "name": "Al Maktoum International Airport",
+   "municipality": "Dubai(Jebel Ali)",
+   "countryCode": "AE",
+   "size": "large",
+   "coordinates": {
+    "lat": 24.8962,
+    "lng": 55.1624
+   }
+  },
+  {
+   "iata": "DXB",
+   "name": "Dubai International Airport",
+   "municipality": "Dubai",
+   "countryCode": "AE",
+   "size": "large",
+   "coordinates": {
+    "lat": 25.2498,
+    "lng": 55.371
+   }
+  },
+  {
+   "iata": "FJR",
+   "name": "Fujairah International Airport",
+   "municipality": "Fujairah",
+   "countryCode": "AE",
+   "size": "large",
+   "coordinates": {
+    "lat": 25.1084,
+    "lng": 56.3281
+   }
+  },
+  {
+   "iata": "RKT",
+   "name": "Ras Al Khaimah International Airport",
+   "municipality": "Ras Al Khaimah",
+   "countryCode": "AE",
+   "size": "large",
+   "coordinates": {
+    "lat": 25.6135,
+    "lng": 55.9388
+   }
+  },
+  {
+   "iata": "SHJ",
+   "name": "Sharjah International Airport",
+   "municipality": "Sharjah",
+   "countryCode": "AE",
+   "size": "large",
+   "coordinates": {
+    "lat": 25.3286,
+    "lng": 55.5172
+   }
+  },
+  {
+   "iata": "ZDY",
+   "name": "Delma Airport",
+   "municipality": "Delma Island",
+   "countryCode": "AE",
+   "size": "small",
+   "coordinates": {
+    "lat": 24.51,
+    "lng": 52.3352
+   }
+  },
+  {
+   "iata": "TIA",
+   "name": "Tirana International Airport Mother Teresa",
+   "municipality": "Rinas",
+   "countryCode": "AL",
+   "size": "large",
+   "coordinates": {
+    "lat": 41.4147,
+    "lng": 19.7206
+   }
+  },
+  {
+   "iata": "EVN",
+   "name": "Zvartnots International Airport",
+   "municipality": "Yerevan",
+   "countryCode": "AM",
+   "size": "large",
+   "coordinates": {
+    "lat": 40.1489,
+    "lng": 44.3979
+   }
+  },
+  {
+   "iata": "LWN",
+   "name": "Shirak International Airport",
+   "municipality": "Gyumri",
+   "countryCode": "AM",
+   "size": "large",
+   "coordinates": {
+    "lat": 40.7504,
+    "lng": 43.8593
+   }
+  },
+  {
+   "iata": "GRZ",
+   "name": "Graz Airport",
+   "municipality": "Feldkirchen bei Graz",
+   "countryCode": "AT",
+   "size": "large",
+   "coordinates": {
+    "lat": 46.9911,
+    "lng": 15.4396
+   }
+  },
+  {
+   "iata": "INN",
+   "name": "Innsbruck Airport",
+   "municipality": "Innsbruck",
+   "countryCode": "AT",
+   "size": "large",
+   "coordinates": {
+    "lat": 47.2603,
+    "lng": 11.3439
+   }
+  },
+  {
+   "iata": "KLU",
+   "name": "Klagenfurt Airport",
+   "municipality": "Klagenfurt am Wörthersee",
+   "countryCode": "AT",
+   "size": "large",
+   "coordinates": {
+    "lat": 46.6425,
+    "lng": 14.3377
+   }
+  },
+  {
+   "iata": "LNZ",
+   "name": "Linz-Hörsching Airport",
+   "municipality": "Linz",
+   "countryCode": "AT",
+   "size": "large",
+   "coordinates": {
+    "lat": 48.2354,
+    "lng": 14.1881
+   }
+  },
+  {
+   "iata": "SZG",
+   "name": "Salzburg Airport",
+   "municipality": "Salzburg",
+   "countryCode": "AT",
+   "size": "large",
+   "coordinates": {
+    "lat": 47.7933,
+    "lng": 13.0043
+   }
+  },
+  {
+   "iata": "VIE",
+   "name": "Vienna International Airport",
+   "municipality": "Vienna",
+   "countryCode": "AT",
+   "size": "large",
+   "coordinates": {
+    "lat": 48.1103,
+    "lng": 16.5697
+   }
+  },
+  {
+   "iata": "GBB",
+   "name": "Gabala International Airport",
+   "municipality": "Gabala",
+   "countryCode": "AZ",
+   "size": "medium",
+   "coordinates": {
+    "lat": 40.8086,
+    "lng": 47.7254
+   }
+  },
+  {
+   "iata": "GNJ",
+   "name": "Ganja International Airport",
+   "municipality": "Ganja",
+   "countryCode": "AZ",
+   "size": "large",
+   "coordinates": {
+    "lat": 40.7387,
+    "lng": 46.3204
+   }
+  },
+  {
+   "iata": "GYD",
+   "name": "Heydar Aliyev International Airport",
+   "municipality": "Baku",
+   "countryCode": "AZ",
+   "size": "large",
+   "coordinates": {
+    "lat": 40.4728,
+    "lng": 50.0509
+   }
+  },
+  {
+   "iata": "LHL",
+   "name": "Lachin International Airport",
+   "municipality": "Lachin",
+   "countryCode": "AZ",
+   "size": "medium",
+   "coordinates": {
+    "lat": 39.8838,
+    "lng": 46.3631
+   }
+  },
+  {
+   "iata": "LLK",
+   "name": "Lankaran International Airport",
+   "municipality": "Lankaran",
+   "countryCode": "AZ",
+   "size": "small",
+   "coordinates": {
+    "lat": 38.7579,
+    "lng": 48.807
+   }
+  },
+  {
+   "iata": "NAJ",
+   "name": "Nakhchivan International Airport",
+   "municipality": "Nakhchivan",
+   "countryCode": "AZ",
+   "size": "large",
+   "coordinates": {
+    "lat": 39.1888,
+    "lng": 45.4584
+   }
+  },
+  {
+   "iata": "BNX",
+   "name": "Banja Luka International Airport",
+   "municipality": "Mahovljani",
+   "countryCode": "BA",
+   "size": "large",
+   "coordinates": {
+    "lat": 44.9414,
+    "lng": 17.2975
+   }
+  },
+  {
+   "iata": "OMO",
+   "name": "Mostar International Airport",
+   "municipality": "Mostar",
+   "countryCode": "BA",
+   "size": "large",
+   "coordinates": {
+    "lat": 43.2825,
+    "lng": 17.8461
+   }
+  },
+  {
+   "iata": "SJJ",
+   "name": "Sarajevo International Airport",
+   "municipality": "Sarajevo",
+   "countryCode": "BA",
+   "size": "large",
+   "coordinates": {
+    "lat": 43.8246,
+    "lng": 18.3315
+   }
+  },
+  {
+   "iata": "TZL",
+   "name": "Tuzla International Airport",
+   "municipality": "Dubrave Gornje",
+   "countryCode": "BA",
+   "size": "large",
+   "coordinates": {
+    "lat": 44.4599,
+    "lng": 18.7236
+   }
+  },
+  {
+   "iata": "ANR",
+   "name": "Antwerp International Airport (Deurne)",
+   "municipality": "Antwerp",
+   "countryCode": "BE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 51.1907,
+    "lng": 4.4632
+   }
+  },
+  {
+   "iata": "BRU",
+   "name": "Brussels Airport",
+   "municipality": "Zaventem",
+   "countryCode": "BE",
+   "size": "large",
+   "coordinates": {
+    "lat": 50.9014,
+    "lng": 4.4844
+   }
+  },
+  {
+   "iata": "CRL",
+   "name": "Brussels South Charleroi Airport",
+   "municipality": "Charleroi",
+   "countryCode": "BE",
+   "size": "large",
+   "coordinates": {
+    "lat": 50.462,
+    "lng": 4.4596
+   }
+  },
+  {
+   "iata": "LGG",
+   "name": "Liège Airport",
+   "municipality": "Grâce-Hollogne",
+   "countryCode": "BE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 50.6386,
+    "lng": 5.4439
+   }
+  },
+  {
+   "iata": "OST",
+   "name": "Ostend-Bruges International Airport",
+   "municipality": "Oostende",
+   "countryCode": "BE",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.1998,
+    "lng": 2.8747
+   }
+  },
+  {
+   "iata": "BOJ",
+   "name": "Burgas Airport",
+   "municipality": "Burgas",
+   "countryCode": "BG",
+   "size": "large",
+   "coordinates": {
+    "lat": 42.5699,
+    "lng": 27.5152
+   }
+  },
+  {
+   "iata": "PDV",
+   "name": "Plovdiv International Airport",
+   "municipality": "Plovdiv",
+   "countryCode": "BG",
+   "size": "large",
+   "coordinates": {
+    "lat": 42.0678,
+    "lng": 24.8508
+   }
+  },
+  {
+   "iata": "SOF",
+   "name": "Sofia Airport",
+   "municipality": "Sofia",
+   "countryCode": "BG",
+   "size": "large",
+   "coordinates": {
+    "lat": 42.6964,
+    "lng": 23.4177
+   }
+  },
+  {
+   "iata": "VAR",
+   "name": "Varna Airport",
+   "municipality": "Varna",
+   "countryCode": "BG",
+   "size": "large",
+   "coordinates": {
+    "lat": 43.2321,
+    "lng": 27.8251
+   }
+  },
+  {
+   "iata": "BQT",
+   "name": "Brest International Airport",
+   "municipality": "Brest",
+   "countryCode": "BY",
+   "size": "large",
+   "coordinates": {
+    "lat": 52.1081,
+    "lng": 23.8968
+   }
+  },
+  {
+   "iata": "GME",
+   "name": "Gomel Airport",
+   "municipality": "Gomel",
+   "countryCode": "BY",
+   "size": "medium",
+   "coordinates": {
+    "lat": 52.527,
+    "lng": 31.0167
+   }
+  },
+  {
+   "iata": "MSQ",
+   "name": "Minsk National Airport",
+   "municipality": "Minsk",
+   "countryCode": "BY",
+   "size": "large",
+   "coordinates": {
+    "lat": 53.8881,
+    "lng": 28.04
+   }
+  },
+  {
+   "iata": "MVQ",
+   "name": "Mogilev Airport",
+   "municipality": "Mogilev",
+   "countryCode": "BY",
+   "size": "medium",
+   "coordinates": {
+    "lat": 53.9549,
+    "lng": 30.0951
+   }
+  },
+  {
+   "iata": "ACH",
+   "name": "Sankt Gallen Altenrhein Airport",
+   "municipality": "St. Gallen",
+   "countryCode": "CH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 47.485,
+    "lng": 9.5608
+   }
+  },
+  {
+   "iata": "BRN",
+   "name": "Bern Airport",
+   "municipality": "Bern",
+   "countryCode": "CH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 46.9127,
+    "lng": 7.4988
+   }
+  },
+  {
+   "iata": "GVA",
+   "name": "Geneva International Airport",
+   "municipality": "Geneva",
+   "countryCode": "CH",
+   "size": "large",
+   "coordinates": {
+    "lat": 46.2381,
+    "lng": 6.109
+   }
+  },
+  {
+   "iata": "LUG",
+   "name": "Lugano Airport",
+   "municipality": "Agno",
+   "countryCode": "CH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 46.0043,
+    "lng": 8.9106
+   }
+  },
+  {
+   "iata": "ZRH",
+   "name": "Zürich Airport",
+   "municipality": "Zurich",
+   "countryCode": "CH",
+   "size": "large",
+   "coordinates": {
+    "lat": 47.4581,
+    "lng": 8.5481
+   }
+  },
+  {
+   "iata": "ECN",
+   "name": "Ercan International Airport",
+   "municipality": "Tymbou (Kirklar)",
+   "countryCode": "CY",
+   "size": "large",
+   "coordinates": {
+    "lat": 35.1531,
+    "lng": 33.5074
+   }
+  },
+  {
+   "iata": "LCA",
+   "name": "Larnaca International Airport",
+   "municipality": "Larnaca",
+   "countryCode": "CY",
+   "size": "large",
+   "coordinates": {
+    "lat": 34.8751,
+    "lng": 33.6249
+   }
+  },
+  {
+   "iata": "PFO",
+   "name": "Paphos International Airport",
+   "municipality": "Paphos",
+   "countryCode": "CY",
+   "size": "large",
+   "coordinates": {
+    "lat": 34.718,
+    "lng": 32.4857
+   }
+  },
+  {
+   "iata": "BRQ",
+   "name": "Brno-Tuřany Airport",
+   "municipality": "Brno",
+   "countryCode": "CZ",
+   "size": "medium",
+   "coordinates": {
+    "lat": 49.1513,
+    "lng": 16.694
+   }
+  },
+  {
+   "iata": "JCL",
+   "name": "České Budějovice South Bohemian Airport",
+   "municipality": "České Budějovice",
+   "countryCode": "CZ",
+   "size": "large",
+   "coordinates": {
+    "lat": 48.9482,
+    "lng": 14.4283
+   }
+  },
+  {
+   "iata": "KLV",
+   "name": "Karlovy Vary Airport",
+   "municipality": "Karlovy Vary",
+   "countryCode": "CZ",
+   "size": "medium",
+   "coordinates": {
+    "lat": 50.203,
+    "lng": 12.915
+   }
+  },
+  {
+   "iata": "OSR",
+   "name": "Leoš Janáček Airport Ostrava",
+   "municipality": "Mošnov",
+   "countryCode": "CZ",
+   "size": "large",
+   "coordinates": {
+    "lat": 49.6963,
+    "lng": 18.1111
+   }
+  },
+  {
+   "iata": "PED",
+   "name": "Pardubice Airport",
+   "municipality": "Pardubice",
+   "countryCode": "CZ",
+   "size": "large",
+   "coordinates": {
+    "lat": 50.015,
+    "lng": 15.7398
+   }
+  },
+  {
+   "iata": "PRG",
+   "name": "Václav Havel Airport Prague",
+   "municipality": "Prague",
+   "countryCode": "CZ",
+   "size": "large",
+   "coordinates": {
+    "lat": 50.1009,
+    "lng": 14.2599
+   }
+  },
+  {
+   "iata": "AGE",
+   "name": "Wangerooge Airport",
+   "municipality": "Wangerooge",
+   "countryCode": "DE",
+   "size": "small",
+   "coordinates": {
+    "lat": 53.7825,
+    "lng": 7.9196
+   }
+  },
+  {
+   "iata": "BER",
+   "name": "Berlin Brandenburg Airport",
+   "municipality": "Berlin",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 52.3617,
+    "lng": 13.5023
+   }
+  },
+  {
+   "iata": "BMK",
+   "name": "Borkum Airport",
+   "municipality": "Borkum",
+   "countryCode": "DE",
+   "size": "small",
+   "coordinates": {
+    "lat": 53.5964,
+    "lng": 6.7092
+   }
+  },
+  {
+   "iata": "BMR",
+   "name": "Baltrum Airport",
+   "municipality": "Baltrum",
+   "countryCode": "DE",
+   "size": "small",
+   "coordinates": {
+    "lat": 53.7249,
+    "lng": 7.3733
+   }
+  },
+  {
+   "iata": "BRE",
+   "name": "Bremen Airport",
+   "municipality": "Bremen",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 53.0468,
+    "lng": 8.7893
+   }
+  },
+  {
+   "iata": "CGN",
+   "name": "Cologne Bonn Airport",
+   "municipality": "Köln (Cologne)",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 50.8659,
+    "lng": 7.1427
+   }
+  },
+  {
+   "iata": "DRS",
+   "name": "Dresden Airport",
+   "municipality": "Dresden",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.1341,
+    "lng": 13.7678
+   }
+  },
+  {
+   "iata": "DTM",
+   "name": "Dortmund Airport",
+   "municipality": "Dortmund",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.5183,
+    "lng": 7.6122
+   }
+  },
+  {
+   "iata": "DUS",
+   "name": "Düsseldorf Airport",
+   "municipality": "Düsseldorf",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.2895,
+    "lng": 6.7668
+   }
+  },
+  {
+   "iata": "EME",
+   "name": "Emden Airport",
+   "municipality": "Emden",
+   "countryCode": "DE",
+   "size": "small",
+   "coordinates": {
+    "lat": 53.3911,
+    "lng": 7.2275
+   }
+  },
+  {
+   "iata": "ERF",
+   "name": "Erfurt-Weimar Airport",
+   "municipality": "Erfurt",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 50.9783,
+    "lng": 10.9607
+   }
+  },
+  {
+   "iata": "FCN",
+   "name": "Sea-Airport Cuxhaven/Nordholz / Nordholz Naval Airbase",
+   "municipality": "Wurster Nordseeküste",
+   "countryCode": "DE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 53.7677,
+    "lng": 8.6592
+   }
+  },
+  {
+   "iata": "FDH",
+   "name": "Bodensee Airport Friedrichshafen",
+   "municipality": "Friedrichshafen",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 47.6713,
+    "lng": 9.5115
+   }
+  },
+  {
+   "iata": "FKB",
+   "name": "Karlsruhe Baden-Baden Airport",
+   "municipality": "Rheinmünster",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 48.7794,
+    "lng": 8.0805
+   }
+  },
+  {
+   "iata": "FMM",
+   "name": "Memmingen Allgau Airport",
+   "municipality": "Memmingen",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 47.9881,
+    "lng": 10.2382
+   }
+  },
+  {
+   "iata": "FMO",
+   "name": "Münster Osnabrück Airport",
+   "municipality": "Greven",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 52.1338,
+    "lng": 7.6885
+   }
+  },
+  {
+   "iata": "FRA",
+   "name": "Frankfurt Main Airport",
+   "municipality": "Frankfurt am Main",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 50.0267,
+    "lng": 8.5584
+   }
+  },
+  {
+   "iata": "GWT",
+   "name": "Westerland Sylt Airport",
+   "municipality": "Sylt",
+   "countryCode": "DE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 54.9132,
+    "lng": 8.3405
+   }
+  },
+  {
+   "iata": "HAJ",
+   "name": "Hannover Airport",
+   "municipality": "Hannover",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 52.4611,
+    "lng": 9.6851
+   }
+  },
+  {
+   "iata": "HAM",
+   "name": "Hamburg Helmut Schmidt Airport",
+   "municipality": "Hamburg",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 53.6304,
+    "lng": 9.9882
+   }
+  },
+  {
+   "iata": "HDF",
+   "name": "Heringsdorf Airport",
+   "municipality": "Zirchow",
+   "countryCode": "DE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 53.8787,
+    "lng": 14.1523
+   }
+  },
+  {
+   "iata": "HEI",
+   "name": "Heide-Büsum Airport",
+   "municipality": "Oesterdeichstrich",
+   "countryCode": "DE",
+   "size": "small",
+   "coordinates": {
+    "lat": 54.1533,
+    "lng": 8.9017
+   }
+  },
+  {
+   "iata": "HGL",
+   "name": "Helgoland-Düne Airport",
+   "municipality": "Helgoland",
+   "countryCode": "DE",
+   "size": "small",
+   "coordinates": {
+    "lat": 54.1853,
+    "lng": 7.9158
+   }
+  },
+  {
+   "iata": "HHN",
+   "name": "Frankfurt-Hahn Airport",
+   "municipality": "Frankfurt am Main (Lautzenhausen)",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 49.9464,
+    "lng": 7.2617
+   }
+  },
+  {
+   "iata": "JUI",
+   "name": "Juist Airport",
+   "municipality": "Juist",
+   "countryCode": "DE",
+   "size": "small",
+   "coordinates": {
+    "lat": 53.6814,
+    "lng": 7.0564
+   }
+  },
+  {
+   "iata": "KSF",
+   "name": "Kassel Airport",
+   "municipality": "Calden",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.4184,
+    "lng": 9.3916
+   }
+  },
+  {
+   "iata": "LBC",
+   "name": "Lübeck Blankensee Airport",
+   "municipality": "Lübeck",
+   "countryCode": "DE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 53.8054,
+    "lng": 10.7192
+   }
+  },
+  {
+   "iata": "LEJ",
+   "name": "Leipzig/Halle Airport",
+   "municipality": "Schkeuditz",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.4207,
+    "lng": 12.2327
+   }
+  },
+  {
+   "iata": "MHG",
+   "name": "Mannheim-City Airport",
+   "municipality": "Mannheim",
+   "countryCode": "DE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 49.4731,
+    "lng": 8.5142
+   }
+  },
+  {
+   "iata": "MUC",
+   "name": "Munich Airport",
+   "municipality": "Munich",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 48.3538,
+    "lng": 11.7861
+   }
+  },
+  {
+   "iata": "NOD",
+   "name": "Norden-Norddeich Airport",
+   "municipality": "Norddeich",
+   "countryCode": "DE",
+   "size": "small",
+   "coordinates": {
+    "lat": 53.6331,
+    "lng": 7.1903
+   }
+  },
+  {
+   "iata": "NRD",
+   "name": "Norderney Airport",
+   "municipality": "Norderney",
+   "countryCode": "DE",
+   "size": "small",
+   "coordinates": {
+    "lat": 53.7069,
+    "lng": 7.23
+   }
+  },
+  {
+   "iata": "NRN",
+   "name": "Weeze (Niederrhein) Airport",
+   "municipality": "Weeze",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.6014,
+    "lng": 6.1412
+   }
+  },
+  {
+   "iata": "NUE",
+   "name": "Nuremberg Airport",
+   "municipality": "Nuremberg",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 49.4987,
+    "lng": 11.0781
+   }
+  },
+  {
+   "iata": "PAD",
+   "name": "Paderborn Lippstadt Airport",
+   "municipality": "Büren",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.6125,
+    "lng": 8.6175
+   }
+  },
+  {
+   "iata": "RLG",
+   "name": "Rostock-Laage Airport",
+   "municipality": "Laage",
+   "countryCode": "DE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 53.9182,
+    "lng": 12.2783
+   }
+  },
+  {
+   "iata": "SCN",
+   "name": "Saarbrücken Airport",
+   "municipality": "Saarbrücken",
+   "countryCode": "DE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 49.2145,
+    "lng": 7.1097
+   }
+  },
+  {
+   "iata": "STR",
+   "name": "Stuttgart Airport",
+   "municipality": "Stuttgart",
+   "countryCode": "DE",
+   "size": "large",
+   "coordinates": {
+    "lat": 48.6899,
+    "lng": 9.222
+   }
+  },
+  {
+   "iata": "AAL",
+   "name": "Aalborg Airport",
+   "municipality": "Aalborg",
+   "countryCode": "DK",
+   "size": "large",
+   "coordinates": {
+    "lat": 57.0948,
+    "lng": 9.8499
+   }
+  },
+  {
+   "iata": "AAR",
+   "name": "Aarhus Airport",
+   "municipality": "Aarhus",
+   "countryCode": "DK",
+   "size": "large",
+   "coordinates": {
+    "lat": 56.3033,
+    "lng": 10.6183
+   }
+  },
+  {
+   "iata": "BLL",
+   "name": "Billund Airport",
+   "municipality": "Billund",
+   "countryCode": "DK",
+   "size": "large",
+   "coordinates": {
+    "lat": 55.7403,
+    "lng": 9.157
+   }
+  },
+  {
+   "iata": "BYR",
+   "name": "Læsø Airport",
+   "municipality": "Læsø",
+   "countryCode": "DK",
+   "size": "small",
+   "coordinates": {
+    "lat": 57.2772,
+    "lng": 11.0001
+   }
+  },
+  {
+   "iata": "CPH",
+   "name": "Copenhagen Kastrup Airport",
+   "municipality": "Copenhagen",
+   "countryCode": "DK",
+   "size": "large",
+   "coordinates": {
+    "lat": 55.6179,
+    "lng": 12.656
+   }
+  },
+  {
+   "iata": "EBJ",
+   "name": "Esbjerg Airport",
+   "municipality": "Esbjerg",
+   "countryCode": "DK",
+   "size": "medium",
+   "coordinates": {
+    "lat": 55.5259,
+    "lng": 8.5534
+   }
+  },
+  {
+   "iata": "KRP",
+   "name": "Midtjyllands Airport / Air Base Karup",
+   "municipality": "Karup",
+   "countryCode": "DK",
+   "size": "medium",
+   "coordinates": {
+    "lat": 56.2971,
+    "lng": 9.1043
+   }
+  },
+  {
+   "iata": "ODE",
+   "name": "Odense Hans Christian Andersen Airport",
+   "municipality": "Odense",
+   "countryCode": "DK",
+   "size": "large",
+   "coordinates": {
+    "lat": 55.4753,
+    "lng": 10.3272
+   }
+  },
+  {
+   "iata": "RKE",
+   "name": "Copenhagen Roskilde Airport",
+   "municipality": "Roskilde",
+   "countryCode": "DK",
+   "size": "medium",
+   "coordinates": {
+    "lat": 55.5856,
+    "lng": 12.1314
+   }
+  },
+  {
+   "iata": "RNN",
+   "name": "Bornholm Airport",
+   "municipality": "Rønne",
+   "countryCode": "DK",
+   "size": "medium",
+   "coordinates": {
+    "lat": 55.0633,
+    "lng": 14.7596
+   }
+  },
+  {
+   "iata": "SGD",
+   "name": "Sønderborg Airport",
+   "municipality": "Sønderborg",
+   "countryCode": "DK",
+   "size": "medium",
+   "coordinates": {
+    "lat": 54.9644,
+    "lng": 9.7917
+   }
+  },
+  {
+   "iata": "EPU",
+   "name": "Pärnu Airport",
+   "municipality": "Pärnu",
+   "countryCode": "EE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 58.419,
+    "lng": 24.4728
+   }
+  },
+  {
+   "iata": "KDL",
+   "name": "Kärdla Airport",
+   "municipality": "Kärdla",
+   "countryCode": "EE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 58.9908,
+    "lng": 22.8307
+   }
+  },
+  {
+   "iata": "TAY",
+   "name": "Tartu Airport",
+   "municipality": "Tartu",
+   "countryCode": "EE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 58.3074,
+    "lng": 26.6865
+   }
+  },
+  {
+   "iata": "TLL",
+   "name": "Lennart Meri Tallinn Airport",
+   "municipality": "Tallinn",
+   "countryCode": "EE",
+   "size": "large",
+   "coordinates": {
+    "lat": 59.4132,
+    "lng": 24.8326
+   }
+  },
+  {
+   "iata": "URE",
+   "name": "Kuressaare Airport",
+   "municipality": "Kuressaare",
+   "countryCode": "EE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 58.2299,
+    "lng": 22.5095
+   }
+  },
+  {
+   "iata": "ACE",
+   "name": "César Manrique-Lanzarote Airport",
+   "municipality": "San Bartolomé",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 28.9455,
+    "lng": -13.6052
+   }
+  },
+  {
+   "iata": "AGP",
+   "name": "Málaga-Costa del Sol Airport",
+   "municipality": "Málaga",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 36.6782,
+    "lng": -4.5002
+   }
+  },
+  {
+   "iata": "ALC",
+   "name": "Alicante-Elche Miguel Hernández Airport",
+   "municipality": "Alicante",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 38.2822,
+    "lng": -0.5582
+   }
+  },
+  {
+   "iata": "BCN",
+   "name": "Josep Tarradellas Barcelona-El Prat Airport",
+   "municipality": "Barcelona",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 41.2971,
+    "lng": 2.0785
+   }
+  },
+  {
+   "iata": "BIO",
+   "name": "Bilbao Airport",
+   "municipality": "Bilbao",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 43.3011,
+    "lng": -2.9106
+   }
+  },
+  {
+   "iata": "BJZ",
+   "name": "Badajoz Airport",
+   "municipality": "Badajoz",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 38.8913,
+    "lng": -6.8213
+   }
+  },
+  {
+   "iata": "CDT",
+   "name": "Castellón-Costa Azahar Airport",
+   "municipality": "Castellón de la Plana",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 40.2139,
+    "lng": 0.0733
+   }
+  },
+  {
+   "iata": "EAS",
+   "name": "San Sebastián Airport",
+   "municipality": "Hondarribia",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 43.3565,
+    "lng": -1.7906
+   }
+  },
+  {
+   "iata": "FUE",
+   "name": "Fuerteventura Airport",
+   "municipality": "El Matorral",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 28.4527,
+    "lng": -13.8638
+   }
+  },
+  {
+   "iata": "GMZ",
+   "name": "La Gomera Airport",
+   "municipality": "Alajero, La Gomera Island",
+   "countryCode": "ES",
+   "size": "small",
+   "coordinates": {
+    "lat": 28.0296,
+    "lng": -17.2146
+   }
+  },
+  {
+   "iata": "GRO",
+   "name": "Girona-Costa Brava Airport",
+   "municipality": "Girona",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 41.9046,
+    "lng": 2.7618
+   }
+  },
+  {
+   "iata": "GRX",
+   "name": "F.G.L. Airport Granada-Jaén Airport",
+   "municipality": "Granada",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 37.1887,
+    "lng": -3.7774
+   }
+  },
+  {
+   "iata": "IBZ",
+   "name": "Ibiza Airport",
+   "municipality": "Ibiza (Eivissa)",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 38.8729,
+    "lng": 1.3731
+   }
+  },
+  {
+   "iata": "ILD",
+   "name": "Lleida-Alguaire Airport",
+   "municipality": "Lleida",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 41.7282,
+    "lng": 0.535
+   }
+  },
+  {
+   "iata": "LCG",
+   "name": "A Coruña Airport",
+   "municipality": "Culleredo",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 43.3021,
+    "lng": -8.3773
+   }
+  },
+  {
+   "iata": "LEI",
+   "name": "Almería Airport",
+   "municipality": "Almería",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 36.8439,
+    "lng": -2.3701
+   }
+  },
+  {
+   "iata": "LEN",
+   "name": "León Airport",
+   "municipality": "La Virgen del Camino",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 42.5907,
+    "lng": -5.6534
+   }
+  },
+  {
+   "iata": "LEU",
+   "name": "Pirineus - la Seu d'Urgel Airport",
+   "municipality": "La Seu d'Urgell Pyrenees and Andorra",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 42.3386,
+    "lng": 1.4092
+   }
+  },
+  {
+   "iata": "LPA",
+   "name": "Gran Canaria Airport",
+   "municipality": "Gran Canaria Island",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 27.9319,
+    "lng": -15.3866
+   }
+  },
+  {
+   "iata": "MAD",
+   "name": "Adolfo Suárez Madrid–Barajas Airport",
+   "municipality": "Madrid",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 40.4934,
+    "lng": -3.5722
+   }
+  },
+  {
+   "iata": "MAH",
+   "name": "Menorca Airport",
+   "municipality": "Mahón (Maó)",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 39.8626,
+    "lng": 4.2187
+   }
+  },
+  {
+   "iata": "MLN",
+   "name": "Melilla Airport",
+   "municipality": "Melilla",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 35.2798,
+    "lng": -2.9563
+   }
+  },
+  {
+   "iata": "ODB",
+   "name": "Córdoba Airport",
+   "municipality": "Córdoba",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 37.842,
+    "lng": -4.8489
+   }
+  },
+  {
+   "iata": "OVD",
+   "name": "Asturias Airport",
+   "municipality": "Ranón",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 43.5636,
+    "lng": -6.0346
+   }
+  },
+  {
+   "iata": "PMI",
+   "name": "Palma de Mallorca Airport",
+   "municipality": "Palma de Mallorca",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 39.5517,
+    "lng": 2.7388
+   }
+  },
+  {
+   "iata": "PNA",
+   "name": "Pamplona Airport",
+   "municipality": "Pamplona",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 42.77,
+    "lng": -1.6463
+   }
+  },
+  {
+   "iata": "REU",
+   "name": "Reus Airport",
+   "municipality": "Reus",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 41.1475,
+    "lng": 1.1684
+   }
+  },
+  {
+   "iata": "RJL",
+   "name": "Logroño-Agoncillo Airport",
+   "municipality": "Logroño",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 42.461,
+    "lng": -2.3222
+   }
+  },
+  {
+   "iata": "RMU",
+   "name": "Region of Murcia International Airport",
+   "municipality": "Corvera",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 37.8029,
+    "lng": -1.1249
+   }
+  },
+  {
+   "iata": "SCQ",
+   "name": "Santiago-Rosalía de Castro Airport",
+   "municipality": "Santiago de Compostela",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 42.8963,
+    "lng": -8.4151
+   }
+  },
+  {
+   "iata": "SDR",
+   "name": "Seve Ballesteros-Santander Airport",
+   "municipality": "Santander",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 43.4271,
+    "lng": -3.82
+   }
+  },
+  {
+   "iata": "SLM",
+   "name": "Salamanca Airport",
+   "municipality": "Salamanca",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 40.9521,
+    "lng": -5.502
+   }
+  },
+  {
+   "iata": "SPC",
+   "name": "La Palma Airport",
+   "municipality": "Sta Cruz de la Palma, La Palma Island",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 28.6265,
+    "lng": -17.7556
+   }
+  },
+  {
+   "iata": "SVQ",
+   "name": "Seville Airport",
+   "municipality": "Seville",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 37.418,
+    "lng": -5.8931
+   }
+  },
+  {
+   "iata": "TFN",
+   "name": "Tenerife Norte-Ciudad de La Laguna Airport",
+   "municipality": "Tenerife",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 28.4828,
+    "lng": -16.3417
+   }
+  },
+  {
+   "iata": "TFS",
+   "name": "Tenerife Sur Airport",
+   "municipality": "Tenerife",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 28.0445,
+    "lng": -16.5725
+   }
+  },
+  {
+   "iata": "VDE",
+   "name": "El Hierro Airport",
+   "municipality": "El Hierro Island",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 27.8148,
+    "lng": -17.8871
+   }
+  },
+  {
+   "iata": "VGO",
+   "name": "Vigo Airport",
+   "municipality": "Vigo",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 42.2318,
+    "lng": -8.6268
+   }
+  },
+  {
+   "iata": "VIT",
+   "name": "Vitoria Airport",
+   "municipality": "Alava",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 42.8828,
+    "lng": -2.7245
+   }
+  },
+  {
+   "iata": "VLC",
+   "name": "Valencia Airport",
+   "municipality": "Valencia",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 39.4892,
+    "lng": -0.481
+   }
+  },
+  {
+   "iata": "VLL",
+   "name": "Valladolid Airport",
+   "municipality": "Valladolid",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 41.7061,
+    "lng": -4.8519
+   }
+  },
+  {
+   "iata": "XRY",
+   "name": "Jerez Airport",
+   "municipality": "Jerez de la Frontera",
+   "countryCode": "ES",
+   "size": "medium",
+   "coordinates": {
+    "lat": 36.7446,
+    "lng": -6.0601
+   }
+  },
+  {
+   "iata": "ZAZ",
+   "name": "Zaragoza Airport",
+   "municipality": "Zaragoza",
+   "countryCode": "ES",
+   "size": "large",
+   "coordinates": {
+    "lat": 41.6662,
+    "lng": -1.0415
+   }
+  },
+  {
+   "iata": "ENF",
+   "name": "Enontekio Airport",
+   "municipality": "Enontekio",
+   "countryCode": "FI",
+   "size": "medium",
+   "coordinates": {
+    "lat": 68.3626,
+    "lng": 23.4243
+   }
+  },
+  {
+   "iata": "HEL",
+   "name": "Helsinki Vantaa Airport",
+   "municipality": "Helsinki (Vantaa)",
+   "countryCode": "FI",
+   "size": "large",
+   "coordinates": {
+    "lat": 60.3184,
+    "lng": 24.9633
+   }
+  },
+  {
+   "iata": "IVL",
+   "name": "Ivalo Airport",
+   "municipality": "Ivalo",
+   "countryCode": "FI",
+   "size": "large",
+   "coordinates": {
+    "lat": 68.6073,
+    "lng": 27.4053
+   }
+  },
+  {
+   "iata": "JOE",
+   "name": "Joensuu Airport",
+   "municipality": "Joensuu",
+   "countryCode": "FI",
+   "size": "medium",
+   "coordinates": {
+    "lat": 62.6588,
+    "lng": 29.6194
+   }
+  },
+  {
+   "iata": "JYV",
+   "name": "Jyväskylä Airport",
+   "municipality": "Jyväskylän Maalaiskunta",
+   "countryCode": "FI",
+   "size": "medium",
+   "coordinates": {
+    "lat": 62.3995,
+    "lng": 25.6783
+   }
+  },
+  {
+   "iata": "KAJ",
+   "name": "Kajaani Airport",
+   "municipality": "Kajaani",
+   "countryCode": "FI",
+   "size": "medium",
+   "coordinates": {
+    "lat": 64.2855,
+    "lng": 27.6924
+   }
+  },
+  {
+   "iata": "KAO",
+   "name": "Kuusamo Airport",
+   "municipality": "Kuusamo",
+   "countryCode": "FI",
+   "size": "medium",
+   "coordinates": {
+    "lat": 65.9876,
+    "lng": 29.2394
+   }
+  },
+  {
+   "iata": "KEM",
+   "name": "Kemi-Tornio Airport",
+   "municipality": "Kemi / Tornio",
+   "countryCode": "FI",
+   "size": "medium",
+   "coordinates": {
+    "lat": 65.7787,
+    "lng": 24.5821
+   }
+  },
+  {
+   "iata": "KOK",
+   "name": "Kokkola-Pietarsaari Airport",
+   "municipality": "Kokkola / Kruunupyy",
+   "countryCode": "FI",
+   "size": "medium",
+   "coordinates": {
+    "lat": 63.7212,
+    "lng": 23.1431
+   }
+  },
+  {
+   "iata": "KTT",
+   "name": "Kittilä International Airport",
+   "municipality": "Kittilä",
+   "countryCode": "FI",
+   "size": "large",
+   "coordinates": {
+    "lat": 67.701,
+    "lng": 24.8468
+   }
+  },
+  {
+   "iata": "KUO",
+   "name": "Kuopio Airport",
+   "municipality": "Kuopio / Siilinjärvi",
+   "countryCode": "FI",
+   "size": "large",
+   "coordinates": {
+    "lat": 63.0071,
+    "lng": 27.7978
+   }
+  },
+  {
+   "iata": "LPP",
+   "name": "Lappeenranta Airport",
+   "municipality": "Lappeenranta",
+   "countryCode": "FI",
+   "size": "large",
+   "coordinates": {
+    "lat": 61.0446,
+    "lng": 28.1447
+   }
+  },
+  {
+   "iata": "MHQ",
+   "name": "Mariehamn Airport",
+   "municipality": "Mariehamn",
+   "countryCode": "FI",
+   "size": "medium",
+   "coordinates": {
+    "lat": 60.1222,
+    "lng": 19.8982
+   }
+  },
+  {
+   "iata": "OUL",
+   "name": "Oulu Airport",
+   "municipality": "Oulu / Oulunsalo",
+   "countryCode": "FI",
+   "size": "large",
+   "coordinates": {
+    "lat": 64.9301,
+    "lng": 25.3546
+   }
+  },
+  {
+   "iata": "POR",
+   "name": "Pori Airport",
+   "municipality": "Pori",
+   "countryCode": "FI",
+   "size": "medium",
+   "coordinates": {
+    "lat": 61.4617,
+    "lng": 21.8
+   }
+  },
+  {
+   "iata": "RVN",
+   "name": "Rovaniemi Airport",
+   "municipality": "Rovaniemi",
+   "countryCode": "FI",
+   "size": "large",
+   "coordinates": {
+    "lat": 66.5633,
+    "lng": 25.8298
+   }
+  },
+  {
+   "iata": "SVL",
+   "name": "Savonlinna Airport",
+   "municipality": "Savonlinna",
+   "countryCode": "FI",
+   "size": "medium",
+   "coordinates": {
+    "lat": 61.9431,
+    "lng": 28.9451
+   }
+  },
+  {
+   "iata": "TKU",
+   "name": "Turku Airport",
+   "municipality": "Turku",
+   "countryCode": "FI",
+   "size": "large",
+   "coordinates": {
+    "lat": 60.5141,
+    "lng": 22.2628
+   }
+  },
+  {
+   "iata": "TMP",
+   "name": "Tampere-Pirkkala Airport",
+   "municipality": "Tampere / Pirkkala",
+   "countryCode": "FI",
+   "size": "large",
+   "coordinates": {
+    "lat": 61.4141,
+    "lng": 23.6044
+   }
+  },
+  {
+   "iata": "VAA",
+   "name": "Vaasa Airport",
+   "municipality": "Vaasa",
+   "countryCode": "FI",
+   "size": "large",
+   "coordinates": {
+    "lat": 63.0502,
+    "lng": 21.7625
+   }
+  },
+  {
+   "iata": "FAE",
+   "name": "Vágar Airport",
+   "municipality": "Vágar",
+   "countryCode": "FO",
+   "size": "large",
+   "coordinates": {
+    "lat": 62.0633,
+    "lng": -7.2758
+   }
+  },
+  {
+   "iata": "AJA",
+   "name": "Ajaccio Napoléon Bonaparte airport",
+   "municipality": "Ajaccio",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 41.9236,
+    "lng": 8.8029
+   }
+  },
+  {
+   "iata": "AUR",
+   "name": "Aurillac airport",
+   "municipality": "Aurillac",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 44.8914,
+    "lng": 2.4219
+   }
+  },
+  {
+   "iata": "AVN",
+   "name": "Avignon Caumont airport",
+   "municipality": "Avignon",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 43.9073,
+    "lng": 4.9018
+   }
+  },
+  {
+   "iata": "BES",
+   "name": "Brest Bretagne airport",
+   "municipality": "Brest",
+   "countryCode": "FR",
+   "size": "large",
+   "coordinates": {
+    "lat": 48.4479,
+    "lng": -4.4185
+   }
+  },
+  {
+   "iata": "BIA",
+   "name": "Bastia-Poretta International airport",
+   "municipality": "Bastia",
+   "countryCode": "FR",
+   "size": "large",
+   "coordinates": {
+    "lat": 42.5527,
+    "lng": 9.4837
+   }
+  },
+  {
+   "iata": "BIQ",
+   "name": "Biarritz Pays Basque airport",
+   "municipality": "Biarritz",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 43.4684,
+    "lng": -1.5232
+   }
+  },
+  {
+   "iata": "BOD",
+   "name": "Bordeaux–Mérignac Airport",
+   "municipality": "Bordeaux",
+   "countryCode": "FR",
+   "size": "large",
+   "coordinates": {
+    "lat": 44.8287,
+    "lng": -0.7154
+   }
+  },
+  {
+   "iata": "BSL",
+   "name": "EuroAirport Basel–Mulhouse–Freiburg",
+   "municipality": "Bâle / Mulhouse",
+   "countryCode": "FR",
+   "size": "large",
+   "coordinates": {
+    "lat": 47.6007,
+    "lng": 7.5211
+   }
+  },
+  {
+   "iata": "BVA",
+   "name": "Beauvais-Tillé airport",
+   "municipality": "Beauvais",
+   "countryCode": "FR",
+   "size": "large",
+   "coordinates": {
+    "lat": 49.4544,
+    "lng": 2.1128
+   }
+  },
+  {
+   "iata": "BVE",
+   "name": "Brive Souillac airport",
+   "municipality": "Brive",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 45.0397,
+    "lng": 1.4856
+   }
+  },
+  {
+   "iata": "BZR",
+   "name": "Béziers Vias airport",
+   "municipality": "Béziers",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 43.3235,
+    "lng": 3.3539
+   }
+  },
+  {
+   "iata": "CCF",
+   "name": "Carcassonne Salvaza Airport",
+   "municipality": "Carcassonne",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 43.216,
+    "lng": 2.3063
+   }
+  },
+  {
+   "iata": "CDG",
+   "name": "Charles de Gaulle International Airport",
+   "municipality": "Paris (Roissy-en-France, Val-d'Oise)",
+   "countryCode": "FR",
+   "size": "large",
+   "coordinates": {
+    "lat": 49.009,
+    "lng": 2.5541
+   }
+  },
+  {
+   "iata": "CFE",
+   "name": "Clermont-Ferrand Auvergne airport",
+   "municipality": "Clermont-Ferrand",
+   "countryCode": "FR",
+   "size": "large",
+   "coordinates": {
+    "lat": 45.7867,
+    "lng": 3.1692
+   }
+  },
+  {
+   "iata": "CFR",
+   "name": "Caen Carpiquet airport",
+   "municipality": "Caen",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 49.1768,
+    "lng": -0.4549
+   }
+  },
+  {
+   "iata": "CLY",
+   "name": "Calvi Sainte Catherine Airport",
+   "municipality": "Calvi",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 42.5304,
+    "lng": 8.793
+   }
+  },
+  {
+   "iata": "CMF",
+   "name": "Chambéry Aix les Bains airport",
+   "municipality": "Chambéry",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 45.6381,
+    "lng": 5.8802
+   }
+  },
+  {
+   "iata": "DCM",
+   "name": "Castres Mazamet Airport",
+   "municipality": "Castres",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 43.5563,
+    "lng": 2.2892
+   }
+  },
+  {
+   "iata": "DLE",
+   "name": "Dole Tavaux Airport",
+   "municipality": "Dole",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 47.039,
+    "lng": 5.4276
+   }
+  },
+  {
+   "iata": "DOL",
+   "name": "Deauville Normandie airport",
+   "municipality": "Deauville",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 49.3652,
+    "lng": 0.1545
+   }
+  },
+  {
+   "iata": "EGC",
+   "name": "Bergerac Dordogne-Périgord airport",
+   "municipality": "Bergerac",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 44.8253,
+    "lng": 0.5186
+   }
+  },
+  {
+   "iata": "ETZ",
+   "name": "Metz-Nancy-Lorraine Airport",
+   "municipality": "Goin",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 48.9821,
+    "lng": 6.2513
+   }
+  },
+  {
+   "iata": "FNI",
+   "name": "Nîmes-Arles-Camargue Airport",
+   "municipality": "Nîmes/Garons",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 43.7574,
+    "lng": 4.4164
+   }
+  },
+  {
+   "iata": "FSC",
+   "name": "Figari Sud-Corse Airport",
+   "municipality": "Figari",
+   "countryCode": "FR",
+   "size": "large",
+   "coordinates": {
+    "lat": 41.5018,
+    "lng": 9.0971
+   }
+  },
+  {
+   "iata": "GNB",
+   "name": "Grenoble Alpes Isère Airport",
+   "municipality": "Grenoble",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 45.3629,
+    "lng": 5.3294
+   }
+  },
+  {
+   "iata": "LDE",
+   "name": "Tarbes-Lourdes-Pyrénées Airport",
+   "municipality": "Tarbes/Lourdes/Pyrénées",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 43.1787,
+    "lng": -0.0064
+   }
+  },
+  {
+   "iata": "LIG",
+   "name": "Limoges Airport",
+   "municipality": "Limoges/Bellegarde",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 45.8628,
+    "lng": 1.1794
+   }
+  },
+  {
+   "iata": "LIL",
+   "name": "Lille Airport",
+   "municipality": "Lesquin",
+   "countryCode": "FR",
+   "size": "large",
+   "coordinates": {
+    "lat": 50.5666,
+    "lng": 3.1024
+   }
+  },
+  {
+   "iata": "LPY",
+   "name": "Le Puy-Loudes Airfield",
+   "municipality": "Chaspuzac, Haute-Loire",
+   "countryCode": "FR",
+   "size": "small",
+   "coordinates": {
+    "lat": 45.0807,
+    "lng": 3.7629
+   }
+  },
+  {
+   "iata": "LRH",
+   "name": "La Rochelle Île de Ré Airport",
+   "municipality": "La Rochelle",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 46.1792,
+    "lng": -1.1953
+   }
+  },
+  {
+   "iata": "LTT",
+   "name": "La Môle Airport",
+   "municipality": "Saint-Tropez",
+   "countryCode": "FR",
+   "size": "small",
+   "coordinates": {
+    "lat": 43.2054,
+    "lng": 6.482
+   }
+  },
+  {
+   "iata": "LYS",
+   "name": "Lyon Saint-Exupéry Airport",
+   "municipality": "Colombier-Saugnieu, Rhône",
+   "countryCode": "FR",
+   "size": "large",
+   "coordinates": {
+    "lat": 45.726,
+    "lng": 5.0901
+   }
+  },
+  {
+   "iata": "MPL",
+   "name": "Montpellier-Méditerranée Airport",
+   "municipality": "Montpellier/Méditerranée",
+   "countryCode": "FR",
+   "size": "large",
+   "coordinates": {
+    "lat": 43.5762,
+    "lng": 3.963
+   }
+  },
+  {
+   "iata": "MRS",
+   "name": "Marseille Provence Airport",
+   "municipality": "Marignane, Bouches-du-Rhône",
+   "countryCode": "FR",
+   "size": "large",
+   "coordinates": {
+    "lat": 43.4381,
+    "lng": 5.2125
+   }
+  },
+  {
+   "iata": "NCE",
+   "name": "Nice-Côte d'Azur Airport",
+   "municipality": "Nice, Alpes-Maritimes",
+   "countryCode": "FR",
+   "size": "large",
+   "coordinates": {
+    "lat": 43.6584,
+    "lng": 7.2159
+   }
+  },
+  {
+   "iata": "NCY",
+   "name": "Annecy Meythet airport",
+   "municipality": "Annecy",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 45.9289,
+    "lng": 6.0987
+   }
+  },
+  {
+   "iata": "NTE",
+   "name": "Nantes Atlantique Airport",
+   "municipality": "Nantes",
+   "countryCode": "FR",
+   "size": "large",
+   "coordinates": {
+    "lat": 47.1532,
+    "lng": -1.6107
+   }
+  },
+  {
+   "iata": "ORY",
+   "name": "Paris-Orly Airport",
+   "municipality": "Paris (Orly, Val-de-Marne)",
+   "countryCode": "FR",
+   "size": "large",
+   "coordinates": {
+    "lat": 48.7295,
+    "lng": 2.359
+   }
+  },
+  {
+   "iata": "OUI",
+   "name": "Ouessant Airport",
+   "municipality": "Ushant",
+   "countryCode": "FR",
+   "size": "small",
+   "coordinates": {
+    "lat": 48.4632,
+    "lng": -5.0636
+   }
+  },
+  {
+   "iata": "PGF",
+   "name": "Perpignan-Rivesaltes (Llabanère) Airport",
+   "municipality": "Perpignan/Rivesaltes",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 42.7404,
+    "lng": 2.8707
+   }
+  },
+  {
+   "iata": "PIS",
+   "name": "Poitiers-Biard Airport",
+   "municipality": "Poitiers/Biard",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 46.5877,
+    "lng": 0.3067
+   }
+  },
+  {
+   "iata": "PUF",
+   "name": "Pau Pyrénées Airport",
+   "municipality": "Pau/Pyrénées (Uzein)",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 43.38,
+    "lng": -0.4186
+   }
+  },
+  {
+   "iata": "RDZ",
+   "name": "Rodez–Aveyron Airport",
+   "municipality": "Rodez/Marcillac",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 44.4079,
+    "lng": 2.4827
+   }
+  },
+  {
+   "iata": "RNS",
+   "name": "Rennes-Saint-Jacques Airport",
+   "municipality": "Saint-Jacques-de-la-Lande, Ille-et-Vilaine",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 48.0695,
+    "lng": -1.7348
+   }
+  },
+  {
+   "iata": "SXB",
+   "name": "Strasbourg Airport",
+   "municipality": "Strasbourg",
+   "countryCode": "FR",
+   "size": "large",
+   "coordinates": {
+    "lat": 48.5383,
+    "lng": 7.6282
+   }
+  },
+  {
+   "iata": "TLN",
+   "name": "Toulon-Hyères Airport",
+   "municipality": "Hyères, Var",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 43.0973,
+    "lng": 6.146
+   }
+  },
+  {
+   "iata": "TLS",
+   "name": "Toulouse-Blagnac Airport",
+   "municipality": "Toulouse/Blagnac",
+   "countryCode": "FR",
+   "size": "large",
+   "coordinates": {
+    "lat": 43.6291,
+    "lng": 1.3638
+   }
+  },
+  {
+   "iata": "TUF",
+   "name": "Tours Val de Loire Airport",
+   "municipality": "Tours, Indre-et-Loire",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 47.4322,
+    "lng": 0.7276
+   }
+  },
+  {
+   "iata": "XCR",
+   "name": "Chalons Vatry airport",
+   "municipality": "Chalons en Champagne",
+   "countryCode": "FR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 48.7733,
+    "lng": 4.2061
+   }
+  },
+  {
+   "iata": "ABZ",
+   "name": "Aberdeen International Airport",
+   "municipality": "Aberdeen",
+   "countryCode": "GB",
+   "size": "large",
+   "coordinates": {
+    "lat": 57.2019,
+    "lng": -2.1978
+   }
+  },
+  {
+   "iata": "BEB",
+   "name": "Benbecula Airport",
+   "municipality": "Balivanich, Eilean Siar",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 57.4811,
+    "lng": -7.3628
+   }
+  },
+  {
+   "iata": "BFS",
+   "name": "Belfast International Airport",
+   "municipality": "Belfast",
+   "countryCode": "GB",
+   "size": "large",
+   "coordinates": {
+    "lat": 54.6575,
+    "lng": -6.2158
+   }
+  },
+  {
+   "iata": "BHD",
+   "name": "George Best Belfast City Airport",
+   "municipality": "Belfast",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 54.6181,
+    "lng": -5.8725
+   }
+  },
+  {
+   "iata": "BHX",
+   "name": "Birmingham Airport",
+   "municipality": "Birmingham, West Midlands",
+   "countryCode": "GB",
+   "size": "large",
+   "coordinates": {
+    "lat": 52.4539,
+    "lng": -1.748
+   }
+  },
+  {
+   "iata": "BOH",
+   "name": "Bournemouth Airport",
+   "municipality": "Bournemouth",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 50.7805,
+    "lng": -1.8396
+   }
+  },
+  {
+   "iata": "BRR",
+   "name": "Barra Airport",
+   "municipality": "Eoligarry, Eilean Siar",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 57.0228,
+    "lng": -7.4431
+   }
+  },
+  {
+   "iata": "BRS",
+   "name": "Bristol Airport",
+   "municipality": "Bristol",
+   "countryCode": "GB",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.3823,
+    "lng": -2.7165
+   }
+  },
+  {
+   "iata": "CAL",
+   "name": "Campbeltown Airport",
+   "municipality": "Campbeltown",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 55.4372,
+    "lng": -5.6864
+   }
+  },
+  {
+   "iata": "COL",
+   "name": "Coll Airport",
+   "municipality": "Coll Island",
+   "countryCode": "GB",
+   "size": "small",
+   "coordinates": {
+    "lat": 56.6019,
+    "lng": -6.6178
+   }
+  },
+  {
+   "iata": "CSA",
+   "name": "Colonsay Airstrip",
+   "municipality": "Colonsay",
+   "countryCode": "GB",
+   "size": "small",
+   "coordinates": {
+    "lat": 56.0575,
+    "lng": -6.2431
+   }
+  },
+  {
+   "iata": "CWL",
+   "name": "Cardiff International Airport",
+   "municipality": "Cardiff",
+   "countryCode": "GB",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.3967,
+    "lng": -3.3433
+   }
+  },
+  {
+   "iata": "DND",
+   "name": "Dundee Airport",
+   "municipality": "Dundee",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 56.4525,
+    "lng": -3.0258
+   }
+  },
+  {
+   "iata": "EDI",
+   "name": "Edinburgh Airport",
+   "municipality": "Ingliston, Edinburgh",
+   "countryCode": "GB",
+   "size": "large",
+   "coordinates": {
+    "lat": 55.9501,
+    "lng": -3.3723
+   }
+  },
+  {
+   "iata": "EMA",
+   "name": "East Midlands Airport",
+   "municipality": "Nottingham, Leicestershire",
+   "countryCode": "GB",
+   "size": "large",
+   "coordinates": {
+    "lat": 52.8311,
+    "lng": -1.3281
+   }
+  },
+  {
+   "iata": "EOI",
+   "name": "Eday Airport",
+   "municipality": "Eday",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 59.1906,
+    "lng": -2.7722
+   }
+  },
+  {
+   "iata": "EXT",
+   "name": "Exeter International Airport",
+   "municipality": "Exeter, Devon",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 50.7343,
+    "lng": -3.414
+   }
+  },
+  {
+   "iata": "FIE",
+   "name": "Fair Isle Airport",
+   "municipality": "Fair Isle",
+   "countryCode": "GB",
+   "size": "small",
+   "coordinates": {
+    "lat": 59.5347,
+    "lng": -1.6285
+   }
+  },
+  {
+   "iata": "FOA",
+   "name": "Foula Airfield",
+   "municipality": "Foula",
+   "countryCode": "GB",
+   "size": "small",
+   "coordinates": {
+    "lat": 60.1219,
+    "lng": -2.0534
+   }
+  },
+  {
+   "iata": "GLA",
+   "name": "Glasgow Airport",
+   "municipality": "Glasgow",
+   "countryCode": "GB",
+   "size": "large",
+   "coordinates": {
+    "lat": 55.8719,
+    "lng": -4.4331
+   }
+  },
+  {
+   "iata": "HUY",
+   "name": "Humberside Airport",
+   "municipality": "Grimsby, Lincolnshire",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 53.5762,
+    "lng": -0.3495
+   }
+  },
+  {
+   "iata": "ILY",
+   "name": "Islay Airport",
+   "municipality": "Isle of Islay, Argyll and Bute",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 55.6827,
+    "lng": -6.2575
+   }
+  },
+  {
+   "iata": "INV",
+   "name": "Inverness Airport",
+   "municipality": "Inverness, Highland",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 57.5425,
+    "lng": -4.0475
+   }
+  },
+  {
+   "iata": "ISC",
+   "name": "St. Mary's Airport",
+   "municipality": "St. Mary's, Isles of Scilly",
+   "countryCode": "GB",
+   "size": "small",
+   "coordinates": {
+    "lat": 49.9134,
+    "lng": -6.2919
+   }
+  },
+  {
+   "iata": "KOI",
+   "name": "Kirkwall Airport",
+   "municipality": "Kirkwall, Orkney Islands",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 58.9579,
+    "lng": -2.9051
+   }
+  },
+  {
+   "iata": "LBA",
+   "name": "Leeds Bradford Airport",
+   "municipality": "Leeds, West Yorkshire",
+   "countryCode": "GB",
+   "size": "large",
+   "coordinates": {
+    "lat": 53.8659,
+    "lng": -1.6606
+   }
+  },
+  {
+   "iata": "LCY",
+   "name": "London City Airport",
+   "municipality": "London",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 51.5053,
+    "lng": 0.0553
+   }
+  },
+  {
+   "iata": "LDY",
+   "name": "City of Derry Airport",
+   "municipality": "Derry, Derry and Strabane",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 55.0428,
+    "lng": -7.1611
+   }
+  },
+  {
+   "iata": "LEQ",
+   "name": "Land's End Airport",
+   "municipality": "Land's End, Cornwall",
+   "countryCode": "GB",
+   "size": "small",
+   "coordinates": {
+    "lat": 50.1028,
+    "lng": -5.6706
+   }
+  },
+  {
+   "iata": "LGW",
+   "name": "London Gatwick Airport",
+   "municipality": "London",
+   "countryCode": "GB",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.1487,
+    "lng": -0.1857
+   }
+  },
+  {
+   "iata": "LHR",
+   "name": "London Heathrow Airport",
+   "municipality": "London",
+   "countryCode": "GB",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.4707,
+    "lng": -0.4599
+   }
+  },
+  {
+   "iata": "LPL",
+   "name": "Liverpool John Lennon Airport",
+   "municipality": "Liverpool",
+   "countryCode": "GB",
+   "size": "large",
+   "coordinates": {
+    "lat": 53.3349,
+    "lng": -2.8496
+   }
+  },
+  {
+   "iata": "LSI",
+   "name": "Sumburgh Airport",
+   "municipality": "Lerwick, Shetland",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 59.8789,
+    "lng": -1.2956
+   }
+  },
+  {
+   "iata": "LTN",
+   "name": "London Luton Airport",
+   "municipality": "Luton, Luton",
+   "countryCode": "GB",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.8747,
+    "lng": -0.3683
+   }
+  },
+  {
+   "iata": "LWK",
+   "name": "Lerwick / Tingwall Airport",
+   "municipality": "Lerwick, Shetland Islands",
+   "countryCode": "GB",
+   "size": "small",
+   "coordinates": {
+    "lat": 60.1922,
+    "lng": -1.2436
+   }
+  },
+  {
+   "iata": "MAN",
+   "name": "Manchester Airport",
+   "municipality": "Manchester, Greater Manchester",
+   "countryCode": "GB",
+   "size": "large",
+   "coordinates": {
+    "lat": 53.3494,
+    "lng": -2.2795
+   }
+  },
+  {
+   "iata": "MME",
+   "name": "Teesside International Airport",
+   "municipality": "Darlington, Durham",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 54.5092,
+    "lng": -1.4294
+   }
+  },
+  {
+   "iata": "NCL",
+   "name": "Newcastle International Airport",
+   "municipality": "Newcastle upon Tyne, Tyne and Wear",
+   "countryCode": "GB",
+   "size": "large",
+   "coordinates": {
+    "lat": 55.038,
+    "lng": -1.6896
+   }
+  },
+  {
+   "iata": "NDY",
+   "name": "Sanday Airport",
+   "municipality": "Sanday",
+   "countryCode": "GB",
+   "size": "small",
+   "coordinates": {
+    "lat": 59.2503,
+    "lng": -2.5767
+   }
+  },
+  {
+   "iata": "NQY",
+   "name": "Cornwall Airport Newquay",
+   "municipality": "Newquay, Cornwall",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 50.4406,
+    "lng": -4.9954
+   }
+  },
+  {
+   "iata": "NRL",
+   "name": "North Ronaldsay Airport",
+   "municipality": "North Ronaldsay",
+   "countryCode": "GB",
+   "size": "small",
+   "coordinates": {
+    "lat": 59.3675,
+    "lng": -2.4344
+   }
+  },
+  {
+   "iata": "NWI",
+   "name": "Norwich Airport",
+   "municipality": "Norwich, Norfolk",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 52.6758,
+    "lng": 1.2828
+   }
+  },
+  {
+   "iata": "OBN",
+   "name": "Oban Airport",
+   "municipality": "North Connel, Argyll and Bute",
+   "countryCode": "GB",
+   "size": "small",
+   "coordinates": {
+    "lat": 56.4635,
+    "lng": -5.3997
+   }
+  },
+  {
+   "iata": "PIK",
+   "name": "Glasgow Prestwick Airport",
+   "municipality": "Prestwick, South Ayrshire",
+   "countryCode": "GB",
+   "size": "large",
+   "coordinates": {
+    "lat": 55.5015,
+    "lng": -4.5772
+   }
+  },
+  {
+   "iata": "PPW",
+   "name": "Papa Westray Airport",
+   "municipality": "Papa Westray, Orkney Islands",
+   "countryCode": "GB",
+   "size": "small",
+   "coordinates": {
+    "lat": 59.351,
+    "lng": -2.9004
+   }
+  },
+  {
+   "iata": "SEN",
+   "name": "London Southend Airport",
+   "municipality": "Southend-on-Sea, Essex",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 51.5706,
+    "lng": 0.6936
+   }
+  },
+  {
+   "iata": "SOU",
+   "name": "Southampton Airport",
+   "municipality": "Southampton",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 50.9503,
+    "lng": -1.3568
+   }
+  },
+  {
+   "iata": "SOY",
+   "name": "Stronsay Airport",
+   "municipality": "Stronsay",
+   "countryCode": "GB",
+   "size": "small",
+   "coordinates": {
+    "lat": 59.1553,
+    "lng": -2.6414
+   }
+  },
+  {
+   "iata": "STN",
+   "name": "London Stansted Airport",
+   "municipality": "London, Essex",
+   "countryCode": "GB",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.885,
+    "lng": 0.235
+   }
+  },
+  {
+   "iata": "SYY",
+   "name": "Stornoway Airport",
+   "municipality": "Stornoway, Western Isles",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 58.2156,
+    "lng": -6.3311
+   }
+  },
+  {
+   "iata": "TRE",
+   "name": "Tiree Airport",
+   "municipality": "Balemartine, Argyll and Bute",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 56.4992,
+    "lng": -6.8692
+   }
+  },
+  {
+   "iata": "WIC",
+   "name": "Wick John O'Groats Airport",
+   "municipality": "Wick",
+   "countryCode": "GB",
+   "size": "medium",
+   "coordinates": {
+    "lat": 58.4589,
+    "lng": -3.0931
+   }
+  },
+  {
+   "iata": "WRY",
+   "name": "Westray Airport",
+   "municipality": "Westray, Orkney Islands",
+   "countryCode": "GB",
+   "size": "small",
+   "coordinates": {
+    "lat": 59.3505,
+    "lng": -2.9501
+   }
+  },
+  {
+   "iata": "BUS",
+   "name": "Alexander Kartveli Batumi International Airport",
+   "municipality": "Batumi",
+   "countryCode": "GE",
+   "size": "large",
+   "coordinates": {
+    "lat": 41.6094,
+    "lng": 41.6003
+   }
+  },
+  {
+   "iata": "KUT",
+   "name": "David the Builder Kutaisi International Airport",
+   "municipality": "Kopitnari",
+   "countryCode": "GE",
+   "size": "large",
+   "coordinates": {
+    "lat": 42.1774,
+    "lng": 42.4854
+   }
+  },
+  {
+   "iata": "SUI",
+   "name": "Vladislav Ardzinba Sukhum International Airport",
+   "municipality": "Sukhumi",
+   "countryCode": "GE",
+   "size": "large",
+   "coordinates": {
+    "lat": 42.8582,
+    "lng": 41.1281
+   }
+  },
+  {
+   "iata": "TBS",
+   "name": "Tbilisi International Airport",
+   "municipality": "Tbilisi",
+   "countryCode": "GE",
+   "size": "large",
+   "coordinates": {
+    "lat": 41.6692,
+    "lng": 44.9547
+   }
+  },
+  {
+   "iata": "ACI",
+   "name": "Alderney Airport",
+   "municipality": "Saint Anne",
+   "countryCode": "GG",
+   "size": "medium",
+   "coordinates": {
+    "lat": 49.7061,
+    "lng": -2.2147
+   }
+  },
+  {
+   "iata": "GCI",
+   "name": "Guernsey Airport",
+   "municipality": "Saint Peter Port",
+   "countryCode": "GG",
+   "size": "medium",
+   "coordinates": {
+    "lat": 49.435,
+    "lng": -2.602
+   }
+  },
+  {
+   "iata": "AOK",
+   "name": "Karpathos Airport",
+   "municipality": "Karpathos Island",
+   "countryCode": "GR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 35.4214,
+    "lng": 27.146
+   }
+  },
+  {
+   "iata": "ATH",
+   "name": "Athens Eleftherios Venizelos International Airport",
+   "municipality": "Spata-Artemida",
+   "countryCode": "GR",
+   "size": "large",
+   "coordinates": {
+    "lat": 37.9364,
+    "lng": 23.9445
+   }
+  },
+  {
+   "iata": "AXD",
+   "name": "Alexandroupoli Democritus Airport",
+   "municipality": "Alexandroupolis",
+   "countryCode": "GR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 40.8559,
+    "lng": 25.9563
+   }
+  },
+  {
+   "iata": "CFU",
+   "name": "Corfu Ioannis Kapodistrias International Airport",
+   "municipality": "Kerkyra (Corfu)",
+   "countryCode": "GR",
+   "size": "large",
+   "coordinates": {
+    "lat": 39.6014,
+    "lng": 19.9122
+   }
+  },
+  {
+   "iata": "CHQ",
+   "name": "Chania International Airport",
+   "municipality": "Souda",
+   "countryCode": "GR",
+   "size": "large",
+   "coordinates": {
+    "lat": 35.5312,
+    "lng": 24.1507
+   }
+  },
+  {
+   "iata": "EFL",
+   "name": "Kefalonia International Airport \"Anna Pollatou\"",
+   "municipality": "Kefallinia Island",
+   "countryCode": "GR",
+   "size": "large",
+   "coordinates": {
+    "lat": 38.1201,
+    "lng": 20.5005
+   }
+  },
+  {
+   "iata": "GPA",
+   "name": "Patras Araxos Agamemnon Airport",
+   "municipality": "Patras",
+   "countryCode": "GR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 38.1511,
+    "lng": 21.4256
+   }
+  },
+  {
+   "iata": "HER",
+   "name": "Heraklion International Nikos Kazantzakis Airport",
+   "municipality": "Heraklion",
+   "countryCode": "GR",
+   "size": "large",
+   "coordinates": {
+    "lat": 35.3397,
+    "lng": 25.1803
+   }
+  },
+  {
+   "iata": "IOA",
+   "name": "Ioannina King Pyrrhus National Airport",
+   "municipality": "Ioannina",
+   "countryCode": "GR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 39.6964,
+    "lng": 20.8225
+   }
+  },
+  {
+   "iata": "JIK",
+   "name": "Ikaria Airport",
+   "municipality": "Ikaria Island",
+   "countryCode": "GR",
+   "size": "small",
+   "coordinates": {
+    "lat": 37.6827,
+    "lng": 26.3471
+   }
+  },
+  {
+   "iata": "JKH",
+   "name": "Chios Island National Airport",
+   "municipality": "Chios Island",
+   "countryCode": "GR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 38.3432,
+    "lng": 26.1406
+   }
+  },
+  {
+   "iata": "JKL",
+   "name": "Kalymnos Airport",
+   "municipality": "Kalymnos Island",
+   "countryCode": "GR",
+   "size": "small",
+   "coordinates": {
+    "lat": 36.9633,
+    "lng": 26.9406
+   }
+  },
+  {
+   "iata": "JMK",
+   "name": "Mykonos Island National Airport",
+   "municipality": "Mykonos",
+   "countryCode": "GR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 37.4351,
+    "lng": 25.3481
+   }
+  },
+  {
+   "iata": "JNX",
+   "name": "Naxos Island National Airport",
+   "municipality": "Naxos",
+   "countryCode": "GR",
+   "size": "small",
+   "coordinates": {
+    "lat": 37.0811,
+    "lng": 25.3681
+   }
+  },
+  {
+   "iata": "JSH",
+   "name": "Sitia Airport",
+   "municipality": "Crete Island",
+   "countryCode": "GR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 35.2161,
+    "lng": 26.1013
+   }
+  },
+  {
+   "iata": "JSI",
+   "name": "Skiathos Island National Airport",
+   "municipality": "Skiathos",
+   "countryCode": "GR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 39.1771,
+    "lng": 23.5037
+   }
+  },
+  {
+   "iata": "JSY",
+   "name": "Syros Airport",
+   "municipality": "Syros Island",
+   "countryCode": "GR",
+   "size": "small",
+   "coordinates": {
+    "lat": 37.4228,
+    "lng": 24.9509
+   }
+  },
+  {
+   "iata": "JTR",
+   "name": "Santorini International Airport",
+   "municipality": "Santorini Island",
+   "countryCode": "GR",
+   "size": "large",
+   "coordinates": {
+    "lat": 36.4,
+    "lng": 25.4786
+   }
+  },
+  {
+   "iata": "JTY",
+   "name": "Astypalaia Airport",
+   "municipality": "Astypalaia Island",
+   "countryCode": "GR",
+   "size": "small",
+   "coordinates": {
+    "lat": 36.5799,
+    "lng": 26.3758
+   }
+  },
+  {
+   "iata": "KGS",
+   "name": "Kos International Airport \"Ippokratis\"",
+   "municipality": "Kos Island",
+   "countryCode": "GR",
+   "size": "large",
+   "coordinates": {
+    "lat": 36.7945,
+    "lng": 27.0911
+   }
+  },
+  {
+   "iata": "KIT",
+   "name": "Kithira Airport",
+   "municipality": "Kithira Island",
+   "countryCode": "GR",
+   "size": "small",
+   "coordinates": {
+    "lat": 36.274,
+    "lng": 23.0167
+   }
+  },
+  {
+   "iata": "KLX",
+   "name": "Kalamata Airport",
+   "municipality": "Kalamata",
+   "countryCode": "GR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 37.0683,
+    "lng": 22.0255
+   }
+  },
+  {
+   "iata": "KSJ",
+   "name": "Kasos Airport",
+   "municipality": "Kasos Island",
+   "countryCode": "GR",
+   "size": "small",
+   "coordinates": {
+    "lat": 35.4214,
+    "lng": 26.91
+   }
+  },
+  {
+   "iata": "KSO",
+   "name": "Kastoria National Airport Aristotle",
+   "municipality": "Argos Orestiko",
+   "countryCode": "GR",
+   "size": "small",
+   "coordinates": {
+    "lat": 40.4463,
+    "lng": 21.2822
+   }
+  },
+  {
+   "iata": "KVA",
+   "name": "Kavala Alexander the Great International Airport",
+   "municipality": "Kavala",
+   "countryCode": "GR",
+   "size": "large",
+   "coordinates": {
+    "lat": 40.9133,
+    "lng": 24.6192
+   }
+  },
+  {
+   "iata": "KZI",
+   "name": "Kozani National Airport Filippos",
+   "municipality": "Kozani",
+   "countryCode": "GR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 40.2861,
+    "lng": 21.8408
+   }
+  },
+  {
+   "iata": "KZS",
+   "name": "Kastelorizo Airport",
+   "municipality": "Kastelorizo Island",
+   "countryCode": "GR",
+   "size": "small",
+   "coordinates": {
+    "lat": 36.1417,
+    "lng": 29.5764
+   }
+  },
+  {
+   "iata": "LRS",
+   "name": "Leros Airport",
+   "municipality": "Leros Island",
+   "countryCode": "GR",
+   "size": "small",
+   "coordinates": {
+    "lat": 37.1849,
+    "lng": 26.8003
+   }
+  },
+  {
+   "iata": "LXS",
+   "name": "Limnos Airport",
+   "municipality": "Limnos Island",
+   "countryCode": "GR",
+   "size": "small",
+   "coordinates": {
+    "lat": 39.9171,
+    "lng": 25.2363
+   }
+  },
+  {
+   "iata": "MJT",
+   "name": "Mytilene International Airport",
+   "municipality": "Mytilene",
+   "countryCode": "GR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 39.0574,
+    "lng": 26.5986
+   }
+  },
+  {
+   "iata": "MLO",
+   "name": "Milos Airport",
+   "municipality": "Milos Island",
+   "countryCode": "GR",
+   "size": "small",
+   "coordinates": {
+    "lat": 36.6969,
+    "lng": 24.4769
+   }
+  },
+  {
+   "iata": "PAS",
+   "name": "Paros National Airport",
+   "municipality": "Paros",
+   "countryCode": "GR",
+   "size": "small",
+   "coordinates": {
+    "lat": 37.0205,
+    "lng": 25.1132
+   }
+  },
+  {
+   "iata": "PVK",
+   "name": "Aktion National Airport",
+   "municipality": "Preveza",
+   "countryCode": "GR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 38.9255,
+    "lng": 20.7653
+   }
+  },
+  {
+   "iata": "RHO",
+   "name": "Rhodes International Airport \"Diagoras\"",
+   "municipality": "Rhodes",
+   "countryCode": "GR",
+   "size": "large",
+   "coordinates": {
+    "lat": 36.4054,
+    "lng": 28.0862
+   }
+  },
+  {
+   "iata": "SKG",
+   "name": "Thessaloniki Macedonia International Airport",
+   "municipality": "Thessaloniki",
+   "countryCode": "GR",
+   "size": "large",
+   "coordinates": {
+    "lat": 40.5193,
+    "lng": 22.97
+   }
+  },
+  {
+   "iata": "SKU",
+   "name": "Skiros Airport",
+   "municipality": "Skiros Island",
+   "countryCode": "GR",
+   "size": "small",
+   "coordinates": {
+    "lat": 38.9676,
+    "lng": 24.4872
+   }
+  },
+  {
+   "iata": "SMI",
+   "name": "Samos Airport",
+   "municipality": "Samos Island",
+   "countryCode": "GR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 37.69,
+    "lng": 26.9117
+   }
+  },
+  {
+   "iata": "VOL",
+   "name": "Nea Anchialos National Airport",
+   "municipality": "Nea Anchialos",
+   "countryCode": "GR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 39.2196,
+    "lng": 22.7943
+   }
+  },
+  {
+   "iata": "ZTH",
+   "name": "Zakynthos International Airport \"Dionysios Solomos\"",
+   "municipality": "Zakynthos",
+   "countryCode": "GR",
+   "size": "large",
+   "coordinates": {
+    "lat": 37.7509,
+    "lng": 20.8843
+   }
+  },
+  {
+   "iata": "BWK",
+   "name": "Brač Airport",
+   "municipality": "Gornji Humac",
+   "countryCode": "HR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 43.2845,
+    "lng": 16.6784
+   }
+  },
+  {
+   "iata": "DBV",
+   "name": "Dubrovnik Ruđer Bošković Airport",
+   "municipality": "Dubrovnik",
+   "countryCode": "HR",
+   "size": "large",
+   "coordinates": {
+    "lat": 42.5622,
+    "lng": 18.2655
+   }
+  },
+  {
+   "iata": "OSI",
+   "name": "Osijek Airport",
+   "municipality": "Osijek(Klisa)",
+   "countryCode": "HR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 45.4624,
+    "lng": 18.8113
+   }
+  },
+  {
+   "iata": "PUY",
+   "name": "Pula Airport",
+   "municipality": "Pula",
+   "countryCode": "HR",
+   "size": "large",
+   "coordinates": {
+    "lat": 44.8935,
+    "lng": 13.9222
+   }
+  },
+  {
+   "iata": "RJK",
+   "name": "Rijeka Airport",
+   "municipality": "Rijeka(Omišalj)",
+   "countryCode": "HR",
+   "size": "large",
+   "coordinates": {
+    "lat": 45.2164,
+    "lng": 14.5709
+   }
+  },
+  {
+   "iata": "SPU",
+   "name": "Split Saint Jerome Airport",
+   "municipality": "Split",
+   "countryCode": "HR",
+   "size": "large",
+   "coordinates": {
+    "lat": 43.5389,
+    "lng": 16.298
+   }
+  },
+  {
+   "iata": "ZAD",
+   "name": "Zadar Airport",
+   "municipality": "Zadar",
+   "countryCode": "HR",
+   "size": "large",
+   "coordinates": {
+    "lat": 44.097,
+    "lng": 15.3536
+   }
+  },
+  {
+   "iata": "ZAG",
+   "name": "Zagreb Franjo Tuđman International Airport",
+   "municipality": "Velika Gorica",
+   "countryCode": "HR",
+   "size": "large",
+   "coordinates": {
+    "lat": 45.7429,
+    "lng": 16.0688
+   }
+  },
+  {
+   "iata": "BUD",
+   "name": "Budapest Liszt Ferenc International Airport",
+   "municipality": "Budapest",
+   "countryCode": "HU",
+   "size": "large",
+   "coordinates": {
+    "lat": 47.4302,
+    "lng": 19.2624
+   }
+  },
+  {
+   "iata": "DEB",
+   "name": "Debrecen International Airport",
+   "municipality": "Debrecen",
+   "countryCode": "HU",
+   "size": "large",
+   "coordinates": {
+    "lat": 47.4895,
+    "lng": 21.6163
+   }
+  },
+  {
+   "iata": "PEV",
+   "name": "Pécs-Pogány International Airport",
+   "municipality": "Pécs",
+   "countryCode": "HU",
+   "size": "large",
+   "coordinates": {
+    "lat": 45.9889,
+    "lng": 18.242
+   }
+  },
+  {
+   "iata": "SOB",
+   "name": "Hévíz–Balaton Airport",
+   "municipality": "Sármellék",
+   "countryCode": "HU",
+   "size": "medium",
+   "coordinates": {
+    "lat": 46.6864,
+    "lng": 17.1591
+   }
+  },
+  {
+   "iata": "CFN",
+   "name": "Donegal Airport",
+   "municipality": "Donegal",
+   "countryCode": "IE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 55.0442,
+    "lng": -8.341
+   }
+  },
+  {
+   "iata": "DUB",
+   "name": "Dublin Airport",
+   "municipality": "Dublin",
+   "countryCode": "IE",
+   "size": "large",
+   "coordinates": {
+    "lat": 53.4287,
+    "lng": -6.2621
+   }
+  },
+  {
+   "iata": "IIA",
+   "name": "Inishmaan Aerodrome",
+   "municipality": "Inis Meáin",
+   "countryCode": "IE",
+   "size": "small",
+   "coordinates": {
+    "lat": 53.093,
+    "lng": -9.5681
+   }
+  },
+  {
+   "iata": "INQ",
+   "name": "Inisheer Aerodrome",
+   "municipality": "Inis Oírr",
+   "countryCode": "IE",
+   "size": "small",
+   "coordinates": {
+    "lat": 53.0647,
+    "lng": -9.5109
+   }
+  },
+  {
+   "iata": "IOR",
+   "name": "Inishmore Aerodrome",
+   "municipality": "Inis Mór",
+   "countryCode": "IE",
+   "size": "small",
+   "coordinates": {
+    "lat": 53.1067,
+    "lng": -9.6536
+   }
+  },
+  {
+   "iata": "KIR",
+   "name": "Kerry Airport",
+   "municipality": "Farranfore",
+   "countryCode": "IE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 52.1809,
+    "lng": -9.5238
+   }
+  },
+  {
+   "iata": "NNR",
+   "name": "Connemara Regional Airport",
+   "municipality": "Inverin",
+   "countryCode": "IE",
+   "size": "small",
+   "coordinates": {
+    "lat": 53.2303,
+    "lng": -9.4678
+   }
+  },
+  {
+   "iata": "NOC",
+   "name": "Ireland West Airport Knock",
+   "municipality": "Charlestown",
+   "countryCode": "IE",
+   "size": "large",
+   "coordinates": {
+    "lat": 53.9104,
+    "lng": -8.817
+   }
+  },
+  {
+   "iata": "ORK",
+   "name": "Cork International Airport",
+   "municipality": "Cork",
+   "countryCode": "IE",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.8413,
+    "lng": -8.4911
+   }
+  },
+  {
+   "iata": "SNN",
+   "name": "Shannon Airport",
+   "municipality": "Shannon",
+   "countryCode": "IE",
+   "size": "large",
+   "coordinates": {
+    "lat": 52.702,
+    "lng": -8.9248
+   }
+  },
+  {
+   "iata": "IOM",
+   "name": "Isle of Man Airport",
+   "municipality": "Castletown, Rushen",
+   "countryCode": "IM",
+   "size": "large",
+   "coordinates": {
+    "lat": 54.0831,
+    "lng": -4.6239
+   }
+  },
+  {
+   "iata": "AEY",
+   "name": "Akureyri International Airport",
+   "municipality": "Akureyri",
+   "countryCode": "IS",
+   "size": "large",
+   "coordinates": {
+    "lat": 65.6566,
+    "lng": -18.072
+   }
+  },
+  {
+   "iata": "EGS",
+   "name": "Egilsstaðir Airport",
+   "municipality": "Egilsstaðir",
+   "countryCode": "IS",
+   "size": "medium",
+   "coordinates": {
+    "lat": 65.2833,
+    "lng": -14.4014
+   }
+  },
+  {
+   "iata": "GRY",
+   "name": "Grímsey Airport",
+   "municipality": "Grímsey/Sandvík",
+   "countryCode": "IS",
+   "size": "medium",
+   "coordinates": {
+    "lat": 66.5458,
+    "lng": -18.0173
+   }
+  },
+  {
+   "iata": "HFN",
+   "name": "Hornafjörður Airport",
+   "municipality": "Höfn",
+   "countryCode": "IS",
+   "size": "medium",
+   "coordinates": {
+    "lat": 64.2956,
+    "lng": -15.2272
+   }
+  },
+  {
+   "iata": "IFJ",
+   "name": "Ísafjörður Airport",
+   "municipality": "Ísafjörður",
+   "countryCode": "IS",
+   "size": "medium",
+   "coordinates": {
+    "lat": 66.0581,
+    "lng": -23.1353
+   }
+  },
+  {
+   "iata": "KEF",
+   "name": "Keflavik International Airport",
+   "municipality": "Reykjavík",
+   "countryCode": "IS",
+   "size": "large",
+   "coordinates": {
+    "lat": 63.985,
+    "lng": -22.6056
+   }
+  },
+  {
+   "iata": "RKV",
+   "name": "Reykjavík Domestic Airport",
+   "municipality": "Reykjavík",
+   "countryCode": "IS",
+   "size": "medium",
+   "coordinates": {
+    "lat": 64.1287,
+    "lng": -21.9376
+   }
+  },
+  {
+   "iata": "THO",
+   "name": "Þórshöfn Airport",
+   "municipality": "Þórshöfn",
+   "countryCode": "IS",
+   "size": "small",
+   "coordinates": {
+    "lat": 66.2185,
+    "lng": -15.3347
+   }
+  },
+  {
+   "iata": "VPN",
+   "name": "Vopnafjörður Airport",
+   "municipality": "Vopnafjörður",
+   "countryCode": "IS",
+   "size": "medium",
+   "coordinates": {
+    "lat": 65.7206,
+    "lng": -14.8506
+   }
+  },
+  {
+   "iata": "AHO",
+   "name": "Alghero-Fertilia Airport",
+   "municipality": "Alghero",
+   "countryCode": "IT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 40.6321,
+    "lng": 8.2908
+   }
+  },
+  {
+   "iata": "AOI",
+   "name": "Marche Airport",
+   "municipality": "Falconara Marittima (AN)",
+   "countryCode": "IT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 43.6163,
+    "lng": 13.3623
+   }
+  },
+  {
+   "iata": "BDS",
+   "name": "Brindisi Airport",
+   "municipality": "Brindisi",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 40.6576,
+    "lng": 17.947
+   }
+  },
+  {
+   "iata": "BGY",
+   "name": "Il Caravaggio International Airport",
+   "municipality": "Orio al Serio (BG)",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 45.6694,
+    "lng": 9.7089
+   }
+  },
+  {
+   "iata": "BLQ",
+   "name": "Bologna Guglielmo Marconi Airport",
+   "municipality": "Bologna",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 44.5354,
+    "lng": 11.2887
+   }
+  },
+  {
+   "iata": "BRI",
+   "name": "Bari Karol Wojtyła International Airport",
+   "municipality": "Bari",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 41.1389,
+    "lng": 16.7606
+   }
+  },
+  {
+   "iata": "BZO",
+   "name": "Bolzano Airport",
+   "municipality": "Bolzano (BZ)",
+   "countryCode": "IT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 46.4592,
+    "lng": 11.3261
+   }
+  },
+  {
+   "iata": "CAG",
+   "name": "Cagliari Elmas Airport",
+   "municipality": "Cagliari",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 39.2515,
+    "lng": 9.0543
+   }
+  },
+  {
+   "iata": "CIA",
+   "name": "Ciampino–G. B. Pastine International Airport",
+   "municipality": "Rome",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 41.7988,
+    "lng": 12.5953
+   }
+  },
+  {
+   "iata": "CIY",
+   "name": "Comiso Airport",
+   "municipality": "Comiso",
+   "countryCode": "IT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 36.9958,
+    "lng": 14.6089
+   }
+  },
+  {
+   "iata": "CRV",
+   "name": "Crotone Sant'Anna Pythagoras Airport",
+   "municipality": "Isola di Capo Rizzuto (KR)",
+   "countryCode": "IT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 38.9972,
+    "lng": 17.0802
+   }
+  },
+  {
+   "iata": "CTA",
+   "name": "Catania-Fontanarossa Airport",
+   "municipality": "Catania",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 37.4668,
+    "lng": 15.0664
+   }
+  },
+  {
+   "iata": "CUF",
+   "name": "Cuneo International Airport",
+   "municipality": "Levaldigi (CN)",
+   "countryCode": "IT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 44.5475,
+    "lng": 7.623
+   }
+  },
+  {
+   "iata": "EBA",
+   "name": "Marina di Campo Airport",
+   "municipality": "Campo nell'Elba (LI)",
+   "countryCode": "IT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 42.7609,
+    "lng": 10.2398
+   }
+  },
+  {
+   "iata": "FCO",
+   "name": "Rome–Fiumicino Leonardo da Vinci International Airport",
+   "municipality": "Rome",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 41.8045,
+    "lng": 12.252
+   }
+  },
+  {
+   "iata": "FLR",
+   "name": "Florence Airport, Peretola",
+   "municipality": "Firenze (FI)",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 43.8086,
+    "lng": 11.2028
+   }
+  },
+  {
+   "iata": "FOG",
+   "name": "Foggia Gino Lisa Airport",
+   "municipality": "Foggia (FG)",
+   "countryCode": "IT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 41.4336,
+    "lng": 15.5346
+   }
+  },
+  {
+   "iata": "FRL",
+   "name": "Forlì-Luigi Ridolfi International Airport",
+   "municipality": "Forlì (FC)",
+   "countryCode": "IT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 44.1948,
+    "lng": 12.0701
+   }
+  },
+  {
+   "iata": "GOA",
+   "name": "Genoa Cristoforo Colombo Airport",
+   "municipality": "Genova (GE)",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 44.412,
+    "lng": 8.8407
+   }
+  },
+  {
+   "iata": "LIN",
+   "name": "Milano Linate Airport",
+   "municipality": "Segrate (MI)",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 45.4451,
+    "lng": 9.2767
+   }
+  },
+  {
+   "iata": "LMP",
+   "name": "Lampedusa Airport",
+   "municipality": "Lampedusa",
+   "countryCode": "IT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 35.4979,
+    "lng": 12.6181
+   }
+  },
+  {
+   "iata": "MXP",
+   "name": "Milan Malpensa International Airport",
+   "municipality": "Ferno (VA)",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 45.6306,
+    "lng": 8.7281
+   }
+  },
+  {
+   "iata": "NAP",
+   "name": "Naples International Airport",
+   "municipality": "Napoli",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 40.886,
+    "lng": 14.2908
+   }
+  },
+  {
+   "iata": "OLB",
+   "name": "Olbia Costa Smeralda Airport",
+   "municipality": "Olbia (SS)",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 40.899,
+    "lng": 9.5185
+   }
+  },
+  {
+   "iata": "PEG",
+   "name": "Perugia San Francesco d'Assisi – Umbria International Airport",
+   "municipality": "Perugia (PG)",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 43.0959,
+    "lng": 12.5132
+   }
+  },
+  {
+   "iata": "PMF",
+   "name": "Parma Airport",
+   "municipality": "Parma (PR)",
+   "countryCode": "IT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 44.8264,
+    "lng": 10.2971
+   }
+  },
+  {
+   "iata": "PMO",
+   "name": "Falcone–Borsellino Airport",
+   "municipality": "Palermo",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 38.176,
+    "lng": 13.091
+   }
+  },
+  {
+   "iata": "PNL",
+   "name": "Pantelleria Airport",
+   "municipality": "Pantelleria (TP)",
+   "countryCode": "IT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 36.8165,
+    "lng": 11.9689
+   }
+  },
+  {
+   "iata": "PSA",
+   "name": "Pisa International Airport",
+   "municipality": "Pisa (PI)",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 43.6839,
+    "lng": 10.3927
+   }
+  },
+  {
+   "iata": "PSR",
+   "name": "Abruzzo Airport",
+   "municipality": "Pescara",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 42.4311,
+    "lng": 14.183
+   }
+  },
+  {
+   "iata": "QSR",
+   "name": "Salerno Costa d'Amalfi Airport",
+   "municipality": "Salerno",
+   "countryCode": "IT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 40.6204,
+    "lng": 14.9113
+   }
+  },
+  {
+   "iata": "REG",
+   "name": "Reggio Calabria Airport",
+   "municipality": "Reggio Calabria",
+   "countryCode": "IT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 38.0712,
+    "lng": 15.6516
+   }
+  },
+  {
+   "iata": "RMI",
+   "name": "Federico Fellini International Airport",
+   "municipality": "Rimini (RN)",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 44.02,
+    "lng": 12.6122
+   }
+  },
+  {
+   "iata": "SUF",
+   "name": "Lamezia Terme Sant'Eufemia International Airport",
+   "municipality": "Lamezia Terme (CZ)",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 38.9062,
+    "lng": 16.246
+   }
+  },
+  {
+   "iata": "TPS",
+   "name": "Vincenzo Florio Airport Trapani-Birgi",
+   "municipality": "Trapani (TP)",
+   "countryCode": "IT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 37.9114,
+    "lng": 12.488
+   }
+  },
+  {
+   "iata": "TRN",
+   "name": "Turin Airport",
+   "municipality": "Caselle Torinese (TO)",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 45.2008,
+    "lng": 7.6496
+   }
+  },
+  {
+   "iata": "TRS",
+   "name": "Trieste Airport",
+   "municipality": "Ronchi dei Legionari/Trieste",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 45.8279,
+    "lng": 13.4667
+   }
+  },
+  {
+   "iata": "TSF",
+   "name": "Treviso Airport",
+   "municipality": "Treviso (TV)",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 45.6484,
+    "lng": 12.1944
+   }
+  },
+  {
+   "iata": "VBS",
+   "name": "Brescia Gabriele d'Annunzio Airport",
+   "municipality": "Montichiari (BS)",
+   "countryCode": "IT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 45.4289,
+    "lng": 10.3306
+   }
+  },
+  {
+   "iata": "VCE",
+   "name": "Venice Marco Polo Airport",
+   "municipality": "Venezia (VE)",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 45.5053,
+    "lng": 12.3519
+   }
+  },
+  {
+   "iata": "VRN",
+   "name": "Verona Villafranca Valerio Catullo Airport",
+   "municipality": "Caselle (VR)",
+   "countryCode": "IT",
+   "size": "large",
+   "coordinates": {
+    "lat": 45.395,
+    "lng": 10.8873
+   }
+  },
+  {
+   "iata": "JER",
+   "name": "Jersey Airport",
+   "municipality": "St. Peter",
+   "countryCode": "JE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 49.2079,
+    "lng": -2.1955
+   }
+  },
+  {
+   "iata": "BTC",
+   "name": "Batticaloa International Airport",
+   "municipality": "Batticaloa",
+   "countryCode": "LK",
+   "size": "medium",
+   "coordinates": {
+    "lat": 7.7051,
+    "lng": 81.6772
+   }
+  },
+  {
+   "iata": "CMB",
+   "name": "Bandaranaike International Colombo Airport",
+   "municipality": "Colombo",
+   "countryCode": "LK",
+   "size": "large",
+   "coordinates": {
+    "lat": 7.1808,
+    "lng": 79.8841
+   }
+  },
+  {
+   "iata": "HRI",
+   "name": "Mattala Rajapaksa International Airport",
+   "municipality": "Mattala",
+   "countryCode": "LK",
+   "size": "medium",
+   "coordinates": {
+    "lat": 6.2839,
+    "lng": 81.1242
+   }
+  },
+  {
+   "iata": "JAF",
+   "name": "Jaffna International Airport",
+   "municipality": "Jaffna",
+   "countryCode": "LK",
+   "size": "large",
+   "coordinates": {
+    "lat": 9.7923,
+    "lng": 80.0701
+   }
+  },
+  {
+   "iata": "KCT",
+   "name": "Koggala Airport",
+   "municipality": "Galle",
+   "countryCode": "LK",
+   "size": "medium",
+   "coordinates": {
+    "lat": 5.9937,
+    "lng": 80.3203
+   }
+  },
+  {
+   "iata": "RML",
+   "name": "Colombo Ratmalana International Airport",
+   "municipality": "Colombo",
+   "countryCode": "LK",
+   "size": "large",
+   "coordinates": {
+    "lat": 6.8216,
+    "lng": 79.8859
+   }
+  },
+  {
+   "iata": "TRR",
+   "name": "China Bay Airport",
+   "municipality": "Trincomalee",
+   "countryCode": "LK",
+   "size": "medium",
+   "coordinates": {
+    "lat": 8.5392,
+    "lng": 81.1813
+   }
+  },
+  {
+   "iata": "KUN",
+   "name": "Kaunas International Airport",
+   "municipality": "Kaunas",
+   "countryCode": "LT",
+   "size": "large",
+   "coordinates": {
+    "lat": 54.964,
+    "lng": 24.0858
+   }
+  },
+  {
+   "iata": "PLQ",
+   "name": "Palanga International Airport",
+   "municipality": "Palanga",
+   "countryCode": "LT",
+   "size": "large",
+   "coordinates": {
+    "lat": 55.9732,
+    "lng": 21.0939
+   }
+  },
+  {
+   "iata": "VNO",
+   "name": "Vilnius International Airport",
+   "municipality": "Vilnius",
+   "countryCode": "LT",
+   "size": "large",
+   "coordinates": {
+    "lat": 54.6341,
+    "lng": 25.2858
+   }
+  },
+  {
+   "iata": "LUX",
+   "name": "Luxembourg-Findel International Airport",
+   "municipality": "Luxembourg",
+   "countryCode": "LU",
+   "size": "large",
+   "coordinates": {
+    "lat": 49.6268,
+    "lng": 6.2121
+   }
+  },
+  {
+   "iata": "RIX",
+   "name": "Riga International Airport",
+   "municipality": "Riga",
+   "countryCode": "LV",
+   "size": "large",
+   "coordinates": {
+    "lat": 56.9208,
+    "lng": 23.9707
+   }
+  },
+  {
+   "iata": "RMO",
+   "name": "Chişinău International Airport",
+   "municipality": "Chişinău",
+   "countryCode": "MD",
+   "size": "large",
+   "coordinates": {
+    "lat": 46.9277,
+    "lng": 28.9317
+   }
+  },
+  {
+   "iata": "TGD",
+   "name": "Podgorica Airport / Podgorica Golubovci Airbase",
+   "municipality": "Podgorica",
+   "countryCode": "ME",
+   "size": "large",
+   "coordinates": {
+    "lat": 42.3594,
+    "lng": 19.2519
+   }
+  },
+  {
+   "iata": "TIV",
+   "name": "Tivat Airport",
+   "municipality": "Tivat",
+   "countryCode": "ME",
+   "size": "medium",
+   "coordinates": {
+    "lat": 42.4047,
+    "lng": 18.7233
+   }
+  },
+  {
+   "iata": "OHD",
+   "name": "Ohrid St. Paul the Apostle Airport",
+   "municipality": "Ohrid",
+   "countryCode": "MK",
+   "size": "medium",
+   "coordinates": {
+    "lat": 41.18,
+    "lng": 20.7423
+   }
+  },
+  {
+   "iata": "SKP",
+   "name": "Skopje International Airport",
+   "municipality": "Ilinden",
+   "countryCode": "MK",
+   "size": "large",
+   "coordinates": {
+    "lat": 41.9581,
+    "lng": 21.6226
+   }
+  },
+  {
+   "iata": "MLA",
+   "name": "Malta International Airport",
+   "municipality": "Valletta",
+   "countryCode": "MT",
+   "size": "large",
+   "coordinates": {
+    "lat": 35.8459,
+    "lng": 14.4915
+   }
+  },
+  {
+   "iata": "MRU",
+   "name": "Sir Seewoosagur Ramgoolam International Airport",
+   "municipality": "Plaine Magnien",
+   "countryCode": "MU",
+   "size": "large",
+   "coordinates": {
+    "lat": -20.4302,
+    "lng": 57.6836
+   }
+  },
+  {
+   "iata": "RRG",
+   "name": "Sir Charles Gaetan Duval Airport",
+   "municipality": "Port Mathurin",
+   "countryCode": "MU",
+   "size": "medium",
+   "coordinates": {
+    "lat": -19.7577,
+    "lng": 63.361
+   }
+  },
+  {
+   "iata": "DRV",
+   "name": "Dharavandhoo Airport",
+   "municipality": "Baa Atoll",
+   "countryCode": "MV",
+   "size": "small",
+   "coordinates": {
+    "lat": 5.1561,
+    "lng": 73.1302
+   }
+  },
+  {
+   "iata": "FMT",
+   "name": "Faresmaathoda Airport",
+   "municipality": "Faresmaathodaa",
+   "countryCode": "MV",
+   "size": "small",
+   "coordinates": {
+    "lat": 0.1926,
+    "lng": 73.1968
+   }
+  },
+  {
+   "iata": "FND",
+   "name": "Funadhoo Airport",
+   "municipality": "Funadhoo",
+   "countryCode": "MV",
+   "size": "small",
+   "coordinates": {
+    "lat": 6.1624,
+    "lng": 73.2875
+   }
+  },
+  {
+   "iata": "GAN",
+   "name": "Gan International Airport",
+   "municipality": "Gan",
+   "countryCode": "MV",
+   "size": "large",
+   "coordinates": {
+    "lat": -0.693,
+    "lng": 73.1526
+   }
+  },
+  {
+   "iata": "GKK",
+   "name": "Kooddoo Airport",
+   "municipality": "Huvadhu Atoll",
+   "countryCode": "MV",
+   "size": "small",
+   "coordinates": {
+    "lat": 0.7324,
+    "lng": 73.4336
+   }
+  },
+  {
+   "iata": "HAQ",
+   "name": "Hanimaadhoo International Airport",
+   "municipality": "Haa Dhaalu Atoll",
+   "countryCode": "MV",
+   "size": "large",
+   "coordinates": {
+    "lat": 6.7432,
+    "lng": 73.1671
+   }
+  },
+  {
+   "iata": "HDK",
+   "name": "Kulhudhuffushi Airport",
+   "municipality": "Kulhudhuffushi",
+   "countryCode": "MV",
+   "size": "small",
+   "coordinates": {
+    "lat": 6.6308,
+    "lng": 73.0678
+   }
+  },
+  {
+   "iata": "HRF",
+   "name": "Hoarafushi Airport",
+   "countryCode": "MV",
+   "size": "small",
+   "coordinates": {
+    "lat": 6.9697,
+    "lng": 72.8963
+   }
+  },
+  {
+   "iata": "KDM",
+   "name": "Kaadedhdhoo Airport",
+   "municipality": "Huvadhu Atoll",
+   "countryCode": "MV",
+   "size": "medium",
+   "coordinates": {
+    "lat": 0.4881,
+    "lng": 72.9969
+   }
+  },
+  {
+   "iata": "KDO",
+   "name": "Kadhdhoo Airport",
+   "municipality": "Kadhdhoo",
+   "countryCode": "MV",
+   "size": "medium",
+   "coordinates": {
+    "lat": 1.8592,
+    "lng": 73.5219
+   }
+  },
+  {
+   "iata": "MLE",
+   "name": "Velana International Airport",
+   "municipality": "Malé",
+   "countryCode": "MV",
+   "size": "large",
+   "coordinates": {
+    "lat": 4.1918,
+    "lng": 73.5291
+   }
+  },
+  {
+   "iata": "NMF",
+   "name": "Maafaru International Airport",
+   "municipality": "Noonu Atoll",
+   "countryCode": "MV",
+   "size": "medium",
+   "coordinates": {
+    "lat": 5.8174,
+    "lng": 73.4684
+   }
+  },
+  {
+   "iata": "RUL",
+   "name": "Maavaarulaa Airport",
+   "municipality": "Maavaarulu",
+   "countryCode": "MV",
+   "size": "small",
+   "coordinates": {
+    "lat": 0.3381,
+    "lng": 73.5129
+   }
+  },
+  {
+   "iata": "TMF",
+   "name": "Thimarafushi Airport",
+   "municipality": "Thimarafushi",
+   "countryCode": "MV",
+   "size": "small",
+   "coordinates": {
+    "lat": 2.211,
+    "lng": 73.1533
+   }
+  },
+  {
+   "iata": "VAM",
+   "name": "Villa International Airport Maamigili",
+   "municipality": "Maamigili",
+   "countryCode": "MV",
+   "size": "medium",
+   "coordinates": {
+    "lat": 3.4718,
+    "lng": 72.8326
+   }
+  },
+  {
+   "iata": "AMS",
+   "name": "Amsterdam Airport Schiphol",
+   "municipality": "Amsterdam",
+   "countryCode": "NL",
+   "size": "large",
+   "coordinates": {
+    "lat": 52.3086,
+    "lng": 4.7639
+   }
+  },
+  {
+   "iata": "EIN",
+   "name": "Eindhoven Airport",
+   "municipality": "Eindhoven",
+   "countryCode": "NL",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.4501,
+    "lng": 5.3745
+   }
+  },
+  {
+   "iata": "GRQ",
+   "name": "Groningen Airport Eelde",
+   "municipality": "Groningen",
+   "countryCode": "NL",
+   "size": "large",
+   "coordinates": {
+    "lat": 53.1191,
+    "lng": 6.5777
+   }
+  },
+  {
+   "iata": "MST",
+   "name": "Maastricht Aachen Airport",
+   "municipality": "Maastricht",
+   "countryCode": "NL",
+   "size": "large",
+   "coordinates": {
+    "lat": 50.9111,
+    "lng": 5.7694
+   }
+  },
+  {
+   "iata": "RTM",
+   "name": "Rotterdam The Hague Airport",
+   "municipality": "Rotterdam",
+   "countryCode": "NL",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.9569,
+    "lng": 4.4372
+   }
+  },
+  {
+   "iata": "AES",
+   "name": "Ålesund Airport",
+   "municipality": "Ålesund",
+   "countryCode": "NO",
+   "size": "large",
+   "coordinates": {
+    "lat": 62.5604,
+    "lng": 6.1108
+   }
+  },
+  {
+   "iata": "ALF",
+   "name": "Alta Airport",
+   "municipality": "Alta",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 69.9761,
+    "lng": 23.3717
+   }
+  },
+  {
+   "iata": "ANX",
+   "name": "Andøya Airport, Andenes",
+   "municipality": "Andenes",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 69.2952,
+    "lng": 16.1394
+   }
+  },
+  {
+   "iata": "BDU",
+   "name": "Bardufoss Airport",
+   "municipality": "Målselv",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 69.0558,
+    "lng": 18.5404
+   }
+  },
+  {
+   "iata": "BGO",
+   "name": "Bergen Airport, Flesland",
+   "municipality": "Bergen",
+   "countryCode": "NO",
+   "size": "large",
+   "coordinates": {
+    "lat": 60.2934,
+    "lng": 5.2181
+   }
+  },
+  {
+   "iata": "BJF",
+   "name": "Båtsfjord Airport",
+   "municipality": "Båtsfjord",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 70.6003,
+    "lng": 29.6926
+   }
+  },
+  {
+   "iata": "BNN",
+   "name": "Brønnøysund Airport, Brønnøy",
+   "municipality": "Brønnøy",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 65.4611,
+    "lng": 12.2175
+   }
+  },
+  {
+   "iata": "BOO",
+   "name": "Bodø Airport",
+   "municipality": "Bodø",
+   "countryCode": "NO",
+   "size": "large",
+   "coordinates": {
+    "lat": 67.2692,
+    "lng": 14.3653
+   }
+  },
+  {
+   "iata": "BVG",
+   "name": "Berlevåg Airport",
+   "municipality": "Berlevåg",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 70.8715,
+    "lng": 29.0341
+   }
+  },
+  {
+   "iata": "EVE",
+   "name": "Harstad/Narvik Airport",
+   "municipality": "Evenes",
+   "countryCode": "NO",
+   "size": "large",
+   "coordinates": {
+    "lat": 68.4913,
+    "lng": 16.6781
+   }
+  },
+  {
+   "iata": "FDE",
+   "name": "Førde Airport, Bringeland",
+   "municipality": "Førde",
+   "countryCode": "NO",
+   "size": "small",
+   "coordinates": {
+    "lat": 61.3911,
+    "lng": 5.7569
+   }
+  },
+  {
+   "iata": "FRO",
+   "name": "Florø Airport",
+   "municipality": "Florø",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 61.5836,
+    "lng": 5.0247
+   }
+  },
+  {
+   "iata": "HAA",
+   "name": "Hasvik Airport",
+   "municipality": "Hasvik",
+   "countryCode": "NO",
+   "size": "small",
+   "coordinates": {
+    "lat": 70.4867,
+    "lng": 22.1397
+   }
+  },
+  {
+   "iata": "HAU",
+   "name": "Haugesund Airport, Karmøy",
+   "municipality": "Karmøy",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 59.3453,
+    "lng": 5.2084
+   }
+  },
+  {
+   "iata": "HFT",
+   "name": "Hammerfest Airport",
+   "municipality": "Hammerfest",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 70.6797,
+    "lng": 23.6686
+   }
+  },
+  {
+   "iata": "HOV",
+   "name": "Ørsta-Volda Airport, Hovden",
+   "municipality": "Ørsta",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 62.18,
+    "lng": 6.0741
+   }
+  },
+  {
+   "iata": "HVG",
+   "name": "Honningsvåg Airport, Valan",
+   "municipality": "Honningsvåg",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 71.0097,
+    "lng": 25.9836
+   }
+  },
+  {
+   "iata": "KKN",
+   "name": "Kirkenes Airport, Høybuktmoen",
+   "municipality": "Kirkenes",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 69.7258,
+    "lng": 29.8913
+   }
+  },
+  {
+   "iata": "KRS",
+   "name": "Kristiansand Airport",
+   "municipality": "Kristiansand(Kjevik)",
+   "countryCode": "NO",
+   "size": "large",
+   "coordinates": {
+    "lat": 58.2042,
+    "lng": 8.0854
+   }
+  },
+  {
+   "iata": "KSU",
+   "name": "Kristiansund Airport, Kvernberget",
+   "municipality": "Kvernberget",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 63.1118,
+    "lng": 7.8245
+   }
+  },
+  {
+   "iata": "LKL",
+   "name": "Lakselv Airport, Banak",
+   "municipality": "Lakselv",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 70.0688,
+    "lng": 24.9735
+   }
+  },
+  {
+   "iata": "LKN",
+   "name": "Leknes Airport",
+   "municipality": "Leknes",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 68.1525,
+    "lng": 13.6094
+   }
+  },
+  {
+   "iata": "LYR",
+   "name": "Svalbard Airport, Longyear",
+   "municipality": "Longyearbyen",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 78.2461,
+    "lng": 15.4656
+   }
+  },
+  {
+   "iata": "MEH",
+   "name": "Mehamn Airport",
+   "municipality": "Mehamn",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 71.0297,
+    "lng": 27.8267
+   }
+  },
+  {
+   "iata": "MJF",
+   "name": "Mosjøen Airport, Kjærstad",
+   "municipality": "Mosjøen",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 65.784,
+    "lng": 13.2149
+   }
+  },
+  {
+   "iata": "MOL",
+   "name": "Molde Airport, Årø",
+   "municipality": "Årø",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 62.7447,
+    "lng": 7.2625
+   }
+  },
+  {
+   "iata": "MQN",
+   "name": "Mo i Rana Airport, Røssvoll",
+   "municipality": "Mo i Rana",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 66.3639,
+    "lng": 14.3014
+   }
+  },
+  {
+   "iata": "OLA",
+   "name": "Ørland Airport",
+   "municipality": "Ørland",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 63.6989,
+    "lng": 9.604
+   }
+  },
+  {
+   "iata": "OSL",
+   "name": "Oslo Airport",
+   "municipality": "Oslo (Gardermoen)",
+   "countryCode": "NO",
+   "size": "large",
+   "coordinates": {
+    "lat": 60.1939,
+    "lng": 11.1004
+   }
+  },
+  {
+   "iata": "OSY",
+   "name": "Namsos Airport",
+   "municipality": "Namsos",
+   "countryCode": "NO",
+   "size": "small",
+   "coordinates": {
+    "lat": 64.4722,
+    "lng": 11.5786
+   }
+  },
+  {
+   "iata": "RET",
+   "name": "Røst Airport",
+   "municipality": "Røst",
+   "countryCode": "NO",
+   "size": "small",
+   "coordinates": {
+    "lat": 67.5265,
+    "lng": 12.1016
+   }
+  },
+  {
+   "iata": "RRS",
+   "name": "Røros Airport",
+   "municipality": "Røros",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 62.5784,
+    "lng": 11.3423
+   }
+  },
+  {
+   "iata": "RVK",
+   "name": "Rørvik Airport, Ryum",
+   "municipality": "Rørvik",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 64.8383,
+    "lng": 11.1461
+   }
+  },
+  {
+   "iata": "SDN",
+   "name": "Sandane Airport, Anda",
+   "municipality": "Sandane",
+   "countryCode": "NO",
+   "size": "small",
+   "coordinates": {
+    "lat": 61.83,
+    "lng": 6.1058
+   }
+  },
+  {
+   "iata": "SKN",
+   "name": "Stokmarknes Airport, Skagen",
+   "municipality": "Hadsel",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 68.5788,
+    "lng": 15.0334
+   }
+  },
+  {
+   "iata": "SOG",
+   "name": "Sogndal Airport, Haukåsen",
+   "municipality": "Sogndal",
+   "countryCode": "NO",
+   "size": "small",
+   "coordinates": {
+    "lat": 61.1561,
+    "lng": 7.1378
+   }
+  },
+  {
+   "iata": "SOJ",
+   "name": "Sørkjosen Airport",
+   "municipality": "Sørkjosen",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 69.7868,
+    "lng": 20.9594
+   }
+  },
+  {
+   "iata": "SRP",
+   "name": "Stord Airport, Sørstokken",
+   "municipality": "Leirvik",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 59.7919,
+    "lng": 5.3408
+   }
+  },
+  {
+   "iata": "SSJ",
+   "name": "Sandnessjøen Airport, Stokka",
+   "municipality": "Alstahaug",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 65.9568,
+    "lng": 12.4689
+   }
+  },
+  {
+   "iata": "SVG",
+   "name": "Stavanger Airport, Sola",
+   "municipality": "Stavanger",
+   "countryCode": "NO",
+   "size": "large",
+   "coordinates": {
+    "lat": 58.8767,
+    "lng": 5.6378
+   }
+  },
+  {
+   "iata": "SVJ",
+   "name": "Svolvær Airport, Helle",
+   "municipality": "Svolvær",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 68.2433,
+    "lng": 14.6692
+   }
+  },
+  {
+   "iata": "TOS",
+   "name": "Tromsø Airport",
+   "municipality": "Tromsø",
+   "countryCode": "NO",
+   "size": "large",
+   "coordinates": {
+    "lat": 69.6833,
+    "lng": 18.9189
+   }
+  },
+  {
+   "iata": "TRD",
+   "name": "Trondheim Airport, Værnes",
+   "municipality": "Trondheim",
+   "countryCode": "NO",
+   "size": "large",
+   "coordinates": {
+    "lat": 63.4578,
+    "lng": 10.924
+   }
+  },
+  {
+   "iata": "TRF",
+   "name": "Sandefjord Airport, Torp",
+   "municipality": "Sandefjord(Torp)",
+   "countryCode": "NO",
+   "size": "large",
+   "coordinates": {
+    "lat": 59.1867,
+    "lng": 10.2586
+   }
+  },
+  {
+   "iata": "VAW",
+   "name": "Vardø Airport, Svartnes",
+   "municipality": "Vardø",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 70.3554,
+    "lng": 31.0449
+   }
+  },
+  {
+   "iata": "VDS",
+   "name": "Vadsø Airport",
+   "municipality": "Vadsø",
+   "countryCode": "NO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 70.0653,
+    "lng": 29.8447
+   }
+  },
+  {
+   "iata": "BZG",
+   "name": "Ignacy Jan Paderewski Bydgoszcz Airport",
+   "municipality": "Bydgoszcz",
+   "countryCode": "PL",
+   "size": "medium",
+   "coordinates": {
+    "lat": 53.0968,
+    "lng": 17.9777
+   }
+  },
+  {
+   "iata": "GDN",
+   "name": "Gdańsk Lech Wałęsa Airport",
+   "municipality": "Gdańsk",
+   "countryCode": "PL",
+   "size": "large",
+   "coordinates": {
+    "lat": 54.3776,
+    "lng": 18.4662
+   }
+  },
+  {
+   "iata": "IEG",
+   "name": "Zielona Góra-Babimost Airport",
+   "municipality": "Nowe Kramsko",
+   "countryCode": "PL",
+   "size": "medium",
+   "coordinates": {
+    "lat": 52.1385,
+    "lng": 15.7986
+   }
+  },
+  {
+   "iata": "KRK",
+   "name": "Kraków John Paul II International Airport",
+   "municipality": "Balice",
+   "countryCode": "PL",
+   "size": "large",
+   "coordinates": {
+    "lat": 50.0777,
+    "lng": 19.7848
+   }
+  },
+  {
+   "iata": "KTW",
+   "name": "Katowice Wojciech Korfanty International Airport",
+   "municipality": "Katowice",
+   "countryCode": "PL",
+   "size": "large",
+   "coordinates": {
+    "lat": 50.476,
+    "lng": 19.0807
+   }
+  },
+  {
+   "iata": "LCJ",
+   "name": "Łódź Władysław Reymont Airport",
+   "municipality": "Łódź",
+   "countryCode": "PL",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.7219,
+    "lng": 19.3981
+   }
+  },
+  {
+   "iata": "LUZ",
+   "name": "Lublin Airport",
+   "municipality": "Lublin",
+   "countryCode": "PL",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.2402,
+    "lng": 22.7135
+   }
+  },
+  {
+   "iata": "POZ",
+   "name": "Poznań-Ławica Airport",
+   "municipality": "Poznań",
+   "countryCode": "PL",
+   "size": "large",
+   "coordinates": {
+    "lat": 52.4216,
+    "lng": 16.8234
+   }
+  },
+  {
+   "iata": "RDO",
+   "name": "Warsaw Radom Airport",
+   "municipality": "Radom",
+   "countryCode": "PL",
+   "size": "medium",
+   "coordinates": {
+    "lat": 51.3894,
+    "lng": 21.2147
+   }
+  },
+  {
+   "iata": "RZE",
+   "name": "Rzeszów-Jasionka Airport",
+   "municipality": "Jasionka",
+   "countryCode": "PL",
+   "size": "large",
+   "coordinates": {
+    "lat": 50.1098,
+    "lng": 22.0242
+   }
+  },
+  {
+   "iata": "SZY",
+   "name": "Olsztyn-Mazury Airport",
+   "municipality": "Szymany",
+   "countryCode": "PL",
+   "size": "medium",
+   "coordinates": {
+    "lat": 53.4819,
+    "lng": 20.9377
+   }
+  },
+  {
+   "iata": "SZZ",
+   "name": "Solidarity Szczecin–Goleniów Airport",
+   "municipality": "Szczecin(Glewice)",
+   "countryCode": "PL",
+   "size": "large",
+   "coordinates": {
+    "lat": 53.5847,
+    "lng": 14.9022
+   }
+  },
+  {
+   "iata": "WAW",
+   "name": "Warsaw Chopin Airport",
+   "municipality": "Warsaw",
+   "countryCode": "PL",
+   "size": "large",
+   "coordinates": {
+    "lat": 52.1657,
+    "lng": 20.9671
+   }
+  },
+  {
+   "iata": "WMI",
+   "name": "Warsaw Modlin Airport",
+   "municipality": "Nowy Dwór Mazowiecki",
+   "countryCode": "PL",
+   "size": "large",
+   "coordinates": {
+    "lat": 52.4511,
+    "lng": 20.6518
+   }
+  },
+  {
+   "iata": "WRO",
+   "name": "Copernicus Wrocław Airport",
+   "municipality": "Wrocław",
+   "countryCode": "PL",
+   "size": "large",
+   "coordinates": {
+    "lat": 51.1037,
+    "lng": 16.8821
+   }
+  },
+  {
+   "iata": "BGC",
+   "name": "Bragança Airport",
+   "municipality": "Bragança",
+   "countryCode": "PT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 41.8578,
+    "lng": -6.7071
+   }
+  },
+  {
+   "iata": "CAT",
+   "name": "Cascais Airport",
+   "municipality": "Cascais",
+   "countryCode": "PT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 38.725,
+    "lng": -9.3552
+   }
+  },
+  {
+   "iata": "CVU",
+   "name": "Corvo Airport",
+   "municipality": "Corvo",
+   "countryCode": "PT",
+   "size": "small",
+   "coordinates": {
+    "lat": 39.6715,
+    "lng": -31.1136
+   }
+  },
+  {
+   "iata": "FAO",
+   "name": "Faro - Gago Coutinho International Airport",
+   "municipality": "Faro",
+   "countryCode": "PT",
+   "size": "large",
+   "coordinates": {
+    "lat": 37.0159,
+    "lng": -7.9709
+   }
+  },
+  {
+   "iata": "FLW",
+   "name": "Flores Airport",
+   "municipality": "Santa Cruz das Flores",
+   "countryCode": "PT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 39.4553,
+    "lng": -31.1314
+   }
+  },
+  {
+   "iata": "FNC",
+   "name": "Cristiano Ronaldo International Airport",
+   "municipality": "Funchal",
+   "countryCode": "PT",
+   "size": "large",
+   "coordinates": {
+    "lat": 32.6978,
+    "lng": -16.7746
+   }
+  },
+  {
+   "iata": "GRW",
+   "name": "Graciosa Airport",
+   "municipality": "Santa Cruz da Graciosa",
+   "countryCode": "PT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 39.0922,
+    "lng": -28.0298
+   }
+  },
+  {
+   "iata": "HOR",
+   "name": "Horta Airport",
+   "municipality": "Horta",
+   "countryCode": "PT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 38.5199,
+    "lng": -28.7159
+   }
+  },
+  {
+   "iata": "LIS",
+   "name": "Lisbon Humberto Delgado Airport",
+   "municipality": "Lisbon",
+   "countryCode": "PT",
+   "size": "large",
+   "coordinates": {
+    "lat": 38.7813,
+    "lng": -9.1359
+   }
+  },
+  {
+   "iata": "OPO",
+   "name": "Francisco de Sá Carneiro Airport",
+   "municipality": "Porto",
+   "countryCode": "PT",
+   "size": "large",
+   "coordinates": {
+    "lat": 41.2481,
+    "lng": -8.6814
+   }
+  },
+  {
+   "iata": "PDL",
+   "name": "João Paulo II Airport",
+   "municipality": "Ponta Delgada",
+   "countryCode": "PT",
+   "size": "large",
+   "coordinates": {
+    "lat": 37.7412,
+    "lng": -25.6979
+   }
+  },
+  {
+   "iata": "PIX",
+   "name": "Pico Airport",
+   "municipality": "Pico Island",
+   "countryCode": "PT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 38.5543,
+    "lng": -28.4413
+   }
+  },
+  {
+   "iata": "PRM",
+   "name": "Portimão Airport",
+   "municipality": "Portimão",
+   "countryCode": "PT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 37.1493,
+    "lng": -8.584
+   }
+  },
+  {
+   "iata": "PXO",
+   "name": "Porto Santo Airport",
+   "municipality": "Vila Baleira",
+   "countryCode": "PT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 33.0734,
+    "lng": -16.35
+   }
+  },
+  {
+   "iata": "SJZ",
+   "name": "São Jorge Airport",
+   "municipality": "Velas",
+   "countryCode": "PT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 38.6655,
+    "lng": -28.1758
+   }
+  },
+  {
+   "iata": "SMA",
+   "name": "Santa Maria Airport",
+   "municipality": "Vila do Porto",
+   "countryCode": "PT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 36.9714,
+    "lng": -25.1706
+   }
+  },
+  {
+   "iata": "TER",
+   "name": "Lajes Airport",
+   "municipality": "Praia da Vitória",
+   "countryCode": "PT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 38.7618,
+    "lng": -27.0908
+   }
+  },
+  {
+   "iata": "VRL",
+   "name": "Vila Real Airport",
+   "municipality": "Vila Real",
+   "countryCode": "PT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 41.2743,
+    "lng": -7.7205
+   }
+  },
+  {
+   "iata": "VSE",
+   "name": "Aerodromo Goncalves Lobato (Viseu Airport)",
+   "municipality": "Viseu",
+   "countryCode": "PT",
+   "size": "medium",
+   "coordinates": {
+    "lat": 40.7255,
+    "lng": -7.889
+   }
+  },
+  {
+   "iata": "ARW",
+   "name": "Arad International Airport",
+   "municipality": "Arad",
+   "countryCode": "RO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 46.1761,
+    "lng": 21.2643
+   }
+  },
+  {
+   "iata": "BAY",
+   "name": "Maramureș International Airport",
+   "municipality": "Tăuții-Măgherăuș",
+   "countryCode": "RO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 47.6584,
+    "lng": 23.4644
+   }
+  },
+  {
+   "iata": "BBU",
+   "name": "Bucharest Băneasa Aurel Vlaicu International Airport",
+   "municipality": "Bucharest",
+   "countryCode": "RO",
+   "size": "large",
+   "coordinates": {
+    "lat": 44.5031,
+    "lng": 26.1029
+   }
+  },
+  {
+   "iata": "BCM",
+   "name": "Bacău George Enescu International  Airport",
+   "municipality": "Bacău",
+   "countryCode": "RO",
+   "size": "large",
+   "coordinates": {
+    "lat": 46.5219,
+    "lng": 26.9103
+   }
+  },
+  {
+   "iata": "CLJ",
+   "name": "Avram Iancu Cluj International Airport",
+   "municipality": "Cluj-Napoca",
+   "countryCode": "RO",
+   "size": "large",
+   "coordinates": {
+    "lat": 46.786,
+    "lng": 23.6857
+   }
+  },
+  {
+   "iata": "CND",
+   "name": "Mihail Kogălniceanu International Airport",
+   "municipality": "Constanța",
+   "countryCode": "RO",
+   "size": "large",
+   "coordinates": {
+    "lat": 44.3622,
+    "lng": 28.4883
+   }
+  },
+  {
+   "iata": "CRA",
+   "name": "Craiova International Airport",
+   "municipality": "Craiova",
+   "countryCode": "RO",
+   "size": "large",
+   "coordinates": {
+    "lat": 44.3181,
+    "lng": 23.8886
+   }
+  },
+  {
+   "iata": "GHV",
+   "name": "Brașov-Ghimbav International Airport",
+   "municipality": "Brașov (Ghimbav)",
+   "countryCode": "RO",
+   "size": "large",
+   "coordinates": {
+    "lat": 45.7056,
+    "lng": 25.5229
+   }
+  },
+  {
+   "iata": "IAS",
+   "name": "Iaşi International Airport",
+   "municipality": "Iaşi",
+   "countryCode": "RO",
+   "size": "large",
+   "coordinates": {
+    "lat": 47.1796,
+    "lng": 27.6214
+   }
+  },
+  {
+   "iata": "OMR",
+   "name": "Oradea International Airport",
+   "municipality": "Oradea",
+   "countryCode": "RO",
+   "size": "large",
+   "coordinates": {
+    "lat": 47.0253,
+    "lng": 21.9025
+   }
+  },
+  {
+   "iata": "OTP",
+   "name": "Bucharest Henri Coandă International Airport",
+   "municipality": "Otopeni",
+   "countryCode": "RO",
+   "size": "large",
+   "coordinates": {
+    "lat": 44.5718,
+    "lng": 26.1033
+   }
+  },
+  {
+   "iata": "SBZ",
+   "name": "Sibiu International Airport",
+   "municipality": "Sibiu",
+   "countryCode": "RO",
+   "size": "large",
+   "coordinates": {
+    "lat": 45.7858,
+    "lng": 24.0867
+   }
+  },
+  {
+   "iata": "SCV",
+   "name": "Suceava Ștefan cel Mare International Airport",
+   "municipality": "Suceava",
+   "countryCode": "RO",
+   "size": "large",
+   "coordinates": {
+    "lat": 47.6875,
+    "lng": 26.3541
+   }
+  },
+  {
+   "iata": "SUJ",
+   "name": "Satu Mare International Airport",
+   "municipality": "Satu Mare",
+   "countryCode": "RO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 47.7033,
+    "lng": 22.8857
+   }
+  },
+  {
+   "iata": "TGM",
+   "name": "Târgu Mureş Transilvania International Airport",
+   "municipality": "Recea",
+   "countryCode": "RO",
+   "size": "medium",
+   "coordinates": {
+    "lat": 46.4677,
+    "lng": 24.4125
+   }
+  },
+  {
+   "iata": "TSR",
+   "name": "Timișoara Traian Vuia International Airport",
+   "municipality": "Timişoara",
+   "countryCode": "RO",
+   "size": "large",
+   "coordinates": {
+    "lat": 45.8099,
+    "lng": 21.3379
+   }
+  },
+  {
+   "iata": "BEG",
+   "name": "Belgrade Nikola Tesla Airport",
+   "municipality": "Belgrade",
+   "countryCode": "RS",
+   "size": "large",
+   "coordinates": {
+    "lat": 44.8184,
+    "lng": 20.3091
+   }
+  },
+  {
+   "iata": "INI",
+   "name": "Niš Constantine the Great Airport",
+   "municipality": "Niš",
+   "countryCode": "RS",
+   "size": "large",
+   "coordinates": {
+    "lat": 43.3365,
+    "lng": 21.8562
+   }
+  },
+  {
+   "iata": "KVO",
+   "name": "Morava Airport",
+   "municipality": "Kraljevo",
+   "countryCode": "RS",
+   "size": "medium",
+   "coordinates": {
+    "lat": 43.8175,
+    "lng": 20.5867
+   }
+  },
+  {
+   "iata": "PRI",
+   "name": "Praslin Island Airport",
+   "municipality": "Praslin Island",
+   "countryCode": "SC",
+   "size": "medium",
+   "coordinates": {
+    "lat": -4.3193,
+    "lng": 55.6916
+   }
+  },
+  {
+   "iata": "SEZ",
+   "name": "Seychelles International Airport",
+   "municipality": "Victoria",
+   "countryCode": "SC",
+   "size": "large",
+   "coordinates": {
+    "lat": -4.6743,
+    "lng": 55.5218
+   }
+  },
+  {
+   "iata": "AGH",
+   "name": "Ängelholm-Helsingborg Airport",
+   "municipality": "Ängelholm",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 56.2961,
+    "lng": 12.8471
+   }
+  },
+  {
+   "iata": "AJR",
+   "name": "Arvidsjaur Airport",
+   "municipality": "Arvidsjaur",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 65.5903,
+    "lng": 19.2819
+   }
+  },
+  {
+   "iata": "ARN",
+   "name": "Stockholm-Arlanda Airport",
+   "municipality": "Stockholm",
+   "countryCode": "SE",
+   "size": "large",
+   "coordinates": {
+    "lat": 59.6485,
+    "lng": 17.9288
+   }
+  },
+  {
+   "iata": "BLE",
+   "name": "Dala Airport",
+   "municipality": "Borlange",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 60.422,
+    "lng": 15.5152
+   }
+  },
+  {
+   "iata": "BMA",
+   "name": "Stockholm-Bromma Airport",
+   "municipality": "Stockholm",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 59.3544,
+    "lng": 17.9417
+   }
+  },
+  {
+   "iata": "EVG",
+   "name": "Sveg Airport",
+   "municipality": "Sveg",
+   "countryCode": "SE",
+   "size": "small",
+   "coordinates": {
+    "lat": 62.0478,
+    "lng": 14.4229
+   }
+  },
+  {
+   "iata": "GEV",
+   "name": "Gällivare Airport",
+   "municipality": "Gällivare",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 67.1324,
+    "lng": 20.8146
+   }
+  },
+  {
+   "iata": "GOT",
+   "name": "Göteborg Landvetter Airport",
+   "municipality": "Göteborg",
+   "countryCode": "SE",
+   "size": "large",
+   "coordinates": {
+    "lat": 57.6628,
+    "lng": 12.2798
+   }
+  },
+  {
+   "iata": "HAD",
+   "name": "Halmstad Airport",
+   "municipality": "Halmstad",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 56.6911,
+    "lng": 12.8202
+   }
+  },
+  {
+   "iata": "HFS",
+   "name": "Hagfors Airport",
+   "municipality": "Råda",
+   "countryCode": "SE",
+   "size": "small",
+   "coordinates": {
+    "lat": 60.0201,
+    "lng": 13.5789
+   }
+  },
+  {
+   "iata": "HMV",
+   "name": "Hemavan Airport",
+   "municipality": "Hemavan",
+   "countryCode": "SE",
+   "size": "small",
+   "coordinates": {
+    "lat": 65.8061,
+    "lng": 15.0828
+   }
+  },
+  {
+   "iata": "JKG",
+   "name": "Jönköping Airport",
+   "municipality": "Jönköping",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 57.7576,
+    "lng": 14.0687
+   }
+  },
+  {
+   "iata": "KLR",
+   "name": "Kalmar Airport",
+   "municipality": "Kalmar",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 56.6855,
+    "lng": 16.2876
+   }
+  },
+  {
+   "iata": "KRF",
+   "name": "Kramfors-Sollefteå Höga Kusten Airport",
+   "municipality": "Nyland",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 63.0486,
+    "lng": 17.7689
+   }
+  },
+  {
+   "iata": "KRN",
+   "name": "Kiruna Airport",
+   "municipality": "Kiruna",
+   "countryCode": "SE",
+   "size": "large",
+   "coordinates": {
+    "lat": 67.822,
+    "lng": 20.3368
+   }
+  },
+  {
+   "iata": "KSD",
+   "name": "Karlstad Airport",
+   "municipality": "Karlstad",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 59.4447,
+    "lng": 13.3374
+   }
+  },
+  {
+   "iata": "LLA",
+   "name": "Luleå Airport",
+   "municipality": "Luleå",
+   "countryCode": "SE",
+   "size": "large",
+   "coordinates": {
+    "lat": 65.5438,
+    "lng": 22.122
+   }
+  },
+  {
+   "iata": "LPI",
+   "name": "Linköping City Airport",
+   "municipality": "Linköping",
+   "countryCode": "SE",
+   "size": "large",
+   "coordinates": {
+    "lat": 58.4049,
+    "lng": 15.6845
+   }
+  },
+  {
+   "iata": "LYC",
+   "name": "Lycksele Airport",
+   "municipality": "Lycksele",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 64.5483,
+    "lng": 18.7162
+   }
+  },
+  {
+   "iata": "MMX",
+   "name": "Malmö Sturup Airport",
+   "municipality": "Malmö",
+   "countryCode": "SE",
+   "size": "large",
+   "coordinates": {
+    "lat": 55.5356,
+    "lng": 13.3763
+   }
+  },
+  {
+   "iata": "MXX",
+   "name": "Mora Airport",
+   "municipality": "Mora",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 60.9579,
+    "lng": 14.5114
+   }
+  },
+  {
+   "iata": "NRK",
+   "name": "Norrköping Airport",
+   "municipality": "Norrköping",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 58.5863,
+    "lng": 16.2506
+   }
+  },
+  {
+   "iata": "NYO",
+   "name": "Stockholm Skavsta Airport",
+   "municipality": "Nyköping",
+   "countryCode": "SE",
+   "size": "large",
+   "coordinates": {
+    "lat": 58.7897,
+    "lng": 16.9115
+   }
+  },
+  {
+   "iata": "OER",
+   "name": "Örnsköldsvik Airport",
+   "municipality": "Örnsköldsvik",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 63.4083,
+    "lng": 18.99
+   }
+  },
+  {
+   "iata": "ORB",
+   "name": "Örebro Airport",
+   "municipality": "Örebro",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 59.2237,
+    "lng": 15.038
+   }
+  },
+  {
+   "iata": "OSD",
+   "name": "Åre Östersund Airport",
+   "municipality": "Östersund",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 63.1935,
+    "lng": 14.5042
+   }
+  },
+  {
+   "iata": "PJA",
+   "name": "Pajala Airport",
+   "municipality": "Pajala",
+   "countryCode": "SE",
+   "size": "small",
+   "coordinates": {
+    "lat": 67.2446,
+    "lng": 23.0749
+   }
+  },
+  {
+   "iata": "RNB",
+   "name": "Ronneby Airport",
+   "municipality": "Ronneby",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 56.2667,
+    "lng": 15.265
+   }
+  },
+  {
+   "iata": "SCR",
+   "name": "Scandinavian Mountains Airport",
+   "municipality": "Malung-Sälen",
+   "countryCode": "SE",
+   "size": "large",
+   "coordinates": {
+    "lat": 61.1651,
+    "lng": 12.8335
+   }
+  },
+  {
+   "iata": "SDL",
+   "name": "Sundsvall-Härnösand Airport",
+   "municipality": "Sundsvall/ Härnösand",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 62.5281,
+    "lng": 17.4439
+   }
+  },
+  {
+   "iata": "SFT",
+   "name": "Skellefteå Airport",
+   "municipality": "Skellefteå",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 64.6248,
+    "lng": 21.0769
+   }
+  },
+  {
+   "iata": "THN",
+   "name": "Trollhättan-Vänersborg Airport",
+   "municipality": "Trollhättan",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 58.3181,
+    "lng": 12.345
+   }
+  },
+  {
+   "iata": "TYF",
+   "name": "Torsby Airport",
+   "municipality": "Torsby",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 60.1576,
+    "lng": 12.9913
+   }
+  },
+  {
+   "iata": "UME",
+   "name": "Umeå Airport",
+   "municipality": "Umeå",
+   "countryCode": "SE",
+   "size": "large",
+   "coordinates": {
+    "lat": 63.7918,
+    "lng": 20.2828
+   }
+  },
+  {
+   "iata": "VBY",
+   "name": "Visby Airport",
+   "municipality": "Visby",
+   "countryCode": "SE",
+   "size": "large",
+   "coordinates": {
+    "lat": 57.6628,
+    "lng": 18.3462
+   }
+  },
+  {
+   "iata": "VHM",
+   "name": "Vilhelmina South Lapland Airport",
+   "municipality": "Vilhelmina",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 64.5791,
+    "lng": 16.8336
+   }
+  },
+  {
+   "iata": "VST",
+   "name": "Stockholm Västerås Airport",
+   "municipality": "Stockholm / Västerås",
+   "countryCode": "SE",
+   "size": "large",
+   "coordinates": {
+    "lat": 59.5894,
+    "lng": 16.6336
+   }
+  },
+  {
+   "iata": "VXO",
+   "name": "Växjö Kronoberg Airport",
+   "municipality": "Växjö",
+   "countryCode": "SE",
+   "size": "medium",
+   "coordinates": {
+    "lat": 56.9291,
+    "lng": 14.728
+   }
+  },
+  {
+   "iata": "LJU",
+   "name": "Ljubljana Jože Pučnik Airport",
+   "municipality": "Zgornji Brnik",
+   "countryCode": "SI",
+   "size": "large",
+   "coordinates": {
+    "lat": 46.2237,
+    "lng": 14.4576
+   }
+  },
+  {
+   "iata": "MBX",
+   "name": "Maribor Edvard Rusjan Airport",
+   "municipality": "Maribor",
+   "countryCode": "SI",
+   "size": "medium",
+   "coordinates": {
+    "lat": 46.4799,
+    "lng": 15.6861
+   }
+  },
+  {
+   "iata": "BTS",
+   "name": "M. R. Štefánik Airport",
+   "municipality": "Bratislava",
+   "countryCode": "SK",
+   "size": "large",
+   "coordinates": {
+    "lat": 48.1702,
+    "lng": 17.2127
+   }
+  },
+  {
+   "iata": "KSC",
+   "name": "Košice International Airport",
+   "municipality": "Košice",
+   "countryCode": "SK",
+   "size": "medium",
+   "coordinates": {
+    "lat": 48.6631,
+    "lng": 21.2411
+   }
+  },
+  {
+   "iata": "SLD",
+   "name": "Sliač Airport",
+   "municipality": "Sliač",
+   "countryCode": "SK",
+   "size": "medium",
+   "coordinates": {
+    "lat": 48.6378,
+    "lng": 19.1341
+   }
+  },
+  {
+   "iata": "TAT",
+   "name": "Poprad-Tatry Airport",
+   "municipality": "Poprad",
+   "countryCode": "SK",
+   "size": "medium",
+   "coordinates": {
+    "lat": 49.071,
+    "lng": 20.2414
+   }
+  },
+  {
+   "iata": "BFV",
+   "name": "Buri Ram Airport",
+   "municipality": "Buriram",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 15.2295,
+    "lng": 103.253
+   }
+  },
+  {
+   "iata": "BKK",
+   "name": "Suvarnabhumi Airport",
+   "municipality": "Bangkok",
+   "countryCode": "TH",
+   "size": "large",
+   "coordinates": {
+    "lat": 13.6811,
+    "lng": 100.747
+   }
+  },
+  {
+   "iata": "CEI",
+   "name": "Mae Fah Luang - Chiang Rai International Airport",
+   "municipality": "Chiang Rai",
+   "countryCode": "TH",
+   "size": "large",
+   "coordinates": {
+    "lat": 19.9523,
+    "lng": 99.8829
+   }
+  },
+  {
+   "iata": "CJM",
+   "name": "Chumphon Airport",
+   "municipality": "Chumphon",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 10.7112,
+    "lng": 99.3617
+   }
+  },
+  {
+   "iata": "CNX",
+   "name": "Chiang Mai International Airport",
+   "municipality": "Chiang Mai",
+   "countryCode": "TH",
+   "size": "large",
+   "coordinates": {
+    "lat": 18.7668,
+    "lng": 98.9626
+   }
+  },
+  {
+   "iata": "DMK",
+   "name": "Don Mueang International Airport",
+   "municipality": "Bangkok",
+   "countryCode": "TH",
+   "size": "large",
+   "coordinates": {
+    "lat": 13.9126,
+    "lng": 100.607
+   }
+  },
+  {
+   "iata": "HDY",
+   "name": "Hat Yai International Airport",
+   "municipality": "Hat Yai",
+   "countryCode": "TH",
+   "size": "large",
+   "coordinates": {
+    "lat": 6.9332,
+    "lng": 100.393
+   }
+  },
+  {
+   "iata": "HGN",
+   "name": "Mae Hong Son Airport",
+   "municipality": "Mae Hong Son",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 19.3013,
+    "lng": 97.9758
+   }
+  },
+  {
+   "iata": "HHQ",
+   "name": "Hua Hin Airport",
+   "municipality": "Hua Hin",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 12.6362,
+    "lng": 99.9515
+   }
+  },
+  {
+   "iata": "HKT",
+   "name": "Phuket International Airport",
+   "municipality": "Phuket",
+   "countryCode": "TH",
+   "size": "large",
+   "coordinates": {
+    "lat": 8.1133,
+    "lng": 98.3174
+   }
+  },
+  {
+   "iata": "KBV",
+   "name": "Krabi International Airport",
+   "municipality": "Krabi",
+   "countryCode": "TH",
+   "size": "large",
+   "coordinates": {
+    "lat": 8.0956,
+    "lng": 98.989
+   }
+  },
+  {
+   "iata": "KKC",
+   "name": "Khon Kaen Airport",
+   "municipality": "Khon Kaen",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 16.4666,
+    "lng": 102.784
+   }
+  },
+  {
+   "iata": "KOP",
+   "name": "Nakhon Phanom Airport",
+   "municipality": "Nakhon Phanom",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 17.3838,
+    "lng": 104.643
+   }
+  },
+  {
+   "iata": "LOE",
+   "name": "Loei Airport",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 17.4391,
+    "lng": 101.722
+   }
+  },
+  {
+   "iata": "LPT",
+   "name": "Lampang Airport",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 18.2709,
+    "lng": 99.5042
+   }
+  },
+  {
+   "iata": "MAQ",
+   "name": "Mae Sot Airport",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 16.6999,
+    "lng": 98.5451
+   }
+  },
+  {
+   "iata": "NAW",
+   "name": "Narathiwat Airport",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 6.5199,
+    "lng": 101.743
+   }
+  },
+  {
+   "iata": "NNT",
+   "name": "Nan Airport",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 18.8079,
+    "lng": 100.783
+   }
+  },
+  {
+   "iata": "NST",
+   "name": "Nakhon Si Thammarat Airport",
+   "municipality": "Nakhon Si Thammarat",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 8.5396,
+    "lng": 99.9447
+   }
+  },
+  {
+   "iata": "PHS",
+   "name": "Phitsanulok Airport",
+   "municipality": "Phitsanulok",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 16.7829,
+    "lng": 100.279
+   }
+  },
+  {
+   "iata": "PHY",
+   "name": "Phetchabun Airport",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 16.676,
+    "lng": 101.195
+   }
+  },
+  {
+   "iata": "PXR",
+   "name": "Surin Airport",
+   "municipality": "Surin",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 14.8683,
+    "lng": 103.498
+   }
+  },
+  {
+   "iata": "ROI",
+   "name": "Roi Et Airport",
+   "municipality": "Roi Et",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 16.1168,
+    "lng": 103.774
+   }
+  },
+  {
+   "iata": "SNO",
+   "name": "Sakon Nakhon Airport",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 17.1951,
+    "lng": 104.119
+   }
+  },
+  {
+   "iata": "TDX",
+   "name": "Trat Airport",
+   "municipality": "Laem Ngop",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 12.2746,
+    "lng": 102.319
+   }
+  },
+  {
+   "iata": "THS",
+   "name": "Sukhothai Airport",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 17.238,
+    "lng": 99.8182
+   }
+  },
+  {
+   "iata": "TST",
+   "name": "Trang Airport",
+   "municipality": "Trang",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 7.5087,
+    "lng": 99.6166
+   }
+  },
+  {
+   "iata": "UBP",
+   "name": "Ubon Ratchathani Airport",
+   "municipality": "Ubon Ratchathani",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 15.2513,
+    "lng": 104.87
+   }
+  },
+  {
+   "iata": "UNN",
+   "name": "Ranong Airport",
+   "municipality": "Ranong",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 9.7776,
+    "lng": 98.5855
+   }
+  },
+  {
+   "iata": "URT",
+   "name": "Surat Thani Airport",
+   "municipality": "Surat Thani",
+   "countryCode": "TH",
+   "size": "medium",
+   "coordinates": {
+    "lat": 9.1326,
+    "lng": 99.1356
+   }
+  },
+  {
+   "iata": "USM",
+   "name": "Samui International Airport",
+   "municipality": "Na Thon (Ko Samui Island)",
+   "countryCode": "TH",
+   "size": "large",
+   "coordinates": {
+    "lat": 9.5478,
+    "lng": 100.062
+   }
+  },
+  {
+   "iata": "UTH",
+   "name": "Udon Thani International Airport",
+   "municipality": "Udon Thani",
+   "countryCode": "TH",
+   "size": "large",
+   "coordinates": {
+    "lat": 17.3862,
+    "lng": 102.7886
+   }
+  },
+  {
+   "iata": "UTP",
+   "name": "U-Tapao–Rayong–Pattaya International Airport",
+   "municipality": "Rayong",
+   "countryCode": "TH",
+   "size": "large",
+   "coordinates": {
+    "lat": 12.6799,
+    "lng": 101.005
+   }
+  },
+  {
+   "iata": "ADB",
+   "name": "Adnan Menderes International Airport",
+   "municipality": "Gaziemir",
+   "countryCode": "TR",
+   "size": "large",
+   "coordinates": {
+    "lat": 38.2924,
+    "lng": 27.157
+   }
+  },
+  {
+   "iata": "ADF",
+   "name": "Adıyaman Airport",
+   "municipality": "Adıyaman",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 37.7314,
+    "lng": 38.4689
+   }
+  },
+  {
+   "iata": "AJI",
+   "name": "Ağrı Airport",
+   "municipality": "Ağrı",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 39.6556,
+    "lng": 43.0257
+   }
+  },
+  {
+   "iata": "AOE",
+   "name": "Hasan Polatkan Airport",
+   "municipality": "Eskişehir",
+   "countryCode": "TR",
+   "size": "large",
+   "coordinates": {
+    "lat": 39.8116,
+    "lng": 30.5193
+   }
+  },
+  {
+   "iata": "ASR",
+   "name": "Kayseri Erkilet International Airport",
+   "municipality": "Kayseri",
+   "countryCode": "TR",
+   "size": "large",
+   "coordinates": {
+    "lat": 38.7704,
+    "lng": 35.4954
+   }
+  },
+  {
+   "iata": "AYT",
+   "name": "Antalya International Airport",
+   "municipality": "Antalya",
+   "countryCode": "TR",
+   "size": "large",
+   "coordinates": {
+    "lat": 36.8987,
+    "lng": 30.8005
+   }
+  },
+  {
+   "iata": "BAL",
+   "name": "Batman Airport",
+   "municipality": "Batman",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 37.929,
+    "lng": 41.1166
+   }
+  },
+  {
+   "iata": "BGG",
+   "name": "Bingöl Airport",
+   "municipality": "Bingöl",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 38.8601,
+    "lng": 40.5945
+   }
+  },
+  {
+   "iata": "BJV",
+   "name": "Milas Bodrum International Airport",
+   "municipality": "Bodrum",
+   "countryCode": "TR",
+   "size": "large",
+   "coordinates": {
+    "lat": 37.2493,
+    "lng": 27.664
+   }
+  },
+  {
+   "iata": "BZI",
+   "name": "Balıkesir Airport",
+   "municipality": "Balıkesir",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 39.6193,
+    "lng": 27.926
+   }
+  },
+  {
+   "iata": "CKZ",
+   "name": "Çanakkale Airport",
+   "municipality": "Çanakkale",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 40.1377,
+    "lng": 26.4268
+   }
+  },
+  {
+   "iata": "COV",
+   "name": "Çukurova International Airport",
+   "municipality": "Tarsus",
+   "countryCode": "TR",
+   "size": "large",
+   "coordinates": {
+    "lat": 36.8915,
+    "lng": 35.0712
+   }
+  },
+  {
+   "iata": "DIY",
+   "name": "Diyarbakır Airport",
+   "municipality": "Diyarbakır",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 37.8939,
+    "lng": 40.201
+   }
+  },
+  {
+   "iata": "DLM",
+   "name": "Dalaman International Airport",
+   "municipality": "Dalaman",
+   "countryCode": "TR",
+   "size": "large",
+   "coordinates": {
+    "lat": 36.7131,
+    "lng": 28.7925
+   }
+  },
+  {
+   "iata": "DNZ",
+   "name": "Çardak Airport",
+   "municipality": "Denizli",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 37.7856,
+    "lng": 29.7013
+   }
+  },
+  {
+   "iata": "EDO",
+   "name": "Balıkesir Koca Seyit Airport",
+   "municipality": "Edremit",
+   "countryCode": "TR",
+   "size": "large",
+   "coordinates": {
+    "lat": 39.5525,
+    "lng": 27.0102
+   }
+  },
+  {
+   "iata": "ERC",
+   "name": "Erzincan Airport",
+   "municipality": "Erzincan",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 39.7102,
+    "lng": 39.527
+   }
+  },
+  {
+   "iata": "ERZ",
+   "name": "Erzurum International Airport",
+   "municipality": "Erzurum",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 39.9565,
+    "lng": 41.1702
+   }
+  },
+  {
+   "iata": "ESB",
+   "name": "Esenboğa International Airport",
+   "municipality": "Ankara",
+   "countryCode": "TR",
+   "size": "large",
+   "coordinates": {
+    "lat": 40.1281,
+    "lng": 32.9951
+   }
+  },
+  {
+   "iata": "EZS",
+   "name": "Elazığ Airport",
+   "municipality": "Elazığ",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 38.598,
+    "lng": 39.2835
+   }
+  },
+  {
+   "iata": "GNY",
+   "name": "Şanlıurfa GAP Airport",
+   "municipality": "Şanlıurfa",
+   "countryCode": "TR",
+   "size": "large",
+   "coordinates": {
+    "lat": 37.4457,
+    "lng": 38.8956
+   }
+  },
+  {
+   "iata": "GZP",
+   "name": "Gazipaşa-Alanya Airport",
+   "municipality": "Gazipaşa",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 36.2988,
+    "lng": 32.297
+   }
+  },
+  {
+   "iata": "GZT",
+   "name": "Gaziantep Oğuzeli International Airport",
+   "municipality": "Gaziantep",
+   "countryCode": "TR",
+   "size": "large",
+   "coordinates": {
+    "lat": 36.9472,
+    "lng": 37.4787
+   }
+  },
+  {
+   "iata": "HTY",
+   "name": "Hatay Airport",
+   "municipality": "Antakya",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 36.3608,
+    "lng": 36.2856
+   }
+  },
+  {
+   "iata": "IGD",
+   "name": "Iğdır Airport",
+   "municipality": "Iğdır",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 39.9766,
+    "lng": 43.8766
+   }
+  },
+  {
+   "iata": "ISE",
+   "name": "Süleyman Demirel International Airport",
+   "municipality": "Isparta",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 37.8554,
+    "lng": 30.3684
+   }
+  },
+  {
+   "iata": "IST",
+   "name": "İstanbul Airport",
+   "municipality": "Istanbul",
+   "countryCode": "TR",
+   "size": "large",
+   "coordinates": {
+    "lat": 41.2749,
+    "lng": 28.7321
+   }
+  },
+  {
+   "iata": "KCM",
+   "name": "Kahramanmaraş Airport",
+   "municipality": "Kahramanmaraş",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 37.5388,
+    "lng": 36.9535
+   }
+  },
+  {
+   "iata": "KFS",
+   "name": "Kastamonu Airport",
+   "municipality": "Kastamonu",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 41.3142,
+    "lng": 33.7958
+   }
+  },
+  {
+   "iata": "KSY",
+   "name": "Kars Airport",
+   "municipality": "Kars",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 40.5622,
+    "lng": 43.115
+   }
+  },
+  {
+   "iata": "KYA",
+   "name": "Konya Airport",
+   "municipality": "Konya",
+   "countryCode": "TR",
+   "size": "large",
+   "coordinates": {
+    "lat": 37.979,
+    "lng": 32.5619
+   }
+  },
+  {
+   "iata": "KZR",
+   "name": "Zafer Airport",
+   "municipality": "Altıntaş",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 39.1111,
+    "lng": 30.1304
+   }
+  },
+  {
+   "iata": "MLX",
+   "name": "Malatya Erhaç Airport",
+   "municipality": "Malatya",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 38.4353,
+    "lng": 38.091
+   }
+  },
+  {
+   "iata": "MQM",
+   "name": "Mardin Airport",
+   "municipality": "Mardin",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 37.2233,
+    "lng": 40.6317
+   }
+  },
+  {
+   "iata": "MSR",
+   "name": "Muş Airport",
+   "municipality": "Muş",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 38.7478,
+    "lng": 41.6612
+   }
+  },
+  {
+   "iata": "MZH",
+   "name": "Amasya Merzifon Airport",
+   "municipality": "Amasya",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 40.8294,
+    "lng": 35.522
+   }
+  },
+  {
+   "iata": "NAV",
+   "name": "Nevşehir Kapadokya Airport",
+   "municipality": "Nevşehir",
+   "countryCode": "TR",
+   "size": "large",
+   "coordinates": {
+    "lat": 38.7719,
+    "lng": 34.5345
+   }
+  },
+  {
+   "iata": "NKT",
+   "name": "Şırnak Şerafettin Elçi Airport",
+   "municipality": "Şırnak",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 37.3647,
+    "lng": 42.0582
+   }
+  },
+  {
+   "iata": "NOP",
+   "name": "Sinop Airport",
+   "municipality": "Sinop",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 42.0183,
+    "lng": 35.0718
+   }
+  },
+  {
+   "iata": "OGU",
+   "name": "Ordu–Giresun Airport",
+   "municipality": "Ordu",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 40.9669,
+    "lng": 38.086
+   }
+  },
+  {
+   "iata": "ONQ",
+   "name": "Zonguldak Çaycuma Airport",
+   "municipality": "Zonguldak",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 41.5064,
+    "lng": 32.0886
+   }
+  },
+  {
+   "iata": "RZV",
+   "name": "Rize–Artvin Airport",
+   "municipality": "Rize",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 41.1798,
+    "lng": 40.8488
+   }
+  },
+  {
+   "iata": "SAW",
+   "name": "Istanbul Sabiha Gökçen International Airport",
+   "municipality": "Pendik, Istanbul",
+   "countryCode": "TR",
+   "size": "large",
+   "coordinates": {
+    "lat": 40.8986,
+    "lng": 29.3092
+   }
+  },
+  {
+   "iata": "SZF",
+   "name": "Samsun-Çarşamba Airport",
+   "municipality": "Samsun",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 41.254,
+    "lng": 36.5675
+   }
+  },
+  {
+   "iata": "TEQ",
+   "name": "Tekirdağ Çorlu Airport",
+   "municipality": "Çorlu",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 41.1382,
+    "lng": 27.9191
+   }
+  },
+  {
+   "iata": "TJK",
+   "name": "Tokat Airport",
+   "municipality": "Tokat",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 40.3247,
+    "lng": 36.3906
+   }
+  },
+  {
+   "iata": "TZX",
+   "name": "Trabzon International Airport",
+   "municipality": "Trabzon",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 40.9951,
+    "lng": 39.7897
+   }
+  },
+  {
+   "iata": "VAN",
+   "name": "Van Ferit Melen Airport",
+   "municipality": "Van",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 38.4682,
+    "lng": 43.3323
+   }
+  },
+  {
+   "iata": "VAS",
+   "name": "Sivas Nuri Demirağ Airport",
+   "municipality": "Sivas",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 39.8138,
+    "lng": 36.9035
+   }
+  },
+  {
+   "iata": "YEI",
+   "name": "Bursa Yenişehir Airport",
+   "municipality": "Yenişehir",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 40.2552,
+    "lng": 29.5626
+   }
+  },
+  {
+   "iata": "YKO",
+   "name": "Hakkari Yüksekova Airport",
+   "municipality": "Hakkari",
+   "countryCode": "TR",
+   "size": "medium",
+   "coordinates": {
+    "lat": 37.5497,
+    "lng": 44.2381
+   }
+  },
+  {
+   "iata": "BMV",
+   "name": "Buon Ma Thuot Airport",
+   "municipality": "Buon Ma Thuot",
+   "countryCode": "VN",
+   "size": "medium",
+   "coordinates": {
+    "lat": 12.6683,
+    "lng": 108.12
+   }
+  },
+  {
+   "iata": "CAH",
+   "name": "Cà Mau Airport",
+   "municipality": "Ca Mau City",
+   "countryCode": "VN",
+   "size": "medium",
+   "coordinates": {
+    "lat": 9.1777,
+    "lng": 105.1778
+   }
+  },
+  {
+   "iata": "CXR",
+   "name": "Cam Ranh International Airport / Cam Ranh Air Base",
+   "municipality": "Nha Trang/nha Trang aiurportCam Ranh",
+   "countryCode": "VN",
+   "size": "large",
+   "coordinates": {
+    "lat": 11.9982,
+    "lng": 109.219
+   }
+  },
+  {
+   "iata": "DAD",
+   "name": "Da Nang International Airport",
+   "municipality": "Da Nang",
+   "countryCode": "VN",
+   "size": "large",
+   "coordinates": {
+    "lat": 16.0439,
+    "lng": 108.199
+   }
+  },
+  {
+   "iata": "DIN",
+   "name": "Dien Bien Phu Airport",
+   "municipality": "Dien Bien Phu",
+   "countryCode": "VN",
+   "size": "medium",
+   "coordinates": {
+    "lat": 21.3975,
+    "lng": 103.008
+   }
+  },
+  {
+   "iata": "DLI",
+   "name": "Lien Khuong Airport",
+   "municipality": "Da Lat",
+   "countryCode": "VN",
+   "size": "medium",
+   "coordinates": {
+    "lat": 11.7506,
+    "lng": 108.367
+   }
+  },
+  {
+   "iata": "HAN",
+   "name": "Noi Bai International Airport",
+   "municipality": "Hanoi (Soc Son)",
+   "countryCode": "VN",
+   "size": "large",
+   "coordinates": {
+    "lat": 21.2212,
+    "lng": 105.807
+   }
+  },
+  {
+   "iata": "HPH",
+   "name": "Cat Bi International Airport",
+   "municipality": "Haiphong (Hai An)",
+   "countryCode": "VN",
+   "size": "large",
+   "coordinates": {
+    "lat": 20.8174,
+    "lng": 106.7243
+   }
+  },
+  {
+   "iata": "HUI",
+   "name": "Phu Bai International Airport",
+   "municipality": "Huế",
+   "countryCode": "VN",
+   "size": "large",
+   "coordinates": {
+    "lat": 16.4006,
+    "lng": 107.7041
+   }
+  },
+  {
+   "iata": "PQC",
+   "name": "Phú Quốc International Airport",
+   "municipality": "Phu Quoc Island",
+   "countryCode": "VN",
+   "size": "large",
+   "coordinates": {
+    "lat": 10.1698,
+    "lng": 103.9935
+   }
+  },
+  {
+   "iata": "PXU",
+   "name": "Pleiku Airport",
+   "municipality": "Pleiku",
+   "countryCode": "VN",
+   "size": "medium",
+   "coordinates": {
+    "lat": 14.0045,
+    "lng": 108.017
+   }
+  },
+  {
+   "iata": "SGN",
+   "name": "Tan Son Nhat International Airport",
+   "municipality": "Ho Chi Minh City",
+   "countryCode": "VN",
+   "size": "large",
+   "coordinates": {
+    "lat": 10.8188,
+    "lng": 106.652
+   }
+  },
+  {
+   "iata": "TBB",
+   "name": "Dong Tac Airport",
+   "municipality": "Tuy Hoa",
+   "countryCode": "VN",
+   "size": "medium",
+   "coordinates": {
+    "lat": 13.0496,
+    "lng": 109.334
+   }
+  },
+  {
+   "iata": "THD",
+   "name": "Tho Xuan Airport",
+   "municipality": "Thanh Hóa",
+   "countryCode": "VN",
+   "size": "small",
+   "coordinates": {
+    "lat": 19.9017,
+    "lng": 105.4678
+   }
+  },
+  {
+   "iata": "UIH",
+   "name": "Phu Cat Airport",
+   "municipality": "Quy Nohn",
+   "countryCode": "VN",
+   "size": "medium",
+   "coordinates": {
+    "lat": 13.955,
+    "lng": 109.042
+   }
+  },
+  {
+   "iata": "VCA",
+   "name": "Can Tho International Airport",
+   "municipality": "Can Tho",
+   "countryCode": "VN",
+   "size": "large",
+   "coordinates": {
+    "lat": 10.0834,
+    "lng": 105.7094
+   }
+  },
+  {
+   "iata": "VCL",
+   "name": "Chu Lai Airport",
+   "municipality": "Tam Nghĩa",
+   "countryCode": "VN",
+   "size": "small",
+   "coordinates": {
+    "lat": 15.4033,
+    "lng": 108.706
+   }
+  },
+  {
+   "iata": "VCS",
+   "name": "Con Dao Airport",
+   "municipality": "Con Dao",
+   "countryCode": "VN",
+   "size": "medium",
+   "coordinates": {
+    "lat": 8.7318,
+    "lng": 106.633
+   }
+  },
+  {
+   "iata": "VDH",
+   "name": "Dong Hoi Airport",
+   "municipality": "Dong Hoi",
+   "countryCode": "VN",
+   "size": "medium",
+   "coordinates": {
+    "lat": 17.515,
+    "lng": 106.5906
+   }
+  },
+  {
+   "iata": "VDO",
+   "name": "Van Don International Airport",
+   "municipality": "Van Don",
+   "countryCode": "VN",
+   "size": "medium",
+   "coordinates": {
+    "lat": 21.1207,
+    "lng": 107.4154
+   }
+  },
+  {
+   "iata": "VII",
+   "name": "Vinh Airport",
+   "municipality": "Vinh",
+   "countryCode": "VN",
+   "size": "medium",
+   "coordinates": {
+    "lat": 18.7376,
+    "lng": 105.671
+   }
+  },
+  {
+   "iata": "VKG",
+   "name": "Rach Gia Airport",
+   "municipality": "Rach Gia",
+   "countryCode": "VN",
+   "size": "medium",
+   "coordinates": {
+    "lat": 9.958,
+    "lng": 105.1324
+   }
+  },
+  {
+   "iata": "PRN",
+   "name": "Priština Adem Jashari International Airport",
+   "municipality": "Prishtina",
+   "countryCode": "XK",
+   "size": "large",
+   "coordinates": {
+    "lat": 42.5728,
+    "lng": 21.0358
+   }
+  }
+ ]
+}

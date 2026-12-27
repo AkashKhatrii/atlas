@@ -77,6 +77,8 @@ export function visitHours(place: Place): number {
     if (min && min >= 24) return 4;
     return Math.min(Math.max(min ?? 4, 3), 6);
   }
+  // Split across the afternoon it starts and the morning it ends; the night is part of the experience.
+  if (place.overnightExperience && min) return Math.min(Math.max(Math.ceil(min / 2), 2), 4);
   if (min && min >= 5) return Math.min(min, 8);
   if (min) return Math.min(Math.max(min, 1), 8);
   if (isAlpine(place)) return 4;

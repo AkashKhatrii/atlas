@@ -6,6 +6,7 @@ import { CategoryIcon } from "@/components/map/category-icon";
 import { MODE_LABELS, ModeIcon } from "@/components/routing/mode-icon";
 import { CATEGORY_STYLES } from "@/config/categories";
 import type { PlaceSummary } from "@/features/destinations/summary";
+import { shownDayText } from "@/features/itineraries/day-copy";
 import { dayDate } from "@/features/itineraries/operations";
 import type { NightStay, Trip, TripLeg } from "@/features/itineraries/types";
 import type { LegState } from "@/features/routing/hooks";
@@ -51,57 +52,120 @@ export function ItineraryDocument({
         const date = dayDate(trip, dayIndex);
         const stay = stays[dayIndex];
         const stayPlace = stay ? places.get(stay.slug) : undefined;
-        const morning = legFor((l) => l.kind === "from-stay" && l.dayIndex === dayIndex);
+        const morning = legFor((l) => (l.kind === "from-stay" || l.kind === "from-arrival") && l.dayIndex === dayIndex);
         const evening = legFor((l) => l.kind === "to-stay" && l.dayIndex === dayIndex);
+        const departure = legFor((l) => l.kind === "to-departure" && l.dayIndex === dayIndex);
+        const firstBaseSlug = stay?.slug ?? day.stops[0]?.placeSlug;
+        const arrivalNote =
+          dayIndex === 0 && trip.arrivalSlug && firstBaseSlug && trip.arrivalSlug !== firstBaseSlug
+            ? `Arrive in ${places.get(trip.arrivalSlug)?.name ?? trip.arrivalSlug} · travel to ${places.get(firstBaseSlug)?.name ?? firstBaseSlug} (time depends on arrival)`
+            : null;
+        const where =
+          stayPlace?.name ??
+          places.get(day.stops[0]?.placeSlug ?? "")?.name ??
+          (departure ? `Departure · ${places.get(departure.leg.toSlug)?.name ?? "home"}` : undefined);
         return (
-          <section key={day.id} className={cn("break-inside-avoid", printable && "border-b border-line pb-5 last:border-0")}>
-            <h2 className="flex items-baseline gap-2">
-              <span className="font-display text-[24px] leading-none text-pine">Day {dayIndex + 1}</span>
-              {date && <span className="text-[13px] font-semibold text-muted">{fmtDay(date)}</span>}
-            </h2>
-            {day.note && <p className="mt-1.5 text-[13px] italic text-muted">{day.note}</p>}
+          <section
+            key={day.id}
+            className={cn(
+              "break-inside-avoid",
+              printable ? "overflow-hidden rounded-2xl border border-line bg-surface" : "",
+            )}
+          >
+            <header className={cn("flex items-start gap-4", printable && "border-b border-line bg-sage-50/60 px-5 py-4")}>
+              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-pine text-paper">
+                <span className="text-center leading-none">
+                  <span className="block text-[9.5px] font-bold uppercase tracking-[0.14em] opacity-70">Day</span>
+                  <span className="mt-0.5 block font-display text-[24px]">{dayIndex + 1}</span>
+                </span>
+              </span>
+              <span className="min-w-0 pt-0.5">
+                <span className="block font-display text-[21px] leading-tight text-ink">{where ?? `Day ${dayIndex + 1}`}</span>
+                <span className="mt-0.5 block text-[12.5px] font-semibold text-muted">
+                  {date ? fmtDay(date) : `Day ${dayIndex + 1}`}
+                  {day.stops.length > 0 && ` · ${day.stops.length} stop${day.stops.length > 1 ? "s" : ""}`}
+                </span>
+                {shownDayText(day.summary, day, places.values(), (slug) => places.get(slug)?.name) && (
+                  <span className="mt-1.5 block text-[13.5px] leading-relaxed text-ink/85">
+                    {shownDayText(day.summary, day, places.values(), (slug) => places.get(slug)?.name)}
+                  </span>
+                )}
+                {day.note && <span className="mt-1.5 block text-[13px] italic leading-relaxed text-ink/75">{day.note}</span>}
+              </span>
+            </header>
 
-            {day.stops.length === 0 && <p className="mt-2 text-[13px] text-muted">No stops planned.</p>}
-            <ol className="mt-3 grid gap-1">
-              {morning && <LegLine state={morning} unit={unit} label={`From ${places.get(morning.leg.fromSlug)?.name ?? "your stay"}`} />}
-              {day.stops.map((stop, i) => {
-                const place = places.get(stop.placeSlug);
-                const arriving = i > 0 ? legFor((l) => l.kind === "stop" && l.toStopId === stop.id) : undefined;
-                return (
-                  <li key={stop.id}>
-                    {arriving && <LegLine state={arriving} unit={unit} />}
-                    <div className="flex items-center gap-3 py-1">
-                      {!printable && (
-                        <span className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-sage-50">
-                          {place?.thumbUrl && <Image src={place.thumbUrl} alt="" fill unoptimized sizes="44px" className="object-cover" />}
+            <div className={cn(printable && "px-5 py-4")}>
+              {day.stops.length === 0 && !departure && !morning && <p className="text-[13px] text-muted">A free day — no stops planned.</p>}
+              {arrivalNote && !morning && <p className="mb-2 rounded-lg bg-sand-50 px-3 py-2 text-[12.5px] text-ink/80">{arrivalNote}</p>}
+              <ol className="relative grid gap-0.5">
+                <span className="absolute bottom-6 left-[27px] top-6 w-px border-l border-dashed border-line-strong" aria-hidden />
+                {morning && <LegLine state={morning} unit={unit} label={morning.leg.kind === "from-arrival" ? `From ${places.get(morning.leg.fromSlug)?.name ?? "your arrival"} (arrival)` : `From ${places.get(morning.leg.fromSlug)?.name ?? "your stay"}`} />}
+                {day.stops.map((stop, i) => {
+                  const place = places.get(stop.placeSlug);
+                  const arriving = i > 0 ? legFor((l) => l.kind === "stop" && l.toStopId === stop.id) : undefined;
+                  return (
+                    <li key={stop.id}>
+                      {arriving && <LegLine state={arriving} unit={unit} />}
+                      <div className="relative flex items-start gap-3.5 py-1.5">
+                        <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-sage-50 ring-2 ring-surface">
+                          {place?.thumbUrl ? (
+                            <Image src={place.thumbUrl} alt="" fill unoptimized sizes="56px" className="object-cover" />
+                          ) : (
+                            place && (
+                              <CategoryIcon
+                                category={place.category}
+                                className="absolute inset-0 m-auto size-5"
+                                style={{ color: CATEGORY_STYLES[place.category].color }}
+                              />
+                            )
+                          )}
                         </span>
-                      )}
-                      <span className="min-w-0">
-                        <span className="block text-[14.5px] font-semibold text-ink">{place?.name ?? stop.placeSlug}</span>
-                        {place && (
-                          <span className="flex items-center gap-1 text-[12px] text-muted">
-                            <CategoryIcon category={place.category} className="size-3" style={{ color: CATEGORY_STYLES[place.category].color }} />
-                            {place.settlementType
-                              ? place.settlementType[0].toUpperCase() + place.settlementType.slice(1)
-                              : CATEGORY_STYLES[place.category].label}
-                            {" · "}
-                            {place.region}
-                          </span>
-                        )}
-                      </span>
-                    </div>
-                  </li>
-                );
-              })}
-              {evening && <LegLine state={evening} unit={unit} label={`To ${places.get(evening.leg.toSlug)?.name ?? "your stay"}`} />}
-            </ol>
+                        <span className="min-w-0 pt-0.5">
+                          <span className="block text-[15px] font-bold leading-snug text-ink">{place?.name ?? stop.placeSlug}</span>
+                          {place && (
+                            <span className="mt-0.5 flex items-center gap-1 text-[12px] text-muted">
+                              <CategoryIcon category={place.category} className="size-3" style={{ color: CATEGORY_STYLES[place.category].color }} />
+                              {place.settlementType
+                                ? place.settlementType[0].toUpperCase() + place.settlementType.slice(1)
+                                : CATEGORY_STYLES[place.category].label}
+                              {" · "}
+                              {place.region}
+                            </span>
+                          )}
+                          {printable && (stop.aiNote || place?.summary) && (
+                            <span className="mt-1 line-clamp-2 block text-[12.5px] leading-relaxed text-ink/70">{stop.aiNote ?? place?.summary}</span>
+                          )}
+                          {stop.note && <span className="mt-1 block text-[12.5px] italic text-ink/70">{stop.note}</span>}
+                        </span>
+                      </div>
+                    </li>
+                  );
+                })}
+                {evening && <LegLine state={evening} unit={unit} label={`To ${places.get(evening.leg.toSlug)?.name ?? "your stay"}`} />}
+                {departure && <LegLine state={departure} unit={unit} label={`To ${places.get(departure.leg.toSlug)?.name ?? "your departure"} (departure)`} />}
+              </ol>
+            </div>
+
+            {printable && (day.aiNote || day.diningNote) && (
+              <div className="mx-5 mb-4 space-y-1 rounded-xl bg-sand-50 px-4 py-3 text-[12.5px] leading-relaxed text-ink/80">
+                {shownDayText(day.aiNote, day, places.values(), (slug) => places.get(slug)?.name) && (
+                  <p>{shownDayText(day.aiNote, day, places.values(), (slug) => places.get(slug)?.name)}</p>
+                )}
+                {day.diningNote && (
+                  <p>
+                    <span className="font-semibold text-ink">Eat: </span>
+                    {day.diningNote}
+                  </p>
+                )}
+              </div>
+            )}
 
             {stay && (
-              <p className="mt-2 flex items-center gap-2 text-[13px] text-ink/80">
+              <footer className={cn("flex items-center gap-2 text-[13px] text-ink/80", printable ? "border-t border-line bg-paper-deep/50 px-5 py-3" : "mt-2")}>
                 <BedDouble className="size-4 text-forest" />
                 Night in <span className="font-semibold">{stayPlace?.name ?? stay.slug}</span>
                 {!stay.chosen && <span className="text-faint">(suggested)</span>}
-              </p>
+              </footer>
             )}
           </section>
         );
@@ -125,8 +189,10 @@ export function ItineraryDocument({
 function LegLine({ state, unit, label }: { state: LegState; unit: DistanceUnit; label?: string }) {
   const { route, isLoading, error, leg } = state;
   return (
-    <div className="flex items-center gap-2 py-0.5 pl-3 text-[12px] text-muted">
-      <ModeIcon mode={route?.mode ?? leg.mode} className="size-3.5 text-forest" />
+    <div className="relative flex flex-wrap items-center gap-x-2 gap-y-0.5 py-1 pl-[19px] text-[12px] text-muted">
+      <span className="z-10 grid size-[18px] shrink-0 place-items-center rounded-full bg-surface ring-1 ring-line-strong">
+        <ModeIcon mode={route?.mode ?? leg.mode} className="size-3 text-forest" />
+      </span>
       {label && <span className="font-semibold text-ink/70">{label}</span>}
       {isLoading && (
         <span className="flex items-center gap-1">

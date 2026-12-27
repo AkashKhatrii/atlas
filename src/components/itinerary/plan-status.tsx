@@ -32,7 +32,8 @@ export function PlanStatusBanner({ trip }: { trip: Trip }) {
   const validation = trip.validation;
   const rationale = meta?.rationale;
   const issues = validation?.issues.filter((i) => i.severity !== "low") ?? [];
-  const hasDetails = Boolean(issues.length || rationale || meta?.tradeOffs?.length || meta?.sources?.length);
+  const rating = meta?.rating;
+  const hasDetails = Boolean(issues.length || rationale || meta?.tradeOffs?.length || meta?.sources?.length || rating);
   const stale = validation && new Date(trip.updatedAt).getTime() - new Date(validation.checkedAt).getTime() > STALE_AFTER_MS;
   const status = validation ? STATUS[validation.status] : null;
 
@@ -54,6 +55,15 @@ export function PlanStatusBanner({ trip }: { trip: Trip }) {
             {issues.length > 0 && <span className="font-normal">· {issues.length} to review</span>}
           </span>
         )}
+        {rating && !rating.skipped && rating.score !== undefined && (
+          <span
+            className="inline-flex items-center rounded-full bg-forest/10 px-2 py-0.5 text-[11px] font-semibold text-forest"
+            title="Rating from the other planning model when the plan was generated"
+          >
+            Rating {rating.score}/100
+          </span>
+        )}
+        {rating?.skipped && <span className="text-[11px] text-muted">Second rating skipped</span>}
         {hasDetails && (
           <button type="button" onClick={() => setOpen((o) => !o)} className="ml-auto text-[11.5px] font-semibold text-forest hover:text-pine">
             {open ? "Hide details" : rationale ? "Rationale & checks" : "Details"}
@@ -64,6 +74,59 @@ export function PlanStatusBanner({ trip }: { trip: Trip }) {
       {stale && <p className="mt-1 text-[11px] text-faint">Checked when the plan was generated; your edits since then aren&apos;t reflected in this status.</p>}
       {open && (
         <div className="mt-2.5 flex flex-col gap-2.5 border-t border-line pt-2 text-[11.5px] text-muted">
+          {rating && (
+            <Section title="Trip rating">
+              {rating.skipped ? (
+                <p>
+                  The checklist decided this plan because the second model rating was skipped
+                  {rating.log?.find((entry) => entry.kept)?.reason ? `: ${rating.log.find((entry) => entry.kept)?.reason}` : "."}
+                </p>
+              ) : (
+                <p>
+                  {rating.score}/100
+                  {rating.engine ? ` · rated by ${rating.engine}` : ""}
+                  {rating.model ? ` (${rating.model})` : ""}
+                  {` · ${rating.attempts} attempt${rating.attempts === 1 ? "" : "s"}`}
+                </p>
+              )}
+              {rating.reason && <p className="mt-0.5">{rating.reason}</p>}
+              {rating.missing && rating.missing.length > 0 && (
+                <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                  {rating.missing.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
+              {rating.feedback && <p className="mt-1">Feedback: {rating.feedback}</p>}
+              {rating.skipped && <p className="mt-0.5">{rating.attempts} attempt{rating.attempts === 1 ? "" : "s"}</p>}
+            </Section>
+          )}
+          {rating?.log && rating.log.length > 0 && (
+            <Section title="Planning log">
+              <ol className="space-y-2">
+                {rating.log.map((entry) => (
+                  <li key={entry.attempt}>
+                    <p className="font-medium text-ink/80">
+                      Attempt {entry.attempt}
+                      {entry.kept ? " · kept" : ""}
+                      {` · checklist ${entry.checklistScore}/100`}
+                      {entry.ratingSkipped ? " · second rating skipped" : entry.ratingScore !== undefined ? ` · rating ${entry.ratingScore}/100` : ""}
+                      {entry.retry ? ` · retried the ${entry.retry}` : ""}
+                    </p>
+                    {entry.reason && <p className="mt-0.5">{entry.reason}</p>}
+                    {entry.missing.length > 0 && (
+                      <ul className="mt-0.5 list-disc space-y-0.5 pl-4">
+                        {entry.missing.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {entry.feedback && <p className="mt-0.5">Feedback: {entry.feedback}</p>}
+                  </li>
+                ))}
+              </ol>
+            </Section>
+          )}
           {issues.length > 0 && (
             <Section title="To review">
               <ul className="space-y-0.5">
