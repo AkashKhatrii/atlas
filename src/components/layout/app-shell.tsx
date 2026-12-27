@@ -132,7 +132,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Mobile tab bar */}
       <nav
         aria-label="Primary"
-        className="fixed inset-x-0 bottom-0 z-40 flex border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex border-t border-line-strong bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
       >
         <PathAware
           render={(pathname) =>
@@ -145,7 +145,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "flex h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[10.5px] font-semibold",
-                    active ? "text-pine" : "text-faint",
+                    active ? "text-pine" : "text-muted",
                   )}
                 >
                   <Icon className="size-5" strokeWidth={active ? 2.2 : 1.8} />
@@ -160,7 +160,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           onClick={() => setAssistantOpen(!assistantOpen)}
           className={cn(
             "flex h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[10.5px] font-semibold",
-            assistantOpen ? "text-pine" : "text-faint",
+            assistantOpen ? "text-pine" : "text-muted",
           )}
         >
           <Sparkles className="size-5" />
@@ -172,7 +172,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               href="/settings"
               className={cn(
                 "flex h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[10.5px] font-semibold",
-                pathname.startsWith("/settings") ? "text-pine" : "text-faint",
+                pathname.startsWith("/settings") ? "text-pine" : "text-muted",
               )}
             >
               <Settings className="size-5" />

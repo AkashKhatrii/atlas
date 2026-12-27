@@ -186,7 +186,7 @@ export const NIGHT_COLORS: Palette = {
   labelCity: "#e6e2d4",
   labelTown: "#b2b8a8",
   labelPeak: "#a8957a",
-  halo: "#0f1512",
+  halo: "#141311",
 };
 
 /** Classic and Terrain have a night variant; Illustrated and Cartoon are artworks and keep their own colours. */
