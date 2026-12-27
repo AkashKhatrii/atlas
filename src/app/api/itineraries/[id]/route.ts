@@ -13,7 +13,12 @@ export const GET = handler(async (request: Request, ctx: RouteContext<"/api/itin
   const id = await tripId(ctx);
   const { db } = await supabaseForRequest(request);
   const { data, error } = await db.rpc("get_itinerary", { p_id: id });
-  if (error) throw new ApiError(502, `Could not load trip: ${error.message}`);
+  if (error) {
+    const message = /schema cache|Could not find the function/i.test(error.message)
+      ? "Cloud trip storage is not set up yet. Apply the Supabase migrations and seed."
+      : `Could not load trip: ${error.message}`;
+    throw new ApiError(502, message);
+  }
   if (!data) throw new ApiError(404, "Trip not found");
   return json({ trip: cloudTripSchema.parse(data) });
 });

@@ -801,7 +801,7 @@ export function AtlasMap(props: AtlasMapProps) {
   return (
     <div
       className={cn(
-        "relative h-full w-full overflow-hidden",
+        "relative h-full w-full touch-none overflow-hidden",
         mode === "globe"
           ? "bg-[#070b16] [&_.maplibregl-marker]:hidden"
           : mode === "illustrated"

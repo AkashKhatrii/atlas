@@ -63,7 +63,7 @@ export function validateProposedItinerary(args: {
         local.push({ severity: "critical", code: "excluded", dayIndex: i, slug: place.slug, message: `Day ${i + 1}: ${place.name} is excluded by the traveller's instructions.` });
       }
       stops.push(place);
-      tripStops.push({ id: uid("stop"), placeSlug: place.slug, aiNote: [s.why, s.tip].filter(Boolean).join(" ") });
+      tripStops.push({ id: uid(), placeSlug: place.slug, aiNote: [s.why, s.tip].filter(Boolean).join(" ") });
     }
 
     const start = previousStay ?? (i === 0 ? profile.request.arrival : null) ?? base;
@@ -82,7 +82,7 @@ export function validateProposedItinerary(args: {
       visitHours: scheduled.visitHours,
       note: proposed?.summary ?? `Based in ${base.name}.`,
     });
-    tripDays.push({ id: uid("day"), summary: proposed?.summary, aiNote: proposed?.summary, diningNote: proposed?.diningNote, stay: stay?.slug, stops: tripStops });
+    tripDays.push({ id: uid(), summary: proposed?.summary, aiNote: proposed?.summary, diningNote: proposed?.diningNote, stay: stay?.slug, stops: tripStops });
     previousStay = stay ?? base;
   }
 

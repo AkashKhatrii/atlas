@@ -2,6 +2,7 @@
 
 import { getSupabaseBrowser } from "@/lib/supabase/client";
 import { tripSchema } from "@/lib/validation/trip";
+import { cloudSchemaMissing, withCloudIds } from "./cloud-ids";
 import type { Trip } from "./types";
 
 export interface TripRepository {
@@ -75,25 +76,50 @@ async function authedFetch(path: string, init: RequestInit = {}) {
   return res;
 }
 
+async function cloudOrDevice<T>(cloud: () => Promise<T>, device: () => Promise<T>) {
+  try {
+    return await cloud();
+  } catch (error) {
+    // A signed-in phone can still plan when the Supabase schema has not been applied yet.
+    if (cloudSchemaMissing(error)) return device();
+    throw error;
+  }
+}
+
 /** Signed-in mode: trips stored in Supabase, protected by Row Level Security. */
 export const cloudTripRepository: TripRepository = {
   kind: "cloud",
   async list() {
-    const res = await authedFetch("/api/itineraries");
-    return ((await res.json()) as { trips: Trip[] }).trips;
+    return cloudOrDevice(
+      async () => {
+        const res = await authedFetch("/api/itineraries");
+        return ((await res.json()) as { trips: Trip[] }).trips;
+      },
+      () => localTripRepository.list(),
+    );
   },
   async get(id) {
-    const res = await authedFetch(`/api/itineraries/${id}`).catch((e: Error) => {
-      if (/not found/i.test(e.message)) return null;
-      throw e;
-    });
-    return res ? ((await res.json()) as { trip: Trip }).trip : null;
+    return cloudOrDevice(async () => {
+      const res = await authedFetch(`/api/itineraries/${id}`).catch((e: Error) => {
+        if (/not found/i.test(e.message)) return null;
+        throw e;
+      });
+      return res ? ((await res.json()) as { trip: Trip }).trip : null;
+    }, () => localTripRepository.get(id));
   },
   async save(trip) {
-    const res = await authedFetch("/api/itineraries", { method: "POST", body: JSON.stringify({ trip }) });
-    return ((await res.json()) as { trip: Trip }).trip;
+    const ready = withCloudIds(trip);
+    return cloudOrDevice(async () => {
+      const res = await authedFetch("/api/itineraries", { method: "POST", body: JSON.stringify({ trip: ready }) });
+      return ((await res.json()) as { trip: Trip }).trip;
+    }, () => localTripRepository.save(ready));
   },
   async remove(id) {
-    await authedFetch(`/api/itineraries/${id}`, { method: "DELETE" });
+    return cloudOrDevice(
+      async () => {
+        await authedFetch(`/api/itineraries/${id}`, { method: "DELETE" });
+      },
+      () => localTripRepository.remove(id),
+    );
   },
 };

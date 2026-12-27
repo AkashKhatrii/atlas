@@ -36,7 +36,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const session = useAuth((s) => s.session);
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-paper">
+    <div className="fixed inset-0 flex h-dvh w-full overflow-hidden overscroll-none bg-paper">
       {/* Desktop navigation */}
       <nav
         aria-label="Primary"
