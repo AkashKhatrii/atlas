@@ -970,7 +970,7 @@ export function AtlasMap(props: AtlasMapProps) {
 function MapZoomControls({ map }: { map: React.RefObject<MlMap | null> }) {
   const btn = "grid size-9 place-items-center text-ink/75 transition-colors hover:bg-sage-50 hover:text-pine [&_svg]:size-4";
   return (
-    <div className="floating absolute bottom-9 right-3 z-10 flex flex-col overflow-hidden rounded-[11px] max-md:bottom-auto max-md:right-3 max-md:top-[124px]">
+    <div className="floating absolute bottom-9 right-3 z-10 flex flex-col overflow-hidden rounded-[11px] max-md:bottom-auto max-md:right-3 max-md:top-[158px]">
       <button type="button" aria-label="Zoom in" className={btn} onClick={() => map.current?.zoomIn()}>
         <Plus />
       </button>

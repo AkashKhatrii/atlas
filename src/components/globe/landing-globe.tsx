@@ -333,10 +333,11 @@ export default function LandingGlobe(props: {
   const phone = typeof window !== "undefined" && window.innerWidth < 768;
   const labelRoot = useRef<HTMLDivElement>(null);
   return (
-    <div className="absolute inset-0">
+    <div className="atlas-landing-globe absolute inset-0">
       <Starfield />
       <Canvas
         className="relative z-[1] h-full w-full"
+        style={{ touchAction: "pan-y" }}
         camera={{ position: [0, 0, phone ? 4.05 : 3.45], fov: 40 }}
         dpr={[1, phone ? 1.5 : 2]}
         frameloop={visible && props.active ? "always" : "never"}

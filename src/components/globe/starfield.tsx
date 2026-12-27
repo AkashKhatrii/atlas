@@ -74,5 +74,5 @@ export function Starfield() {
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden className="absolute inset-0 h-full w-full bg-[#070b16]" />;
+  return <canvas ref={ref} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full bg-[#070b16]" />;
 }

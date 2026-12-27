@@ -114,7 +114,8 @@
 @layer base {
   html,
   body {
-    height: 100%;
+    min-height: 100%;
+    min-height: 100dvh;
   }
   html {
     transition: background-color 0.3s ease;
@@ -205,6 +206,10 @@
 }
 .maplibregl-canvas:focus-visible {
   outline: none;
+}
+/* Let a vertical swipe scroll the landing page; the globe still turns sideways. */
+.atlas-landing-globe canvas {
+  touch-action: pan-y;
 }
 .dark .maplibregl-ctrl-attrib,
 .dark .maplibregl-ctrl-attrib.maplibregl-compact {
@@ -379,7 +384,7 @@ html[data-atlas-map="globe"] .atlas-map-boot .eyebrow {
   }
 }
 
-/* The app shell locks the body to the viewport; printed documents flow across pages instead. */
+/* App pages lock themselves to the viewport; printed documents flow across pages instead. */
 @media print {
   @page {
     margin: 14mm 12mm;

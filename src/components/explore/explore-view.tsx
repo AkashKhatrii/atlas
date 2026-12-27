@@ -215,7 +215,7 @@ export function ExploreView() {
         <div className={cn("pointer-events-auto max-w-full transition-[margin]", panelWidth && "md:mr-[436px]")}>
           <CategoryFilters selected={s.categories} onToggle={s.toggleCategory} onClear={s.clearCategories} counts={counts} />
         </div>
-        <div className="pointer-events-auto flex items-center gap-2 md:hidden">
+        <div className="pointer-events-auto flex w-fit max-w-full items-center gap-2 md:hidden">
           <MapModeSwitch className="w-fit" />
           <ContinentPicker />
         </div>
