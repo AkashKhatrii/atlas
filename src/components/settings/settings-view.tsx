@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Input, Label, Select } from "@/components/ui/input";
 import { Segmented } from "@/components/ui/segmented";
+import { DiagnosticsPanel } from "./diagnostics-panel";
 import { isSupabaseConfigured } from "@/config/env";
 import { useAssistantEngine } from "@/features/ai/hooks";
 import type { BudgetStyle } from "@/features/budget/compute";
@@ -34,6 +35,12 @@ export function SettingsView() {
           <AppearanceSection />
           <PreferencesSection />
           <DeviceDataSection />
+          <Section
+            title="Diagnostics"
+            description="Every request this device made to ATLAS, with how long it took and why it failed. Each has a Ref that matches the server logs."
+          >
+            <DiagnosticsPanel />
+          </Section>
           <AboutSection />
         </div>
       </div>

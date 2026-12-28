@@ -4,10 +4,14 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { usePreferenceSync } from "@/features/preferences/sync";
+import { installRequestLog } from "@/lib/diagnostics/request-log";
 import { getSupabaseBrowser, renewAuthCookies, supabaseSessionReady } from "@/lib/supabase/client";
 import { useAuth } from "@/stores/auth";
 import { useApplyTheme } from "@/stores/theme";
 import { Toaster } from "./toaster";
+
+// Before any child effect runs, so the first API calls are recorded too.
+if (typeof window !== "undefined") installRequestLog();
 
 function ThemeSync() {
   useApplyTheme();

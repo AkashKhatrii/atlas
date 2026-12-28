@@ -1,5 +1,6 @@
 import { unstable_rethrow } from "next/navigation";
 import { z, type ZodType } from "zod";
+import { logRequest, requestIdFor, withRequestId } from "./observe";
 
 export class ApiError extends Error {
   constructor(
@@ -15,15 +16,15 @@ export function json<T>(data: T, init?: ResponseInit) {
   return Response.json(data, init);
 }
 
-export function errorResponse(error: unknown) {
+export function errorResponse(error: unknown, requestId?: string) {
   if (error instanceof ApiError) {
-    return Response.json({ error: error.message, details: error.details }, { status: error.status });
+    return Response.json({ error: error.message, details: error.details, requestId }, { status: error.status });
   }
   if (error instanceof z.ZodError) {
-    return Response.json({ error: "Invalid request", details: z.flattenError(error) }, { status: 400 });
+    return Response.json({ error: "Invalid request", details: z.flattenError(error), requestId }, { status: 400 });
   }
-  console.error("[api] unexpected error", error);
-  return Response.json({ error: "Something went wrong. Please try again." }, { status: 500 });
+  console.error("[api] unexpected error", requestId ?? "", error);
+  return Response.json({ error: "Something went wrong. Please try again.", requestId }, { status: 500 });
 }
 
 export async function parseBody<T>(request: Request, schema: ZodType<T>): Promise<T> {
@@ -38,11 +39,31 @@ export async function parseBody<T>(request: Request, schema: ZodType<T>): Promis
 
 export function handler<A extends unknown[]>(fn: (...args: A) => Promise<Response>) {
   return async (...args: A) => {
+    const request = args[0] instanceof Request ? args[0] : undefined;
+    const requestId = requestIdFor(request);
+    const started = performance.now();
+    let response: Response;
+    let failure: string | undefined;
     try {
-      return await fn(...args);
+      response = await fn(...args);
     } catch (error) {
       unstable_rethrow(error);
-      return errorResponse(error);
+      failure =
+        error instanceof z.ZodError
+          ? error.issues.map((i) => `${i.path.join(".") || "body"}: ${i.message}`).join("; ")
+          : error instanceof Error
+            ? error.message
+            : String(error);
+      response = errorResponse(error, requestId);
     }
+    logRequest({
+      requestId,
+      method: request?.method ?? "GET",
+      path: request ? new URL(request.url).pathname : "",
+      status: response.status,
+      ms: performance.now() - started,
+      error: failure,
+    });
+    return withRequestId(response, requestId);
   };
 }

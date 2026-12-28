@@ -71,7 +71,8 @@ async function authedFetch(path: string, init: RequestInit = {}) {
   });
   if (!res.ok) {
     const body = (await res.json().catch(() => ({}))) as { error?: string };
-    throw new Error(body.error ?? `Request failed (${res.status})`);
+    const ref = res.headers.get("x-request-id");
+    throw new Error(`${body.error ?? `Request failed (${res.status})`}${ref ? ` (Ref ${ref})` : ""}`);
   }
   return res;
 }

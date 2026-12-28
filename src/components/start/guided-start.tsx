@@ -16,6 +16,7 @@ import { useCountries } from "@/features/destinations/hooks";
 import type { DraftResult, Pace } from "@/features/itineraries/draft";
 import { useCreateTrip } from "@/features/itineraries/hooks";
 import { TRAVEL_MODES, type PlanningMode, type TravelMode } from "@/features/itineraries/types";
+import { isNetworkError, networkFailureMessage, updateRequest, wentToBackgroundSince } from "@/lib/diagnostics/request-log";
 import { cn } from "@/lib/utils";
 import { usePreferences } from "@/stores/preferences";
 import { toast } from "@/stores/toast";
@@ -56,6 +57,8 @@ const PACE_OPTIONS: { value: Pace; label: string; hint: string }[] = [
   { value: "packed", label: "Packed", hint: "Longer days, still within practical travel time" },
 ];
 
+const withRef = (message: string, requestId: string | null) => (requestId ? `${message} (Ref ${requestId})` : message);
+
 async function requestDraft(body: unknown, signal?: AbortSignal): Promise<DraftResult> {
   const res = await fetch("/api/trips/draft", {
     method: "POST",
@@ -64,7 +67,7 @@ async function requestDraft(body: unknown, signal?: AbortSignal): Promise<DraftR
     signal,
   });
   const data = (await res.json().catch(() => ({}))) as DraftResult & { error?: string };
-  if (!res.ok) throw new Error(data.error ?? "Couldn't build a draft right now.");
+  if (!res.ok) throw new Error(withRef(data.error ?? "Couldn't build a draft right now.", res.headers.get("x-request-id")));
   return data;
 }
 
@@ -73,39 +76,57 @@ async function requestAiDraft(
   onProgress: (event: { stage: AiStageId; status: "running" | "done"; detail?: string; log?: string }) => void,
   signal: AbortSignal,
 ): Promise<DraftResult> {
+  const startedAt = Date.now();
   const res = await fetch("/api/trips/draft/ai", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
     signal,
   });
+  const requestId = res.headers.get("x-request-id");
   if (!res.ok) {
     const data = (await res.json().catch(() => ({}))) as { error?: string };
-    throw new Error(data.error ?? "AI planning couldn't start right now.");
+    throw new Error(withRef(data.error ?? "AI planning couldn't start right now.", requestId));
   }
   const reader = res.body?.getReader();
   if (!reader) throw new Error("AI planning stream was unavailable.");
   const decoder = new TextDecoder();
   let buffer = "";
   let result: DraftResult | null = null;
-  while (true) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    const lines = buffer.split("\n");
-    buffer = lines.pop() ?? "";
-    for (const line of lines) {
-      if (!line.trim()) continue;
-      const msg = JSON.parse(line) as
-        | { type: "progress"; event: { stage: AiStageId; status: "running" | "done"; detail?: string; log?: string } }
-        | { type: "complete"; result: DraftResult }
-        | { type: "error"; error: string };
-      if (msg.type === "progress") onProgress(msg.event);
-      else if (msg.type === "complete") result = msg.result;
-      else if (msg.type === "error") throw new Error(msg.error);
+  let stage: AiStageId | undefined;
+  const fail = (error: string, extra: { background?: boolean } = {}) => {
+    if (requestId) updateRequest(requestId, { ok: false, ms: Date.now() - startedAt, stage, error, ...extra });
+    return new Error(error);
+  };
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split("\n");
+      buffer = lines.pop() ?? "";
+      for (const line of lines) {
+        if (!line.trim()) continue;
+        const msg = JSON.parse(line) as
+          | { type: "meta" | "heartbeat" }
+          | { type: "progress"; event: { stage: AiStageId; status: "running" | "done"; detail?: string; log?: string } }
+          | { type: "complete"; result: DraftResult }
+          | { type: "error"; error: string };
+        if (msg.type === "progress") {
+          stage = msg.event.stage;
+          onProgress(msg.event);
+        } else if (msg.type === "complete") result = msg.result;
+        else if (msg.type === "error") throw fail(withRef(msg.error, requestId));
+      }
     }
+  } catch (error) {
+    if (signal.aborted || !isNetworkError(error)) throw error;
+    const background = wentToBackgroundSince(startedAt);
+    const during = stage ? `“${AI_STAGES.find((s) => s.id === stage)?.label}”` : undefined;
+    throw fail(networkFailureMessage({ ms: Date.now() - startedAt, requestId: requestId ?? "unknown", background, during }), { background });
   }
-  if (!result) throw new Error("AI planning ended without a completed itinerary.");
+  if (!result) throw fail(withRef("AI planning ended without a completed itinerary.", requestId));
+  if (requestId) updateRequest(requestId, { ms: Date.now() - startedAt, stage: "complete" });
   return result;
 }
 
