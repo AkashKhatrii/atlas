@@ -52,7 +52,13 @@ export function CountryPanel({
   const ordered = inCountry.filter((p) => chosenSet.has(p.slug)).map((p) => p.slug);
 
   return (
-    <SideSheet open={Boolean(country)} onClose={onClose} label={`${country?.name ?? "Country"} overview`} width={380}>
+    <SideSheet
+      open={Boolean(country)}
+      onClose={onClose}
+      label={`${country?.name ?? "Country"} overview`}
+      width={380}
+      scrollKey={country ? `country:${country.code}` : undefined}
+    >
       {country && (
         <div className="flex min-h-full flex-col">
           <div className="px-5 pt-6">
