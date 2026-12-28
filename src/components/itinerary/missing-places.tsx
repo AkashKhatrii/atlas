@@ -27,14 +27,16 @@ export function MissingPlaces({
   const signature = useMemo(() => tripSignature(trip), [trip]);
   const requestKey = `${trip.id}:${signature}`;
   const [reload, setReload] = useState(0);
-  const activeKey = `${requestKey}:${reload}`;
+  const [open, setOpen] = useState(false);
+  // AI-picked extras cost a provider call, so they wait until the section is first opened.
+  const [extras, setExtras] = useState(false);
+  const activeKey = `${requestKey}:${reload}:${extras ? "extras" : "headlines"}`;
   const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [places, setPlaces] = useState<MissingPlace[]>([]);
   const [selected, setSelected] = useState<string[]>([]);
   const [adding, setAdding] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<string | null>(null);
-  const [open, setOpen] = useState(false);
   const checking = loadedKey !== activeKey;
 
   if (loadedKey !== null && loadedKey !== activeKey && selected.length) {
@@ -43,26 +45,33 @@ export function MissingPlaces({
 
   useEffect(() => {
     const controller = new AbortController();
-    void fetch("/api/trips/missing-places", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ action: "list", trip }),
-      signal: controller.signal,
-    })
-      .then(async (response) => {
-        const payload = (await response.json()) as { places?: MissingPlace[]; error?: string };
-        if (!response.ok) throw new Error(payload.error || "The check could not be completed.");
-        setPlaces(payload.places ?? []);
-        setError(null);
-        setLoadedKey(activeKey);
+    // While editing, wait for a pause so each drag or tweak doesn't spend an AI call.
+    const delay = extras && loadedKey?.endsWith(":extras") ? 1500 : 0;
+    const timer = setTimeout(() => {
+      void fetch("/api/trips/missing-places", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: "list", trip, extras }),
+        signal: controller.signal,
       })
-      .catch((cause: unknown) => {
-        if (controller.signal.aborted) return;
-        setPlaces([]);
-        setError(cause instanceof Error ? cause.message : "The check could not be completed.");
-        setLoadedKey(activeKey);
-      });
-    return () => controller.abort();
+        .then(async (response) => {
+          const payload = (await response.json()) as { places?: MissingPlace[]; error?: string };
+          if (!response.ok) throw new Error(payload.error || "The check could not be completed.");
+          setPlaces(payload.places ?? []);
+          setError(null);
+          setLoadedKey(activeKey);
+        })
+        .catch((cause: unknown) => {
+          if (controller.signal.aborted) return;
+          setPlaces([]);
+          setError(cause instanceof Error ? cause.message : "The check could not be completed.");
+          setLoadedKey(activeKey);
+        });
+    }, delay);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
     // Refresh from the stops present when the trip page opens or the itinerary changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeKey]);
@@ -112,7 +121,10 @@ export function MissingPlaces({
       <button
         type="button"
         aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => {
+          setOpen(!open);
+          setExtras(true);
+        }}
         className="flex min-h-11 w-full items-center gap-2 rounded-[10px] py-1 text-left"
       >
         <MapPinned className="size-4 shrink-0 text-forest" aria-hidden />

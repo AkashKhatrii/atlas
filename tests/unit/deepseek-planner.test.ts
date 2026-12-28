@@ -183,20 +183,27 @@ describe("unreadable model replies", () => {
     expect(res.data).toEqual({ ok: true });
   });
 
-  it("tries a third time when the first two replies are not JSON", async () => {
+  it("stops after two billed calls when neither reply is JSON", async () => {
     useDeepseek();
     const replies = ["", "not json", '{"ok":true}'];
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => {
-        const content = replies.shift() ?? "";
-        return new Response(JSON.stringify({ choices: [{ message: { content } }], usage: { prompt_tokens: 1, completion_tokens: 1 } }), {
-          headers: { "Content-Type": "application/json" },
-        });
-      }),
-    );
+    const fetchMock = vi.fn(async () => {
+      const content = replies.shift() ?? "";
+      return new Response(JSON.stringify({ choices: [{ message: { content } }], usage: { prompt_tokens: 1, completion_tokens: 1 } }), {
+        headers: { "Content-Type": "application/json" },
+      });
+    });
+    vi.stubGlobal("fetch", fetchMock);
 
-    const res = await completeJson({ system: "s", user: "u" }, (raw) => raw);
-    expect(res.data).toEqual({ ok: true });
+    await expect(completeJson({ system: "s", user: "u" }, (raw) => raw)).rejects.toMatchObject({ code: "parse" });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not retry when the provider is out of credit", async () => {
+    useDeepseek();
+    const fetchMock = vi.fn(async () => new Response("{}", { status: 402 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(completeJson({ system: "s", user: "u" }, (raw) => raw)).rejects.toMatchObject({ code: "unavailable" });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });

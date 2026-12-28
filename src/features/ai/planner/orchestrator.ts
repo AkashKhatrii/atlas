@@ -6,7 +6,7 @@ import { createTravelLookup } from "@/features/planning/travel";
 import type { InterpretedRequest, TravelEstimate } from "@/features/planning/types";
 import type { Place } from "@/types/domain";
 import { addUsage, AiPlannerError, resolveLiveEngine, type LlmUsage } from "../llm";
-import { isPlanningProvider, resolvePlanningModel } from "../planning-models";
+import { isPlanningProvider, lightPlanningModel, resolvePlanningModel } from "../planning-models";
 import { buildDayPlans } from "./days";
 import { prefetchLiveTravel } from "./live-travel";
 import { buildTripProfile } from "./profile";
@@ -27,6 +27,11 @@ const ROUTE_MATRIX_BASES = 6;
 const MAX_LIVE_STOP_LOOKUPS = 16;
 /** A route is sent back once only when it is clearly over its travel budget; slightly over is a trade-off. */
 const ROUTE_REVISION_OVER_BUDGET = 1.3;
+/**
+ * No new revision, refinement or attempt starts after this. The request is cut at about 285 s,
+ * so later calls would be billed and then thrown away; the best attempt so far is kept instead.
+ */
+const PLAN_TIME_BUDGET_MS = 170_000;
 
 /**
  * Coordinates the AI-Powered Trip Planning workflow. The AI proposes; ATLAS's deterministic services
@@ -47,6 +52,7 @@ export async function runAiTripPlanner(args: {
   countryNames: Record<string, string>;
   onProgress?: (event: AiProgressEvent) => void;
   signal?: AbortSignal;
+  budgetMs?: number;
 }): Promise<AiPlanResult> {
   const { input, places, countryNames, onProgress, signal } = args;
   const active = resolveLiveEngine(input.aiEngine);
@@ -62,6 +68,10 @@ export async function runAiTripPlanner(args: {
   const plannerEngine = active.engine;
   const plannerModel = isPlanningProvider(plannerEngine) ? resolvePlanningModel(plannerEngine, input.aiModel) : input.aiModel ? null : active.model;
   if (!plannerModel) throw new AiPlannerError("provider", "That AI model is not available for the selected provider.");
+  // Reading instructions and writing the summary don't need the planning model's reasoning.
+  const lightModel = isPlanningProvider(plannerEngine) ? lightPlanningModel(plannerEngine) : plannerModel;
+  const startedAt = Date.now();
+  const outOfTime = () => Date.now() - startedAt > (args.budgetMs ?? PLAN_TIME_BUDGET_MS);
 
   const emit = (stage: AiStage, status: "running" | "done", detail?: string, log?: string) => {
     onProgress?.({ stage, status, label: AI_STAGE_LABELS[stage], detail, log });
@@ -74,7 +84,7 @@ export async function runAiTripPlanner(args: {
   const bySlug = new Map(places.map((p) => [p.slug, p]));
 
   emit("intent", "running");
-  const { profile, usage: u1 } = await buildTripProfile(input, places, signal, plannerEngine, plannerModel);
+  const { profile, usage: u1 } = await buildTripProfile(input, places, signal, plannerEngine, lightModel);
   usage = addUsage(usage, u1);
   emit("intent", "done", profile.summary);
 
@@ -119,7 +129,7 @@ export async function runAiTripPlanner(args: {
   let routeQuality = await assess(route);
   const stranded = (q: RouteAssessment) => q.issues.filter((i) => i.code === "stranded-excursion").length;
   const needsRevision = (q: RouteAssessment) => q.betterOrder !== null || q.totalMin > q.budgetMin * ROUTE_REVISION_OVER_BUDGET || stranded(q) > 0;
-  if (routeQuality && needsRevision(routeQuality)) {
+  if (routeQuality && needsRevision(routeQuality) && !outOfTime()) {
     emit("route", "running", "Shortening the route");
     const retry = await designRoute(profile, dossier, signal, plannerEngine, {
       journeyTimes,
@@ -191,7 +201,7 @@ export async function runAiTripPlanner(args: {
 
     for (let pass = 0; pass < MAX_REFINEMENT_PASSES; pass++) {
       const blocking = checked.validated.issues.filter((i) => i.severity === "critical" || i.severity === "high");
-      if (blocking.length === 0) break;
+      if (blocking.length === 0 || outOfTime()) break;
       emit("validate", "running", `Refining ${blocking.length} issue${blocking.length === 1 ? "" : "s"} (pass ${pass + 1})`);
       const revised = await buildDayPlans(profile, dossier, currentRoute, { previous: checked.repaired.days, issues: blocking }, signal, currentSkeleton, plannerEngine, plannerModel, dayTalk);
       dayTalk = [...dayTalk, { role: "user", content: revised.sentUser }, { role: "assistant", content: revised.reply }];
@@ -228,6 +238,10 @@ export async function runAiTripPlanner(args: {
   const log: AttemptLogEntry[] = [];
 
   while (attempts < MAX_PLAN_ATTEMPTS) {
+    if (bestPlan && outOfTime()) {
+      emit("rate", "done", `Keeping attempt ${bestPlan.attempt}: out of planning time`);
+      break;
+    }
     attempts += 1;
     try {
       if (attempts > 1 && latest) {
@@ -300,7 +314,7 @@ export async function runAiTripPlanner(args: {
       issues: validated.issues,
       signal,
       engine: plannerEngine,
-      model: plannerModel,
+      model: lightModel,
     });
     usage = addUsage(usage, reviewed.usage);
     review = reviewed;

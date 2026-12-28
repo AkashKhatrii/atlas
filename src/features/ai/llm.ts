@@ -1,6 +1,8 @@
 import "server-only";
 import { serverEnv } from "@/config/server-env";
+import { logLlmCall } from "@/lib/api/observe";
 import { assistantEngine } from "./engine";
+import { estimateCostUsd } from "./pricing";
 import { bestPlanningModel, planningModelsFor, type PlanningModel } from "./planning-models";
 
 export type LiveAiEngine = "anthropic" | "openai" | "deepseek";
@@ -20,17 +22,7 @@ export class AiPlannerError extends Error {
   }
 }
 
-/** Rough reference per-1M-token USD rates for usage tracking (approximate, not billing). */
-const RATES_PER_M: Record<LiveAiEngine, { input: number; output: number }> = {
-  anthropic: { input: 3, output: 15 },
-  openai: { input: 0.25, output: 2 },
-  deepseek: { input: 0.27, output: 1.1 },
-};
-
-export function estimateCostUsd(engine: LiveAiEngine, inputTokens: number, outputTokens: number): number {
-  const r = RATES_PER_M[engine];
-  return Number((((inputTokens * r.input + outputTokens * r.output) / 1_000_000)).toFixed(5));
-}
+export { estimateCostUsd };
 
 function modelFor(engine: LiveAiEngine): string {
   return engine === "anthropic" ? serverEnv.anthropicModel : engine === "openai" ? serverEnv.openaiModel : serverEnv.deepseekModel;
@@ -141,7 +133,42 @@ export interface JsonCompletionResult<T> {
   usage: LlmUsage;
 }
 
+/** Billing and key failures won't fix themselves on retry, so they are reported as "unavailable". */
+export function providerHttpError(provider: string, status: number) {
+  if (status === 402) {
+    return new AiPlannerError("unavailable", `${provider} says the account is out of credit (HTTP 402). Top up the balance, choose another provider, or use Standard Planning.`);
+  }
+  if (status === 401 || status === 403) {
+    return new AiPlannerError("unavailable", `${provider} rejected the API key (HTTP ${status}). Check the key set on the server.`);
+  }
+  return new AiPlannerError("provider", `${provider} returned HTTP ${status}.`);
+}
+
 async function callProvider(
+  engine: LiveAiEngine,
+  model: string,
+  req: JsonCompletionRequest,
+): Promise<{ text: string; inputTokens: number; outputTokens: number }> {
+  const t0 = performance.now();
+  try {
+    const out = await requestProvider(engine, model, req);
+    logLlmCall({
+      engine,
+      model,
+      ms: performance.now() - t0,
+      ok: true,
+      inputTokens: out.inputTokens,
+      outputTokens: out.outputTokens,
+      costUsd: estimateCostUsd(engine, out.inputTokens, out.outputTokens),
+    });
+    return out;
+  } catch (error) {
+    logLlmCall({ engine, model, ms: performance.now() - t0, ok: false, error: (error as Error).message });
+    throw error;
+  }
+}
+
+async function requestProvider(
   engine: LiveAiEngine,
   model: string,
   req: JsonCompletionRequest,
@@ -170,7 +197,7 @@ async function callProvider(
         }),
         signal,
       });
-      if (!res.ok) throw new AiPlannerError("provider", `Anthropic returned HTTP ${res.status}.`);
+      if (!res.ok) throw providerHttpError("Anthropic", res.status);
       const json = (await res.json()) as {
         content?: { type: string; text?: string }[];
         usage?: {
@@ -203,7 +230,7 @@ async function callProvider(
       }),
       signal,
     });
-    if (!res.ok) throw new AiPlannerError("provider", `${engine === "deepseek" ? "DeepSeek" : "OpenAI"} returned HTTP ${res.status}.`);
+    if (!res.ok) throw providerHttpError(engine === "deepseek" ? "DeepSeek" : "OpenAI", res.status);
     const json = (await res.json()) as {
       choices?: { message?: { content?: string } }[];
       usage?: { prompt_tokens?: number; completion_tokens?: number };
@@ -219,6 +246,9 @@ async function callProvider(
     throw new AiPlannerError("provider", `Could not reach the AI provider: ${(error as Error).message}`);
   }
 }
+
+/** One retry for a blank, unreadable or failed reply. Each attempt is a billed provider call. */
+const MAX_CALL_ATTEMPTS = 2;
 
 /**
  * Runs a structured JSON completion against the configured AI provider, retrying a blank or unreadable reply.
@@ -238,7 +268,7 @@ export async function completeJson<T>(
     throw new AiPlannerError("unavailable", `The selected AI provider is not configured. ${envHint}`);
   }
   let lastError: unknown;
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < MAX_CALL_ATTEMPTS; attempt++) {
     try {
       const model = req.model ?? active.model;
       const { text, inputTokens, outputTokens } = await callProvider(active.engine, model, req);
@@ -257,8 +287,9 @@ export async function completeJson<T>(
       };
     } catch (error) {
       lastError = error;
-      if (error instanceof AiPlannerError && (error.code === "aborted" || error.code === "unavailable")) throw error;
-      if (attempt < 2) await new Promise((r) => setTimeout(r, 600));
+      // A timed-out call already used its whole time slot; a second one rarely fits in the request.
+      if (error instanceof AiPlannerError && (error.code === "aborted" || error.code === "unavailable" || error.code === "timeout")) throw error;
+      if (attempt < MAX_CALL_ATTEMPTS - 1) await new Promise((r) => setTimeout(r, 600));
     }
   }
   throw lastError instanceof AiPlannerError

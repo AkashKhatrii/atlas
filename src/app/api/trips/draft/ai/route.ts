@@ -3,7 +3,7 @@ import { isPlanningProvider, resolvePlanningModel } from "@/features/ai/planning
 import { runAiTripPlanner } from "@/features/ai/planner/orchestrator";
 import { listCountries, listPlaces } from "@/features/destinations/catalog";
 import { ApiError, parseBody } from "@/lib/api/http";
-import { logRequest, requestIdFor, withRequestId } from "@/lib/api/observe";
+import { logRequest, requestIdFor, runWithRequest, withRequestId } from "@/lib/api/observe";
 import { draftRequestSchema } from "@/lib/validation/api";
 
 /** Returns which AI providers (DeepSeek, Claude) are configured on this server (never exposes keys). */
@@ -26,6 +26,10 @@ const HEARTBEAT_MS = 15_000;
  */
 export async function POST(request: Request) {
   const requestId = requestIdFor(request);
+  return runWithRequest(requestId, () => planTrip(request, requestId));
+}
+
+async function planTrip(request: Request, requestId: string) {
   const started = performance.now();
   const path = new URL(request.url).pathname;
   const reject = (status: number, error: string) => {

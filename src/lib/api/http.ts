@@ -1,6 +1,6 @@
 import { unstable_rethrow } from "next/navigation";
 import { z, type ZodType } from "zod";
-import { logRequest, requestIdFor, withRequestId } from "./observe";
+import { logRequest, requestIdFor, runWithRequest, withRequestId } from "./observe";
 
 export class ApiError extends Error {
   constructor(
@@ -41,29 +41,38 @@ export function handler<A extends unknown[]>(fn: (...args: A) => Promise<Respons
   return async (...args: A) => {
     const request = args[0] instanceof Request ? args[0] : undefined;
     const requestId = requestIdFor(request);
-    const started = performance.now();
-    let response: Response;
-    let failure: string | undefined;
-    try {
-      response = await fn(...args);
-    } catch (error) {
-      unstable_rethrow(error);
-      failure =
-        error instanceof z.ZodError
-          ? error.issues.map((i) => `${i.path.join(".") || "body"}: ${i.message}`).join("; ")
-          : error instanceof Error
-            ? error.message
-            : String(error);
-      response = errorResponse(error, requestId);
-    }
-    logRequest({
-      requestId,
-      method: request?.method ?? "GET",
-      path: request ? new URL(request.url).pathname : "",
-      status: response.status,
-      ms: performance.now() - started,
-      error: failure,
-    });
-    return withRequestId(response, requestId);
+    return runWithRequest(requestId, () => observed(fn, args, request, requestId));
   };
+}
+
+async function observed<A extends unknown[]>(
+  fn: (...args: A) => Promise<Response>,
+  args: A,
+  request: Request | undefined,
+  requestId: string,
+) {
+  const started = performance.now();
+  let response: Response;
+  let failure: string | undefined;
+  try {
+    response = await fn(...args);
+  } catch (error) {
+    unstable_rethrow(error);
+    failure =
+      error instanceof z.ZodError
+        ? error.issues.map((i) => `${i.path.join(".") || "body"}: ${i.message}`).join("; ")
+        : error instanceof Error
+          ? error.message
+          : String(error);
+    response = errorResponse(error, requestId);
+  }
+  logRequest({
+    requestId,
+    method: request?.method ?? "GET",
+    path: request ? new URL(request.url).pathname : "",
+    status: response.status,
+    ms: performance.now() - started,
+    error: failure,
+  });
+  return withRequestId(response, requestId);
 }

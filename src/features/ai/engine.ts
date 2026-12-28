@@ -7,6 +7,8 @@ import { normalize } from "@/lib/utils";
 import { CATEGORY_STYLES } from "@/config/categories";
 import type { Category } from "@/types/domain";
 import { parseInstructions } from "@/features/itineraries/timeline";
+import { logLlmCall } from "@/lib/api/observe";
+import { estimateCostUsd, type PricedEngine } from "./pricing";
 import { runTool, toolJsonSchemas, type ToolContext, type ToolOutcome } from "./tools";
 import type { AssistantProposal, AssistantReply, ChatMessage, ToolTrace } from "./types";
 
@@ -75,19 +77,49 @@ async function execute(name: string, input: unknown, ctx: ToolContext, state: Lo
   return outcome;
 }
 
-async function postJson<T>(url: string, headers: Record<string, string>, body: unknown): Promise<T> {
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...headers },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(60_000),
-  });
+async function postJson<T>(url: string, headers: Record<string, string>, body: { model: string } & Record<string, unknown>): Promise<T> {
+  const engine: PricedEngine = url.includes("anthropic.com") ? "anthropic" : url.includes("openai.com") ? "openai" : "deepseek";
+  const t0 = performance.now();
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...headers },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(60_000),
+    });
+  } catch (error) {
+    logLlmCall({ engine, model: body.model, ms: performance.now() - t0, ok: false, error: (error as Error).message });
+    throw error;
+  }
   if (!res.ok) {
     const text = await res.text().catch(() => "");
     console.error(`[ai] ${url} responded ${res.status}: ${text.slice(0, 500)}`);
-    throw new Error(res.status === 401 ? "The AI provider rejected the API key." : `The AI provider returned an error (${res.status}).`);
+    logLlmCall({ engine, model: body.model, ms: performance.now() - t0, ok: false, status: res.status });
+    throw new Error(
+      res.status === 402
+        ? "The AI provider account is out of credit (HTTP 402). Top up the balance to use the assistant."
+        : res.status === 401
+          ? "The AI provider rejected the API key."
+          : `The AI provider returned an error (${res.status}).`,
+    );
   }
-  return (await res.json()) as T;
+  const json = (await res.json()) as T & {
+    usage?: { input_tokens?: number; output_tokens?: number; prompt_tokens?: number; completion_tokens?: number };
+  };
+  const inputTokens = json.usage?.input_tokens ?? json.usage?.prompt_tokens ?? 0;
+  const outputTokens = json.usage?.output_tokens ?? json.usage?.completion_tokens ?? 0;
+  logLlmCall({
+    engine,
+    model: body.model,
+    ms: performance.now() - t0,
+    ok: true,
+    status: res.status,
+    inputTokens,
+    outputTokens,
+    costUsd: estimateCostUsd(engine, inputTokens, outputTokens),
+  });
+  return json;
 }
 
 // ── Anthropic Messages API ─────────────────────────────────────────────────

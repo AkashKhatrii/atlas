@@ -6,7 +6,7 @@ import { rateLimit } from "@/lib/api/rate-limit";
 import { tripSchema } from "@/lib/validation/trip";
 
 const bodySchema = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("list"), trip: tripSchema }),
+  z.object({ action: z.literal("list"), trip: tripSchema, extras: z.boolean().default(true) }),
   z.object({
     action: z.literal("fit"),
     trip: tripSchema,
@@ -19,8 +19,8 @@ export const POST = handler(async (request: Request) => {
   if (limited) throw new ApiError(429, `Too many missing-place requests. Try again in ${limited} s.`);
   const body = await parseBody(request, bodySchema);
   try {
-    if (body.action === "list") return json(await listMissingPlaces(body.trip));
-    return json(await fitMissingPlaces(body.trip, body.slugs));
+    if (body.action === "list") return json(await listMissingPlaces(body.trip, { extras: body.extras, signal: request.signal }));
+    return json(await fitMissingPlaces(body.trip, body.slugs, { signal: request.signal }));
   } catch (error) {
     if (error instanceof AiPlannerError && error.code === "unavailable") throw new ApiError(503, error.message);
     throw new ApiError(502, error instanceof Error ? error.message : "The missing-place check could not be completed.");

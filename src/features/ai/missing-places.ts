@@ -55,12 +55,15 @@ function extrasTarget(): { engine: LiveAiEngine; model: string } | null {
   return live ? { engine: live.engine, model: live.model } : null;
 }
 
-export async function listMissingPlaces(trip: Trip, places: Place[] = listPlaces()): Promise<{
+export async function listMissingPlaces(
+  trip: Trip,
+  { extras = true, signal, places = listPlaces() }: { extras?: boolean; signal?: AbortSignal; places?: Place[] } = {},
+): Promise<{
   places: MissingPlace[];
   extras: boolean;
 }> {
   const headlines = headlineMissingPlaces(trip, places);
-  const target = extrasTarget();
+  const target = extras ? extrasTarget() : null;
   if (!target) return { places: headlines, extras: false };
   const candidates = extraCandidates(trip, places, headlines);
   if (!candidates.length) return { places: headlines, extras: true };
@@ -81,6 +84,7 @@ export async function listMissingPlaces(trip: Trip, places: Place[] = listPlaces
         maxTokens: 1200,
         timeoutMs: 20_000,
         effort: "low",
+        signal,
       },
       (raw) => extrasSchema.parse(raw),
     );
@@ -92,7 +96,11 @@ export async function listMissingPlaces(trip: Trip, places: Place[] = listPlaces
   }
 }
 
-export async function fitMissingPlaces(trip: Trip, slugs: string[], places: Place[] = listPlaces()): Promise<MissingFitResult> {
+export async function fitMissingPlaces(
+  trip: Trip,
+  slugs: string[],
+  { signal, places = listPlaces() }: { signal?: AbortSignal; places?: Place[] } = {},
+): Promise<MissingFitResult> {
   const target = planningTarget(trip);
   if (!target) throw new AiPlannerError("unavailable", "Adding places needs a configured AI provider.");
   const bySlug = new Map(places.map((place) => [place.slug, place]));
@@ -126,6 +134,7 @@ export async function fitMissingPlaces(trip: Trip, slugs: string[], places: Plac
       maxTokens: 1600,
       timeoutMs: 60_000,
       effort: "medium",
+      signal,
     },
     (raw) => placementsSchema.parse(raw),
   );
