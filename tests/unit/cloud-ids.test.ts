@@ -20,6 +20,14 @@ describe("withCloudIds", () => {
     expect(cloudTripSchema.safeParse(ready).success).toBe(true);
   });
 
+  it("reads back an undated trip, which the database returns without a startDate key", () => {
+    const trip = withCloudIds(createTrip({ name: "Vietnam", dayCount: 2 }));
+    const { startDate: _dropped, ...fromDatabase } = trip;
+    const parsed = cloudTripSchema.safeParse(fromDatabase);
+    expect(parsed.success).toBe(true);
+    expect(parsed.data?.startDate).toBeNull();
+  });
+
   it("keeps ids that are already UUIDs", () => {
     const trip = createTrip({ name: "Alps", dayCount: 1 });
     expect(withCloudIds(trip).id).toBe(trip.id);

@@ -88,7 +88,8 @@ export const expenseSchema = z.object({
 export const tripSchema = z.object({
   id,
   name: z.string().min(1).max(120),
-  startDate: isoDate.nullable(),
+  // The database strips nulls when it returns a trip, so an undated trip comes back without the key.
+  startDate: isoDate.nullable().default(null),
   travelers: z.number().int().min(1).max(50),
   rooms: z.number().int().min(1).max(50).optional(),
   budget: z
