@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { usePreferenceSync } from "@/features/preferences/sync";
-import { getSupabaseBrowser } from "@/lib/supabase/client";
+import { getSupabaseBrowser, renewAuthCookies, supabaseSessionReady } from "@/lib/supabase/client";
 import { useAuth } from "@/stores/auth";
 import { useApplyTheme } from "@/stores/theme";
 import { Toaster } from "./toaster";
@@ -22,9 +22,22 @@ function AuthListener() {
       setSession(null);
       return;
     }
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => setSession(session));
-    return () => data.subscription.unsubscribe();
+    let cancelled = false;
+    let unsubscribe = () => {};
+    supabaseSessionReady().then(() => {
+      if (cancelled) return;
+      const { data } = supabase.auth.onAuthStateChange((event, session) => {
+        setSession(session);
+        if (session && (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "TOKEN_REFRESHED")) {
+          renewAuthCookies();
+        }
+      });
+      unsubscribe = () => data.subscription.unsubscribe();
+    });
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
   }, [setSession]);
   usePreferenceSync();
   return null;

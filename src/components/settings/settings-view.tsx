@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { CloudUpload, Download, LoaderCircle, LogOut, Mail, Monitor, Moon, Sun, Trash } from "lucide-react";
+import { CloudUpload, Download, LoaderCircle, LogIn, LogOut, Mail, Monitor, Moon, Sun, Trash } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { MODE_LABELS } from "@/components/routing/mode-icon";
 import { Button } from "@/components/ui/button";
@@ -90,10 +90,22 @@ function AccountSection() {
   return session ? <SignedIn email={session.user.email ?? "your account"} /> : <SignInForm />;
 }
 
+function linkErrorFromUrl() {
+  if (typeof window === "undefined") return null;
+  const params = new URLSearchParams(window.location.search + window.location.hash.replace(/^#/, "&"));
+  const description = params.get("error_description");
+  if (description) return `${description}. Request a new code below.`;
+  if (params.has("code")) {
+    return "That sign-in link opened in a different browser from the one that asked for it. Request a new link here, then open it in this browser.";
+  }
+  return null;
+}
+
 function SignInForm() {
   const [email, setEmail] = useState("");
-  const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
-  const [error, setError] = useState<string | null>(null);
+  const [code, setCode] = useState("");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "verifying">("idle");
+  const [error, setError] = useState<string | null>(linkErrorFromUrl);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -111,15 +123,60 @@ function SignInForm() {
     } else setState("sent");
   };
 
+  const verify = async (e: FormEvent) => {
+    e.preventDefault();
+    const supabase = getSupabaseBrowser();
+    if (!supabase) return;
+    setError(null);
+    setState("verifying");
+    const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "email" });
+    if (error) {
+      setError(error.message);
+      setState("sent");
+    }
+  };
+
   return (
     <Section
       title="Account"
       description="Sign in to keep your trips in sync across devices. We'll email you a one-time sign-in link; no password needed."
     >
-      {state === "sent" ? (
-        <p role="status" className="rounded-xl bg-sage-50 p-3 text-[13px] text-pine">
-          Check <strong>{email}</strong> for a sign-in link. You can close this tab once you&apos;ve opened it.
-        </p>
+      {state === "sent" || state === "verifying" ? (
+        <form onSubmit={verify} className="flex flex-col gap-3" noValidate>
+          <p role="status" className="rounded-xl bg-sage-50 p-3 text-[13px] text-pine">
+            We emailed <strong>{email}</strong>. Open the link in this same browser, or type the code here if the email shows one.
+          </p>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <Label htmlFor="otp" className="sr-only">
+              Sign-in code
+            </Label>
+            <Input
+              id="otp"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              placeholder="Code from the email"
+              value={code}
+              onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 10))}
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? "email-error" : undefined}
+              className="tracking-[0.3em] sm:flex-1"
+            />
+            <Button type="submit" variant="primary" disabled={state === "verifying" || code.length < 6}>
+              {state === "verifying" ? <LoaderCircle className="animate-spin" /> : <LogIn />} Sign in
+            </Button>
+          </div>
+          <button
+            type="button"
+            className="self-start text-[12.5px] font-bold text-muted underline-offset-2 hover:underline"
+            onClick={() => {
+              setCode("");
+              setError(null);
+              setState("idle");
+            }}
+          >
+            Use a different email or resend
+          </button>
+        </form>
       ) : (
         <form onSubmit={submit} className="flex flex-col gap-2 sm:flex-row" noValidate>
           <Label htmlFor="email" className="sr-only">
@@ -138,7 +195,7 @@ function SignInForm() {
             className="sm:flex-1"
           />
           <Button type="submit" variant="primary" disabled={state === "sending" || !/^\S+@\S+\.\S+$/.test(email.trim())}>
-            {state === "sending" ? <LoaderCircle className="animate-spin" /> : <Mail />} Send sign-in link
+            {state === "sending" ? <LoaderCircle className="animate-spin" /> : <Mail />} Email me a sign-in link
           </Button>
         </form>
       )}
@@ -188,7 +245,7 @@ function SignedIn({ email }: { email: string }) {
   };
 
   const signOut = async () => {
-    const { error } = (await getSupabaseBrowser()?.auth.signOut()) ?? { error: null };
+    const { error } = (await getSupabaseBrowser()?.auth.signOut({ scope: "local" })) ?? { error: null };
     if (error) toast({ tone: "error", title: "Couldn't sign out", description: error.message });
   };
 
