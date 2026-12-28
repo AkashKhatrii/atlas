@@ -316,7 +316,7 @@ export function GuidedStart() {
           )}
 
           {step === 1 && (
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
               <div>
                 <Label htmlFor="start-date">Start date</Label>
                 <Input id="start-date" type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />

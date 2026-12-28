@@ -197,6 +197,24 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+/* Page scrollers move up and down only, even if a child is a few pixels too wide. */
+.overflow-y-auto {
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+/* iOS gives native date and time fields a fixed minimum width that ignores the column. */
+input[type="date"],
+input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+input[type="date"]::-webkit-date-and-time-value,
+input[type="time"]::-webkit-date-and-time-value {
+  text-align: left;
+}
 @media (pointer: coarse) {
   input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], .font-display),
   textarea:not(.font-display),
