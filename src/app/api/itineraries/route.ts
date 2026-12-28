@@ -1,14 +1,7 @@
 import { z } from "zod";
 import { ApiError, handler, json, parseBody } from "@/lib/api/http";
-import { supabaseForRequest } from "@/lib/supabase/server";
+import { cloudStorageError, supabaseForRequest } from "@/lib/supabase/server";
 import { cloudTripSchema } from "@/lib/validation/trip";
-
-function cloudStorageError(action: string, message: string) {
-  if (/schema cache|Could not find the function/i.test(message)) {
-    return "Cloud trip storage is not set up yet. Apply the Supabase migrations and seed.";
-  }
-  return `Could not ${action}: ${message}`;
-}
 
 export const GET = handler(async (request: Request) => {
   const { db } = await supabaseForRequest(request);
