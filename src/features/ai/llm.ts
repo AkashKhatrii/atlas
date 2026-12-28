@@ -1,6 +1,6 @@
 import "server-only";
 import { serverEnv } from "@/config/server-env";
-import { logLlmCall } from "@/lib/api/observe";
+import { currentRequestId, logLlmCall } from "@/lib/api/observe";
 import { assistantEngine } from "./engine";
 import { estimateCostUsd } from "./pricing";
 import { bestPlanningModel, planningModelsFor, type PlanningModel } from "./planning-models";
@@ -144,11 +144,19 @@ export function providerHttpError(provider: string, status: number) {
   return new AiPlannerError("provider", `${provider} returned HTTP ${status}.`);
 }
 
-async function callProvider(
-  engine: LiveAiEngine,
-  model: string,
-  req: JsonCompletionRequest,
-): Promise<{ text: string; inputTokens: number; outputTokens: number }> {
+type ProviderReply = { text: string; inputTokens: number; outputTokens: number; truncated: boolean };
+
+/**
+ * Output caps only bound what a reply may use; billing is for tokens actually generated. The floors
+ * stop a long JSON answer (or the reasoning before it) from being cut off mid-object.
+ */
+function outputCap(engine: LiveAiEngine, model: string, requested = 2048) {
+  if (engine === "deepseek" && isDeepseekReasoner(model)) return Math.max(requested, 32_000);
+  // deepseek-chat accepts at most 8K output tokens.
+  return Math.max(requested, engine === "deepseek" ? 8_192 : 8_000);
+}
+
+async function callProvider(engine: LiveAiEngine, model: string, req: JsonCompletionRequest): Promise<ProviderReply> {
   const t0 = performance.now();
   try {
     const out = await requestProvider(engine, model, req);
@@ -156,10 +164,11 @@ async function callProvider(
       engine,
       model,
       ms: performance.now() - t0,
-      ok: true,
+      ok: !out.truncated,
       inputTokens: out.inputTokens,
       outputTokens: out.outputTokens,
       costUsd: estimateCostUsd(engine, out.inputTokens, out.outputTokens),
+      ...(out.truncated ? { truncated: true, error: "Reply hit the output limit" } : {}),
     });
     return out;
   } catch (error) {
@@ -172,9 +181,10 @@ async function requestProvider(
   engine: LiveAiEngine,
   model: string,
   req: JsonCompletionRequest,
-): Promise<{ text: string; inputTokens: number; outputTokens: number }> {
+): Promise<ProviderReply> {
   // Reasoning models think before answering, so they need more output room and time.
   const reasoner = engine === "deepseek" && isDeepseekReasoner(model);
+  const maxTokens = outputCap(engine, model, req.maxTokens);
   const timeout = AbortSignal.timeout(reasoner ? Math.max(req.timeoutMs ?? 45_000, 150_000) : (req.timeoutMs ?? 45_000));
   const signal = req.signal ? AbortSignal.any([req.signal, timeout]) : timeout;
 
@@ -189,7 +199,7 @@ async function requestProvider(
         },
         body: JSON.stringify({
           model,
-          max_tokens: req.maxTokens ?? 2048,
+          max_tokens: maxTokens,
           // Ephemeral prompt caching on the system prompt cuts repeat/refinement input costs.
           system: [{ type: "text", text: req.system, cache_control: { type: "ephemeral" } }],
           ...(req.effort ? { output_config: { effort: req.effort } } : {}),
@@ -200,6 +210,7 @@ async function requestProvider(
       if (!res.ok) throw providerHttpError("Anthropic", res.status);
       const json = (await res.json()) as {
         content?: { type: string; text?: string }[];
+        stop_reason?: string;
         usage?: {
           input_tokens?: number;
           output_tokens?: number;
@@ -212,7 +223,7 @@ async function requestProvider(
       // Weight cached tokens at their Anthropic billing multipliers (0.1x read, 1.25x write) for cost tracking.
       const effectiveInput =
         (u?.input_tokens ?? 0) + Math.round((u?.cache_creation_input_tokens ?? 0) * 1.25 + (u?.cache_read_input_tokens ?? 0) * 0.1);
-      return { text, inputTokens: effectiveInput, outputTokens: u?.output_tokens ?? 0 };
+      return { text, inputTokens: effectiveInput, outputTokens: u?.output_tokens ?? 0, truncated: json.stop_reason === "max_tokens" };
     }
 
     const url = engine === "deepseek" ? `${serverEnv.deepseekBaseUrl}/chat/completions` : "https://api.openai.com/v1/chat/completions";
@@ -222,7 +233,7 @@ async function requestProvider(
       headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
       body: JSON.stringify({
         model,
-        max_tokens: reasoner ? Math.max(req.maxTokens ?? 2048, 12_000) : (req.maxTokens ?? 2048),
+        max_tokens: maxTokens,
         // The reasoner ignores sampling controls, so only send temperature to chat models.
         ...(reasoner ? {} : { temperature: 0.2 }),
         response_format: { type: "json_object" },
@@ -232,11 +243,16 @@ async function requestProvider(
     });
     if (!res.ok) throw providerHttpError(engine === "deepseek" ? "DeepSeek" : "OpenAI", res.status);
     const json = (await res.json()) as {
-      choices?: { message?: { content?: string } }[];
+      choices?: { message?: { content?: string }; finish_reason?: string }[];
       usage?: { prompt_tokens?: number; completion_tokens?: number };
     };
     const text = json.choices?.[0]?.message?.content ?? "";
-    return { text, inputTokens: json.usage?.prompt_tokens ?? 0, outputTokens: json.usage?.completion_tokens ?? 0 };
+    return {
+      text,
+      inputTokens: json.usage?.prompt_tokens ?? 0,
+      outputTokens: json.usage?.completion_tokens ?? 0,
+      truncated: json.choices?.[0]?.finish_reason === "length",
+    };
   } catch (error) {
     if (error instanceof AiPlannerError) throw error;
     if (req.signal?.aborted) throw new AiPlannerError("aborted", "AI planning was cancelled.");
@@ -271,8 +287,17 @@ export async function completeJson<T>(
   for (let attempt = 0; attempt < MAX_CALL_ATTEMPTS; attempt++) {
     try {
       const model = req.model ?? active.model;
-      const { text, inputTokens, outputTokens } = await callProvider(active.engine, model, req);
-      const parsed = extractJsonObject(text);
+      const { text, inputTokens, outputTokens, truncated } = await callProvider(active.engine, model, req);
+      let parsed: unknown;
+      try {
+        parsed = extractJsonObject(text);
+      } catch (error) {
+        console.warn(
+          JSON.stringify({ msg: "llm_unreadable", requestId: currentRequestId(), engine: active.engine, model, truncated, chars: text.length, start: text.slice(0, 160) }),
+        );
+        if (!truncated) throw error;
+        throw new AiPlannerError("parse", "The AI reply was cut off before it finished (it reached the output limit).");
+      }
       const data = validate(parsed);
       return {
         data,

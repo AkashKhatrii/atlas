@@ -18,6 +18,10 @@ export function runWithRequest<T>(requestId: string, fn: () => T): T {
 }
 
 /** One JSON line per AI provider call (each retry counts), matching what the provider bills. */
+export function currentRequestId(): string | undefined {
+  return requestContext.getStore()?.requestId;
+}
+
 export function logLlmCall(call: {
   engine: string;
   model: string;
@@ -27,6 +31,8 @@ export function logLlmCall(call: {
   inputTokens?: number;
   outputTokens?: number;
   costUsd?: number;
+  /** The reply stopped at the output limit, so its JSON is usually incomplete. */
+  truncated?: boolean;
   error?: string;
 }) {
   const ctx = requestContext.getStore();

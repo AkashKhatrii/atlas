@@ -198,6 +198,26 @@ describe("unreadable model replies", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  it("gives short stages enough output room and says when a reply was cut off", async () => {
+    useDeepseek();
+    const bodies: { model: string; max_tokens: number }[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string, init: RequestInit) => {
+        bodies.push(JSON.parse(String(init.body)));
+        return new Response(
+          JSON.stringify({ choices: [{ message: { content: '{"summary": "Eight days from Ha' }, finish_reason: "length" }], usage: { prompt_tokens: 1, completion_tokens: 8192 } }),
+          { headers: { "Content-Type": "application/json" } },
+        );
+      }),
+    );
+
+    await expect(completeJson({ system: "s", user: "u", model: "deepseek-chat", maxTokens: 1024 }, (raw) => raw)).rejects.toThrow(/cut off/);
+    expect(bodies[0]).toMatchObject({ model: "deepseek-chat", max_tokens: 8192 });
+    await completeJson({ system: "s", user: "u", model: "deepseek-reasoner", maxTokens: 6000 }, (raw) => raw).catch(() => {});
+    expect(bodies.at(-1)?.max_tokens).toBe(32_000);
+  });
+
   it("does not retry when the provider is out of credit", async () => {
     useDeepseek();
     const fetchMock = vi.fn(async () => new Response("{}", { status: 402 }));
