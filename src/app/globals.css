@@ -188,6 +188,23 @@
   }
 }
 
+/*
+ * iOS Safari zooms into any focused field under 16px and double-tap zooms on
+ * buttons, leaving the fixed app shell panned off screen. Pinch zoom still works.
+ */
+html {
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], .font-display),
+  textarea:not(.font-display),
+  select:not(.font-display) {
+    font-size: 16px;
+  }
+}
+
 /* MapLibre chrome, restyled to match the atlas. */
 .maplibregl-ctrl-attrib.maplibregl-compact {
   background: color-mix(in oklab, var(--paper) 90%, transparent);
