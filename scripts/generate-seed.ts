@@ -20,6 +20,8 @@ const lit = (v: string | number | null | undefined): string => {
   return `'${v.replace(/'/g, "''")}'`;
 };
 const json = (v: unknown) => (v === undefined || v === null ? "null" : `${lit(JSON.stringify(v))}::jsonb`);
+/** For `not null` jsonb columns whose field is optional on generated places: stores JSON null. */
+const requiredJson = (v: unknown) => (v === undefined || v === null ? "'null'::jsonb" : json(v));
 const textArray = (items: string[]) => `array[${items.map(lit).join(", ")}]::text[]`;
 const point = ({ lng, lat }: LngLat) => `extensions.st_setsrid(extensions.st_makepoint(${lng}, ${lat}), 4326)::extensions.geography`;
 
@@ -34,11 +36,11 @@ function placeColumns(p: Place) {
     location: point(p.coordinates),
     summary: lit(p.summary),
     highlights: textArray(p.highlights),
-    recommended_duration: json(p.recommendedDuration),
-    best_season: json(p.bestSeason),
+    recommended_duration: requiredJson(p.recommendedDuration),
+    best_season: requiredJson(p.bestSeason),
     getting_there: textArray(p.gettingThere),
     tips: textArray(p.tips),
-    admission: json(p.admission),
+    admission: json(p.admission ?? []),
     transit_stop: lit(p.transitStop),
     popularity: lit(p.popularity),
     editorial_priority: lit(p.editorialPriority),
